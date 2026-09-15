@@ -81,3 +81,8 @@ public class LoginController implements Loggable {
     return "redirect:/login";
   }
 }
+
+// シックス⁉️セブ〜ン✨
+
+//test
+

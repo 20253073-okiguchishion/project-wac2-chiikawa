@@ -13,13 +13,14 @@
   </head>
 
   <body id="body">
+    <div class="login_banner">このページを見るためにはログインする必要があります。</div>
     <div class="container">
       <h1>Swack</h1>
       <h2>ログイン</h2>
       <p id="errorMsg" class="error" th:text="${errorMsg}">#errorMsg</p>
       <div class="card">
         <form id="loginForm" th:action="login" method="post">
-          <input type="email" id="mailAddress" name="mailAddress" placeholder="xxxxxx@xxx.xxx" />
+          <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" />
           <input type="password" id="password" name="password" placeholder="パスワード" />
           <input type="checkbox" id="chk" name="isLoginStore" value="isLoginStore" class="form-check-input" />
           <label class="fw-bolder fs-5 lh-1 d-block"
@@ -29,7 +30,10 @@
         </form>
       </div>
 
-      <a href="signup">&gt;&gt; 新規登録画面へ</a>
+      <div >
+        <p class="signup">アカウントを持っていない方は<a type="signup_link" href="signup"> 新規登録画面へ</a></p>
+      </div>
+
     </div>
     <!-- container -->
   </body>

@@ -12,16 +12,22 @@
     <link rel="stylesheet" href="../static/css/signup.css" th:href="@{/css/signup.css}" />
   </head>
 
-  <body>
+  <body class="body" id="body">
     <div class="container">
       <h1>Swack</h1>
       <h2>新規登録</h2>
-      <form id="signupForm" th:action="signup" method="post">
-        <input type="checkbox" id="chk" name="isLoginStore" value="isLoginStore" class="form-check-input" />
-          <label class="fw-bolder fs-5 lh-1 d-block"
-            ><span id="check_label">ログイン状態を保持する</span></label
-          >
-      </form>
+      <p id="errorMsg" class="error" th:text="${errorMsg}">#errorMsg</p>
+      <div class="card">
+        <form id="signupForm" th:action="signup" method="post">
+          <input type="name" id="username" name="username" placeholder="ユーザー名" />
+          <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" />
+          <input type="password" id="password" name="password" placeholder="パスワード" />
+          <input type="submit" value="新規登録" />
+        </form>
+    </div>
+
+    <div >
+      <p class="login">すでにアカウントを持っている方は<a type="login_link" href="login"> ログイン画面へ</a></p>
     </div>
     <!-- container -->
   </body>

@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       // メッセージ入力欄にテキストがある場合、送信ボタンを有効化
       elSendButton.style.color = "#ffffff";
-      elSendButton.style.backgroundColor = "#008952";
+      elSendButton.style.backgroundColor = "#61a3ff";
       elSendButton.disabled = false;
     }
   }

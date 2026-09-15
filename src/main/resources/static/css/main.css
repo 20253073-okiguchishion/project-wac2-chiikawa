@@ -193,7 +193,7 @@
 
 /* 送信ボタンのスタイル */
 .contents-footer .form-wrap input[type="submit"] {
-  width: 50px; /* 送信ボタンの幅を50pxに設定 */
+  width: 56px; /* 送信ボタンの幅を50pxに設定 */
 }
 
 /* 紫ボタン　*/

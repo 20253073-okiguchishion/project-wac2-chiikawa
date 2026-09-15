@@ -18,7 +18,7 @@
   width: 100%; /* 幅を100%に設定 */
   height: 40px; /* 高さを40pxに設定 */
   padding: 0 5px; /* 左右の内側の余白を5pxに設定 */
-  background-color: black; /* 背景色を黒に設定 */
+  background-color: #3E0B3F; /* 背景色を黒に設定 */
   color: white; /* テキストの色を白に設定 */
 }
 
@@ -39,7 +39,7 @@
   overflow: auto; /* 内容がオーバーフローしたらスクロールバー表示 */
   width: 200px; /* 幅を200pxに設定 */
   height: 100%; /* 高さを100%に設定 */
-  background-color: #3e313c; /* 背景色を設定 */
+  background-color: #532455; /* 背景色を設定 */
   color: white; /* テキストの色を白に設定 */
 }
 

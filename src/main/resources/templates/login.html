@@ -22,6 +22,10 @@
         <form id="loginForm" th:action="login" method="post">
           <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" />
           <input type="password" id="password" name="password" placeholder="パスワード" />
+          <input type="checkbox" id="chk" name="isLoginStore" value="isLoginStore" class="form-check-input" />
+          <label class="fw-bolder fs-5 lh-1 d-block"
+            ><span id="check_label">ログイン状態を保持する</span></label
+          >
           <input type="submit" value="ログイン" />
         </form>
       </div>

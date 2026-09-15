@@ -16,6 +16,12 @@
     <div class="container">
       <h1>Swack</h1>
       <h2>新規登録</h2>
+      <form id="signupForm" th:action="signup" method="post">
+        <input type="checkbox" id="chk" name="isLoginStore" value="isLoginStore" class="form-check-input" />
+          <label class="fw-bolder fs-5 lh-1 d-block"
+            ><span id="check_label">ログイン状態を保持する</span></label
+          >
+      </form>
     </div>
     <!-- container -->
   </body>

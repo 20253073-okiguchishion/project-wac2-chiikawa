@@ -117,7 +117,7 @@
             <form id="messageForm" th:action="main" method="post">
               <input type="hidden" name="roomId" th:value="${room.roomId}" />
               <div class="form-wrap input-group">
-                <input type="text" class="form-control" id="message" name="message" autocomplete="off" />
+                <input type="text" class="form-control" placeholder="メッセージを入力" id="message" name="message" autocomplete="off" />
                 <button type="submit" class="btn btn-secondary" id="send">
                   <img th:src="@{/images/send.png}" alt="送信" style="width: 30px; height: auto;" />
                 </button>

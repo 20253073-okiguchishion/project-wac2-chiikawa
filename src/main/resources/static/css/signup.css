@@ -57,8 +57,8 @@ h2 {
 /* カード内のsubmitタイプのinput要素のスタイル */
 .card input[type="submit"] {
   margin-top: 20px; /* 上部のマージンを20pxに設定 */
-  background-color: rgb(0, 136, 255); /* 背景色を紫に設定 */
-  color: white; /* テキストの色を白に設定 */
+  background-color: #ffffff; /* 背景色を白に設定 */
+  color: rgba(44, 45, 48, 0.75); /* テキストの色を灰色に設定 */
 }
 
 /* カード内のcheckboxタイプのinput要素のスタイル */

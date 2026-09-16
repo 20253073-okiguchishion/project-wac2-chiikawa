@@ -26,7 +26,7 @@
           <label class="fw-bolder fs-5 lh-1 d-block"
             ><span id="check_label">ログイン状態を保持する</span></label
           >
-          <input type="submit" value="ログイン" />
+          <input type="submit" id="send" value="ログイン" disabled />
         </form>
       </div>
 
@@ -37,4 +37,5 @@
     </div>
     <!-- container -->
   </body>
+  <script src="../static/js/login.js" th:src="@{/js/login.js}"></script>
 </html>

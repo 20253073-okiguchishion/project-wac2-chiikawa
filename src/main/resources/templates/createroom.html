@@ -35,7 +35,7 @@
         (例: #営業)。
       </p>
 
-      <form method="post">
+      <form method="post" th:action="@{/createroom}">
         <div class="form-check form-switch mt-4">
           <input type="checkbox" id="chk" name="privated" class="form-check-input" />
           <label class="fw-bolder fs-5 lh-1 d-block"
@@ -60,15 +60,14 @@
           />
           <span class="text-secondary ms-2">ルームの名前を入力してください。</span>
         </div>
+
         <!-- ユーザー招待 -->
         <div class="form-group mt-4">
-          <form method="post" th:action="@{/createroom}">
             <label class="fw-bolder">メンバーを招待する</label>
             <select id="list" name="inviteUserIds" class="form-select" multiple="multiple">
               <option th:each="user : ${users}" th:text="${user.userName}" th:value="${user.userId}">#username</option>
             </select>
             <span class="text-secondary ms-2">ルームに招待したいメンバーを選んでください。</span>
-          </form>
         </div>
 
         <div class="float-end mt-3">

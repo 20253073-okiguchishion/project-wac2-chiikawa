@@ -48,11 +48,11 @@ public class RoomService {
    * 新しいルームを作成する.
    *
    * @param roomName      ルーム名
-   * @param createdUserId 作成者のユーザID
    * @param privated      非公開ルームかどうか
+   * @param createdUserId 作成者のユーザID
    * @return 作成されたルーム情報
    */
-  public Room createRoom(String roomName, String createdUserId, boolean privated) {
+  public Room createRoom(String roomName, boolean privated, String createdUserId) {
     String roomId = generateRoomId();
     Room room = new Room(roomId, roomName, createdUserId, false, privated, 1);
     roomRepository.insertRoom(room);
@@ -103,5 +103,17 @@ public class RoomService {
    */
   public boolean isRoomJoined(String roomId, String userId) {
     return roomRepository.isRoomJoined(roomId, userId);
+  }
+
+  public boolean isRoomNameExists(String roomName) {
+    return roomRepository.existsByRoomName(roomName);
+  }
+
+  public List<Room> getUserRooms(String userId) {
+    return roomRepository.getUserRooms(userId);
+  }
+
+  public List<Room> getDirectRooms(String userId) {
+    return roomRepository.getDirectRooms(userId);
   }
 }

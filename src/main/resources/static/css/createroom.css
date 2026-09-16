@@ -1,0 +1,8 @@
+.btn-rainbow{animation: rainbow 1s infinite alternate;}
+
+@keyframes rainbow{
+  0%{background: #ff08de; transform: scale(1);}
+  33%{background: #eeff00;}
+  66%{background: #00f3fb;}
+  100%{background: #1404bd; transform: scale(2);}
+}

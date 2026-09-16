@@ -19,16 +19,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  elName.addEventListener("keyup", () => {
+  elName.addEventListener("input", () => {
     if (elName.value.length === 0) {
-      // メッセージ入力欄が空の場合、送信ボタンを無効化
-      elSendButton.style.color = "rgba(44, 45, 48, 0.75)";
-      elSendButton.style.backgroundColor = "#e8e8e8";
+      // 空の場合：primaryを消して、secondary（グレー）にする
+      elSendButton.classList.remove("btn-primary");
+      elSendButton.classList.add("btn-secondary");
       elSendButton.disabled = true;
     } else {
-      // メッセージ入力欄にテキストがある場合、送信ボタンを有効化
-      elSendButton.style.color = "#ffffff";
-      elSendButton.style.backgroundColor = "#008952";
+      // 入力あり：secondaryを消して、primary（青）に戻す
+      elSendButton.classList.remove("btn-secondary");
+      elSendButton.classList.add("btn-primary");
       elSendButton.disabled = false;
     }
   });

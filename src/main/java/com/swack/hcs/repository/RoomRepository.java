@@ -1,6 +1,8 @@
 package com.swack.hcs.repository;
 
 import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.UserData;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -195,4 +197,21 @@ public class RoomRepository {
     return roomList;
   }
 
+  public List<UserData> getUsers(String userId) {
+    final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
+
+    List<UserData> userList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      String targetuserId = (String) map.get("USERID");
+      String userName = (String) map.get("USERNAME");
+      userList.add(new UserData(targetuserId, userName));
+    }
+
+    return userList;
+  }
 }

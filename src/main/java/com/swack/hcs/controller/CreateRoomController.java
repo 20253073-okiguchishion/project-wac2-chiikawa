@@ -1,5 +1,7 @@
 package com.swack.hcs.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -34,11 +36,14 @@ public class CreateRoomController implements Loggable {
    * @return 部屋作成画面
    */
   @GetMapping("/createroom")
-  public String get() {
+  public String get(Model model) {
     if (!isAdmin()) {
       // 管理者でない場合はアクセス拒否
       return "redirect:/login";
     }
+    String userId = loginService.getLoginedUserId();
+    List<UserData> users = roomService.getUsers(userId);
+    model.addAttribute("users", users);
     return "createroom";
   }
 
@@ -52,7 +57,7 @@ public class CreateRoomController implements Loggable {
    */
   @PostMapping("/createroom")
   public String post(@RequestParam("roomName") String roomName,
-      @RequestParam(name = "privated", required = false, defaultValue = "false") boolean privated, Model model) {
+      @RequestParam(name = "privated", required = false, defaultValue = "false") boolean privated, @RequestParam(name="inviteUserIds", required = false) List<String> inviteUserIds, Model model) {
     if (roomName == null || roomName.trim().isEmpty() || roomName.length() > 50) {
       model.addAttribute("errorMessage", AppConstants.MSG_ERR_USERS_PARAM_MISTAKE);
       return "createroom";
@@ -63,6 +68,9 @@ public class CreateRoomController implements Loggable {
     }
     String userId = loginService.getLoginedUserId();
     Room room = roomService.createRoom(roomName, privated, userId);
+    if (inviteUserIds != null && !inviteUserIds.isEmpty()) {
+      roomService.inviteUsers(room.roomId(), inviteUserIds);
+    }
     return "redirect:/?roomId=" + room.roomId();
   }
 

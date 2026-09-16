@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
+
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.js"></script>
+
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.css">
 
     <title>Swack - ルーム作成画面</title>
 
@@ -52,6 +59,16 @@
             autofocus
           />
           <span class="text-secondary ms-2">ルームの名前を入力してください。</span>
+        </div>
+        <!-- ユーザー招待 -->
+        <div class="form-group mt-4">
+          <form method="post" th:action="@{/createroom}">
+            <label class="fw-bolder">メンバーを招待する</label>
+            <select id="list" name="inviteUserIds" class="form-select" multiple="multiple">
+              <option th:each="user : ${users}" th:text="${user.userName}" th:value="${user.userId}">#username</option>
+            </select>
+            <span class="text-secondary ms-2">ルームに招待したいメンバーを選んでください。</span>
+          </form>
         </div>
 
         <div class="float-end mt-3">

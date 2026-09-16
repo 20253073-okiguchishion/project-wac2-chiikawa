@@ -149,4 +149,50 @@ public class RoomRepository {
     return count != null && count > 0;
   }
 
+  public String getRoomIdByName(String roomName) {
+    final String sql = "SELECT ROOMID FROM ROOMS WHERE ROOMNAME = :roomName";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomName", roomName);
+
+    return jdbc.queryForObject(sql, params, String.class);
+  }
+
+  public List<Room> getUserRooms(String userId) {
+    final String sql = "SELECT ROOMID, ROOMNAME FROM ROOMS WHERE ROOMID IN (SELECT ROOMID FROM JOINROOM WHERE USERID = :userId)";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
+
+    List<Room> roomList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      String roomId = (String) map.get("ROOMID");
+      String roomName = (String) map.get("ROOMNAME");
+      roomList.add(new Room(roomId, roomName));
+    }
+
+    return roomList;
+  }
+
+  public List<Room> getDirectRooms(String userId) {
+    final String sql = "SELECT R.ROOMID, U.USERNAME AS ROOMNAME FROM JOINROOM R JOIN USERS U ON R.USERID = U.USERID WHERE R.USERID <> :userId1 AND ROOMID IN (SELECT R.ROOMID FROM JOINROOM J JOIN ROOMS R ON J.ROOMID = R.ROOMID WHERE J.USERID = :userId2 AND R.DIRECTED = TRUE) ORDER BY R.USERID";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId1", userId);
+    params.put("userId2", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
+
+    List<Room> roomList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      String roomId = (String) map.get("ROOMID");
+      String roomName = (String) map.get("ROOMNAME");
+      roomList.add(new Room(roomId, roomName));
+    }
+
+    return roomList;
+  }
+
 }

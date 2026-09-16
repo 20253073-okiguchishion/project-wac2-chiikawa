@@ -32,12 +32,11 @@
           <span th:text="${user.userName}">#userName</span>
         </div>
         <form action="logout" id="logoutForm" method="get">
-          <input
+          <button
             type="submit"
             class="btn btn-danger btn-sm ptn-pop"
-            value="ログアウト"
             onclick="logout();"
-          />
+          >ログアウト</button>
         </form>
       </header>
       <section class="main">
@@ -116,9 +115,11 @@
           <div class="contents-footer">
             <form id="messageForm" th:action="main" method="post">
               <input type="hidden" name="roomId" th:value="${room.roomId}" />
-              <div class="form-wrap">
-                <input type="text" id="message" name="message" autocomplete="off" />
-                <input type="submit" id="send" value="送信" />
+              <div class="form-wrap input-group">
+                <input type="text" class="form-control" placeholder="メッセージを入力" id="message" name="message" autocomplete="off" />
+                <button type="submit" class="btn btn-secondary" id="send">
+                  <img th:src="@{/images/send.png}" alt="送信" style="width: 30px; height: auto;" />
+                </button>
               </div>
             </form>
           </div>

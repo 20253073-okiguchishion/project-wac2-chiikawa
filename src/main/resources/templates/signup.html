@@ -22,7 +22,7 @@
           <input type="name" id="name" name="name" placeholder="ユーザー名" />
           <input type="email" id="mailAddress" name="mailAddress" placeholder="xxxxxx@swack.com" />
           <input type="password" id="password" name="password" placeholder="パスワード(8文字以上、大文字、小文字、数字必須)" />
-          <input type="submit" value="アカウント新規登録" />
+          <input type="submit" id="send" value="アカウント新規登録" disabled />
         </form>
     </div>
 
@@ -30,5 +30,6 @@
       <p class="login">すでにアカウントを持っている方は<a type="login_link" href="login"> ログイン画面へ</a></p>
     </div>
     <!-- container -->
+    <script src="../static/js/signup.js" th:src="@{/js/signup.js}"></script>
   </body>
 </html>

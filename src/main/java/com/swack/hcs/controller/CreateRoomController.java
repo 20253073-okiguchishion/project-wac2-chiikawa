@@ -57,7 +57,8 @@ public class CreateRoomController implements Loggable {
    */
   @PostMapping("/createroom")
   public String post(@RequestParam("roomName") String roomName,
-      @RequestParam(name = "privated", required = false, defaultValue = "false") boolean privated, @RequestParam(name="inviteUserIds", required = false) List<String> inviteUserIds, Model model) {
+      @RequestParam(name = "privated", required = false, defaultValue = "false") boolean privated,
+      @RequestParam(name = "inviteUserIds", required = false) List<String> inviteUserIds, Model model) {
     if (roomName == null || roomName.trim().isEmpty() || roomName.length() > 50) {
       model.addAttribute("errorMessage", AppConstants.MSG_ERR_USERS_PARAM_MISTAKE);
       return "createroom";
@@ -74,6 +75,10 @@ public class CreateRoomController implements Loggable {
     return "redirect:/?roomId=" + room.roomId();
   }
 
+  /**
+   * 管理者かどうかを判定する.
+   * @return 管理者の場合はtrue、それ以外はfalse
+   */
   private boolean isAdmin() {
     UserData userData = loginService.getLoginedUserInfo();
     if (userData == null) {

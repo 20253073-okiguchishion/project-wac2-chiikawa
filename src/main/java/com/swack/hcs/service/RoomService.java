@@ -106,25 +106,59 @@ public class RoomService {
     return roomRepository.isRoomJoined(roomId, userId);
   }
 
+  /**
+   * 指定されたルーム名が既に存在するか確認する.
+   * @param roomName
+   * @return
+   */
   public boolean isRoomNameExists(String roomName) {
     return roomRepository.existsByRoomName(roomName);
   }
 
+  /**
+   * 指定されたユーザーが参加しているルームの一覧を取得する.
+   * @param userId
+   * @return
+   */
   public List<Room> getUserRooms(String userId) {
     return roomRepository.getUserRooms(userId);
   }
 
+  /**
+   * 指定されたユーザーが参加している直接チャットルームの一覧を取得する.
+   * @param userId
+   * @return
+   */
   public List<Room> getDirectRooms(String userId) {
     return roomRepository.getDirectRooms(userId);
   }
 
+  /**
+   * 指定されたルームにユーザーを招待する.
+   * @param roomId
+   * @param userIds
+   */
   public void inviteUsers(String roomId, List<String> userIds) {
     for (String userId : userIds) {
       roomRepository.insertJoinRoom(roomId, userId);
     }
   }
 
+  /**
+   * 指定されたユーザーの一覧を取得する.
+   * @param userId
+   * @return
+   */
   public List<UserData> getUsers(String userId) {
     return roomRepository.getUsers(userId);
+  }
+
+  /**
+   * 指定されたルームに参加可能なユーザーの一覧を取得する.
+   * @param roomId
+   * @return
+   */
+  public List<UserData> getJoinableUsers(String roomId) {
+    return roomRepository.getJoinableUsers(roomId);
   }
 }

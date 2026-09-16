@@ -15,12 +15,21 @@
   font-weight: bold; /* フォントの太さを太字に設定 */
 }
 
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(#2f62ef96, #06b5d440);/*背景色*/
+  min-height: 100vh;
+  background-attachment: fixed;/*背景を固定*/
+  overflow: hidden;/*スクロールできないように設定*/
+}
 /* コンテナのスタイル設定 */
 .container {
   width: 90%; /* コンテナの幅を親要素の90%に設定 */
   max-width: 500px; /* 最大幅を500pxに制限 */
   height: 100%; /* 高さを親要素と同じに設定 */
   margin: auto; /* 上下左右のマージンを自動で均等に設定（中央寄せ） */
+  background-color: transparent;/*背景透明*/
 }
 
 /* コンテナ内のh1およびh2要素のスタイル */
@@ -77,6 +86,10 @@ h2 {
   margin-top: 1px; /* 上部のマージンを1pxに設定 */
   margin-left: 5px; /* 左部のマージンを5pxに設定 */
   font-size: 0.9em; /* フォントサイズを0.9emに設定 */
+}
+
+.card input{
+  border-radius: 4px;/*角の丸み*/
 }
 
 /* サインアップ*/

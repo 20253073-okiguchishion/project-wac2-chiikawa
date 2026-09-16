@@ -1,6 +1,7 @@
 package com.swack.hcs.service;
 
 import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.UserData;
 import com.swack.hcs.repository.RoomRepository;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -115,5 +116,15 @@ public class RoomService {
 
   public List<Room> getDirectRooms(String userId) {
     return roomRepository.getDirectRooms(userId);
+  }
+
+  public void inviteUsers(String roomId, List<String> userIds) {
+    for (String userId : userIds) {
+      roomRepository.insertJoinRoom(roomId, userId);
+    }
+  }
+
+  public List<UserData> getUsers(String userId) {
+    return roomRepository.getUsers(userId);
   }
 }

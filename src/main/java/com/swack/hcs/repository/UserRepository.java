@@ -59,6 +59,8 @@ public class UserRepository {
     // ユーザーが存在する場合
     UserData userData = selectOne(mailAddress);
 
+    updateLoginedAt(userData.userId());
+
     return userData;
   }
 
@@ -97,10 +99,11 @@ public class UserRepository {
    *
    * @return 更新された行数
    */
-  public int save(String userName, String mailAddress, String password) {
-    final String SQL_INSERT_ONE = "INSERT INTO users (userid, username, mailaddress, password, role, enabled) VALUES ('U0005', :userName, :mailAddress, :password, 'USER', 'Y')";
+  public int save(String userId, String userName, String mailAddress, String password) {
+    final String SQL_INSERT_ONE = "INSERT INTO users (userid, username, mailaddress, password, role, enabled) VALUES (:userId, :userName, :mailAddress, :password, 'USER', 'Y')";
 
     Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
     params.put("userName", userName);
     params.put("mailAddress", mailAddress);
     String passwordHash = passwordEncoder.encode(password);
@@ -173,5 +176,32 @@ public class UserRepository {
     // クエリの結果が１件（保持されている）
     return true;
 
+  }
+
+  public String selectMaxUserId() {
+    final String SQL = "SELECT MAX(userid) AS maxUserId FROM users";
+
+    List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
+
+    if (resultList.size() == 0) {
+      // クエリの結果が０件
+      return null;
+    }
+
+    // クエリの結果が１件
+    String maxUserId = (String) resultList.get(0).get("maxUserId");
+
+    return maxUserId;
+  }
+
+  public int updateLoginedAt (String userId) {
+    final String SQL = "UPDATE users SET logined_at = CURRENT_TIMESTAMP WHERE userid = :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
   }
 }

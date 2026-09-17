@@ -39,7 +39,8 @@ public class UserService {
    * @return 登録に成功した場合はtrue、失敗した場合はfalse
    */
   public boolean insert(String userName, String mailAddress, String password) {
-    int updateRow = userRepository.save(userName, mailAddress, password);
+    String userId = createUserId();
+    int updateRow = userRepository.save(userId, userName, mailAddress, password);
 
     if (updateRow != AppConstants.EXPECTED_UPDATE_COUNT) {
       return false;
@@ -80,6 +81,28 @@ public class UserService {
       return true;
     } else {
       return false;
+    }
+  }
+
+  /** ユーザーIDのプレフィックス */
+  private static final String PREFIX_USER_ID = "U";
+  /** ユーザーIDの開始番号 */
+  private static final String START_NO = "0001";
+
+  /**
+   * 新しいユーザーIDの生成.
+   *
+   * @return 生成されたユーザーID
+   */
+  String createUserId() {
+    // 最大のユーザーIDを取得する（新規登録画面②のSQL）
+    String maxUserId = userRepository.selectMaxUserId();
+    if (maxUserId != null) {
+      // 最大のユーザーIDに1を加える
+      return PREFIX_USER_ID + String.format("%04d", Integer.parseInt(maxUserId.substring(1)) + 1);
+    } else {
+      // ユーザーIDが1件も存在しない場合、開始番号を返す
+      return PREFIX_USER_ID + START_NO;
     }
   }
 

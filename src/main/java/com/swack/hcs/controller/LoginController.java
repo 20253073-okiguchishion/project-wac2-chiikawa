@@ -1,5 +1,6 @@
 package com.swack.hcs.controller;
 
+import com.swack.hcs.repository.ChatRepository;
 import com.swack.hcs.service.LoginService;
 import com.swack.hcs.service.UserService;
 import com.swack.hcs.util.AppConstants;
@@ -18,11 +19,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class LoginController implements Loggable {
 
+  private final ChatRepository chatRepository;
+
   @Autowired
   private UserService userService;
 
   @Autowired
   private LoginService loginService;
+
+  LoginController(ChatRepository chatRepository) {
+    this.chatRepository = chatRepository;
+  }
 
   /**
    * ログイン画面表示.
@@ -31,6 +38,9 @@ public class LoginController implements Loggable {
    */
   @GetMapping("/login")
   public String get() {
+    /*if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
+      return "redirect:/?roomId=R0000";
+    }*/
     return "login";
   }
 
@@ -81,8 +91,3 @@ public class LoginController implements Loggable {
     return "redirect:/login";
   }
 }
-
-// シックス⁉️セブ〜ン✨
-
-//test
-

@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const elPassword = document.getElementById("password");
 
   elName.addEventListener("keyup", () => {
-    if (elName.value.length === 0) {
+    if (elName.value.length === 0 || elMailAddress.value.length === 0 || elPassword.value.length === 0) {
       elSendInput.style.color = "rgba(44, 45, 48, 0.75)";
       elSendInput.style.backgroundColor = "#ffffff";
       elSendInput.disabled = true;
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   elMailAddress.addEventListener("keyup", () => {
-    if (elMailAddress.value.length === 0) {
+    if (elMailAddress.value.length === 0 || elName.value.length === 0 || elPassword.value.length === 0) {
       // メッセージ入力欄が空の場合、送信ボタンを無効化
       elSendInput.style.color = "rgba(44, 45, 48, 0.75)";
       elSendInput.style.backgroundColor = "#ffffff";
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   elPassword.addEventListener("keyup", () => {
-    if (elPassword.value.length === 0) {
+    if (elPassword.value.length === 0 || elName.value.length === 0 || elMailAddress.value.length === 0) {
       // メッセージ入力欄が空の場合、送信ボタンを無効化
       elSendInput.style.color = "rgba(44, 45, 48, 0.75)";
       elSendInput.style.backgroundColor = "#ffffff";

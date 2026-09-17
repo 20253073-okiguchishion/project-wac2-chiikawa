@@ -23,7 +23,7 @@ public class JoinMemberController implements Loggable {
    * 部屋参加画面表示.
    * @param roomId
    * @param model
-   * @return 
+   * @return
    */
   @GetMapping("/joinmember")
   public String get(@RequestParam("roomId") String roomId, Model model) {

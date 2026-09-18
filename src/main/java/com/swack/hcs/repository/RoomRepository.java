@@ -256,4 +256,25 @@ public class RoomRepository {
 
     return userList;
   }
+
+  /**
+   * 指定されたダイレクトルームに参加可能なユーザーの一覧を取得する.
+   * @param userId
+   * @return まだダイレクトルームに参加していないユーザーの一覧
+   */
+  public List<UserData> getDirectUsers(String userId) {
+    final String SQL = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND USERID NOT IN (SELECT USERID FROM JOINROOM WHERE ROOMID IN (SELECT ROOMID FROM JOINROOM J JOIN ROOMS R ON J.ROOMID = R.ROOMID WHERE J.USERID = :userId AND R.DIRECTED = TRUE) AND USERID <> :userId)";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+    List<UserData> userList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      String targetUserId = (String) map.get("USERID");
+      String userName = (String) map.get("USERNAME");
+      userList.add(new UserData(targetUserId, userName));
+    }
+    return userList;
+  }
 }

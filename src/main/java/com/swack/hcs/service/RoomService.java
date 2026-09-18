@@ -25,6 +25,9 @@ public class RoomService {
   @Autowired
   private RoomRepository roomRepository;
 
+  @Autowired
+  private UserService userService;
+
   /**
    * 指定されたルームIDに基づいたルーム情報取得.
    *
@@ -160,5 +163,25 @@ public class RoomService {
    */
   public List<UserData> getJoinableUsers(String roomId) {
     return roomRepository.getJoinableUsers(roomId);
+  }
+
+  /**
+   * ダイレクトメッセージ用のルームを作成する.
+   * @param createdUserId 作成者のユーザーID
+   * @param targetUserId 招待するユーザーのID
+   * @return 作成されたルーム情報
+   */
+  public Room createDirectRoom(String createdUserId, String targetUserId) {
+    String roomId = generateRoomId();
+    String roomName = userService.getUserName(targetUserId); // ルーム名を相手のユーザー名に設定
+    Room room = new Room(roomId, roomName, createdUserId, true, true, 2);
+    roomRepository.insertRoom(room);
+    roomRepository.insertJoinRoom(roomId, createdUserId);
+    roomRepository.insertJoinRoom(roomId, targetUserId);
+    return room;
+  }
+
+  public List<UserData> getDirectUsers(String userId) {
+    return roomRepository.getDirectUsers(userId);
   }
 }

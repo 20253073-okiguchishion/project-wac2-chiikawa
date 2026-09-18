@@ -18,7 +18,7 @@
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(#2f62ef96, #06b5d440);/*背景色*/
+  background: linear-gradient(#2f62ef96, #d406ae40);/*背景色*/
   min-height: 100vh;
   background-attachment: fixed;/*背景を固定*/
   overflow: hidden;/*スクロールできないように設定*/

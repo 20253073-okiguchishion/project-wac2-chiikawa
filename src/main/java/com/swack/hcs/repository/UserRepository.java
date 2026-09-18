@@ -194,7 +194,7 @@ public class UserRepository {
     return maxUserId;
   }
 
-  public int updateLoginedAt (String userId) {
+  public int updateLoginedAt(String userId) {
     final String SQL = "UPDATE users SET logined_at = CURRENT_TIMESTAMP WHERE userid = :userId";
 
     Map<String, Object> params = new HashMap<>();
@@ -203,5 +203,18 @@ public class UserRepository {
     int updateRow = jdbc.update(SQL, params);
 
     return updateRow;
+  }
+
+  /**
+   * 指定されたユーザーIDに対応するユーザー名を取得する.
+   *
+   * @param userId ユーザーID
+   * @return ユーザー名
+   */
+  public String selectUserName(String userId) {
+    final String SQL = "SELECT USERNAME FROM USERS WHERE USERID = :userId";
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+    return jdbc.queryForObject(SQL, params, String.class);
   }
 }

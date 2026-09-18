@@ -50,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // ログアウト処理を行う関数
 function logout() {
   const elLogoutForm = document.getElementById("logoutForm");
-
+  window.localStorage.removeItem("mailAddress");
+  window.localStorage.removeItem("password");
+  window.localStorage.setItem("keepLogin", false);
   elLogoutForm.submit();
 }

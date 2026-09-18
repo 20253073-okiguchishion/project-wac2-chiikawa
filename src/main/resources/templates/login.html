@@ -25,13 +25,13 @@
       <p id="errorMsg" class="error" th:text="${errorMsg}">#errorMsg</p>
       <div class="card">
         <form id="loginForm" th:action="login" method="post">
-          <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" />
-          <input type="password" id="password" name="password" placeholder="パスワード" />
+          <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" value="メールアドレス" />
+          <input type="password" id="password" name="password" placeholder="パスワード" value="パスワード" />
           <input type="checkbox" id="chk" name="isLoginStore" value="isLoginStore" class="form-check-input" />
           <label class="lh-1 d-block">
             <span id="check_label">ログイン状態を保持する</span>
           </label>
-          <button type="submit" id="send" class="btn btn-secondary" disabled >ログイン</button>
+          <button type="submit" id="send" class="btn btn-secondary" onclick="checkKeepLogin()" disabled >ログイン</button>
         </form>
       </div>
 

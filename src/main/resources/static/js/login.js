@@ -4,6 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const elSendButton = document.getElementById("send");
   const elMailAddress = document.getElementById("mailAddress");
   const elPassword = document.getElementById("password");
+  const elLoginForm = document.getElementById("loginForm");
+
+  if (window.localStorage.getItem("keepLogin") === "true") {
+    elMailAddress.value = window.localStorage.getItem("mailAddress");
+    elPassword.value = window.localStorage.getItem("password");
+    elLoginForm.submit();
+  }
 
   elMailAddress.addEventListener("keyup", () => {
     if (elMailAddress.value.length === 0 || elPassword.value.length === 0) {
@@ -32,4 +39,18 @@ document.addEventListener("DOMContentLoaded", () => {
       elSendButton.disabled = false;
     }
   });
+
+
 });
+
+function checkKeepLogin() {
+  if (document.getElementById("chk").checked) {
+    window.localStorage.setItem("mailAddress", document.getElementById("mailAddress").value);
+    window.localStorage.setItem("password", document.getElementById("password").value);
+    window.localStorage.setItem("keepLogin", true);
+  }else if(!document.getElementById("chk").checked){
+    window.localStorage.removeItem("mailAddress");
+    window.localStorage.removeItem("password");
+    window.localStorage.setItem("keepLogin", false);
+  }
+}

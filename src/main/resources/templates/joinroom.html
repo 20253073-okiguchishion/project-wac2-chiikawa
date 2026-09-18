@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
+
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.js"></script>
+
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.css">
+
 
     <title>Swack - ルーム参加画面</title>
 
@@ -17,6 +25,7 @@
     />
 
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" href="../static/css/joinroom.css" th:href="@{/css/joinroom.css}" />
   </head>
 
   <body>
@@ -26,7 +35,7 @@
       <form method="post" th:action="@{/joinroom}">
         <div class="form-group mt-4" >
           <label class="fw-bolder">まだ参加していない公開ルーム</label>
-          <select id="list" name="roomId" class="form-select"  multiple>
+          <select id="roomList" name="roomId" class="form-select"  multiple="multiple">
             <option th:each="publicRooms : ${publicRooms}" th:text="${publicRooms.roomName}"th:value="${publicRooms.roomId}">#roomname</option>
           </select>
           <span class="text-secondary ms-2">参加したいルームを選んでください。</span>
@@ -36,7 +45,7 @@
           <a class="text-decoration-none" href="/"
             ><input type="button" class="btn btn-default" value="キャンセル"
           /></a>
-          <button id="send" class="btn btn-default" value="join">参加する</button>
+          <button id="send" class="btn btn-secondary" value="join" disabled>参加する</button>
         </div>
       </form>
     </div>

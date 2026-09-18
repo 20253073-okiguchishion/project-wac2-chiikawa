@@ -106,4 +106,7 @@ public class UserService {
     }
   }
 
+  public String getUserName(String userId) {
+    return userRepository.selectUserName(userId);
+  }
 }

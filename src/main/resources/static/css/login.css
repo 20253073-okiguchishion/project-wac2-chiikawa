@@ -81,9 +81,11 @@ h2 {
 }
 
 .card input[type="checkbox"] {
-  margin: 15px !important;
-  margin-left: 0 !important; /* 上下左右のマージンを10pxに設定 */
-  margin-right: 5px !important; /* 上下左右のマージンを10pxに設定 */
+  margin: 1px !important;
+  margin-left: 0 !important; /* 上下左右のマージンを0pxに設定 */
+  margin-right: 5px !important; /* 上下左右のマージンを5pxに設定 */
+  margin-bottom: 15px !important; /* 上下左右のマージンを15pxに設定 */
+ /* 上下左右のマージンを10pxに設定 */
   appearance: none;           /*Bootstrap消去 */
   float: left;
   margin: 0;
@@ -106,8 +108,8 @@ h2 {
 
 .card span {
   float: left; /* 左寄せに設定 */
-  margin-top: 16px ; /* 上部のマージンを1pxに設定 */
-  margin-left: 0; /* 左部のマージンを5pxに設定 */
+  margin-top: 2px ; /* 上部のマージンを2pxに設定 */
+  margin-left: 0; /* 左部のマージンを0pxに設定 */
   font-size: 0.9em; /* フォントサイズを0.9emに設定 */
 }
 
@@ -132,4 +134,25 @@ h2 {
 
 .signup a[type="signup_link"]:hover {
   text-decoration: underline; /* ホバー時に下線を表示 */
+}
+
+/* ボタンデザイン */
+.btn-pop {
+  position: relative;
+  display: inline-block;
+  padding: 0.25em 0.5em;
+  text-decoration: none;
+  border-radius: 4px;/*角の丸み*/
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.05);
+}
+
+#buttonEye {
+  position: absolute;
+  right: 15px;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  height: 16px;
+  cursor: pointer;
+  z-index: 10;
 }

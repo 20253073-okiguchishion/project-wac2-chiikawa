@@ -28,7 +28,8 @@
   </head>
 
   <body>
-    <div class="container w-90 h-100" style="max-width: 500px">
+    <div class="container w-100 h-100" style="max-width: 700px">
+      <div class="card">
       <h2 id="pageTitle" class="fw-bold mt-4">ルームを作成する</h2>
       <p>
         ルームとはメンバーがコミュニケーションを取る場所です。特定のトピックに基づいてルームを作ると良いでしょう
@@ -41,6 +42,7 @@
           <label class="fw-bolder fs-5 lh-1 d-block"
             ><span id="check_label">パブリック</span></label
           >
+          <br>
           <p id="check_text" class="mt-2">
             このルームは、ワークスペースのメンバーであれば誰でも閲覧・参加することができます。
           </p>
@@ -62,7 +64,7 @@
         </div>
 
         <!-- ユーザー招待 -->
-          <div class="form-group mt-4">
+          <div class="form-group mt-5">
               <label class="fw-bolder">メンバーを招待する</label>
               <br>
               <select id="list" name="inviteUserIds" multiple="multiple">
@@ -80,6 +82,7 @@
         </div>
       </form>
     </div>
+  </div>
     <!-- container -->
 
     <!-- CDN : Bootstrap Bundle with Popper -->

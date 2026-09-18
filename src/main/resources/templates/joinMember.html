@@ -25,6 +25,7 @@
 
       <form method="post" th:action="@{/joinmember}">
         <div class="form-group mt-4" >
+          <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
           <label class="fw-bolder">まだ参加していないメンバー</label>
           <select id="userList" name="userIds" class="form-select"  multiple>
             <option th:each="joinableUsers : ${joinableUsers}" th:text="${joinableUsers.userName}" th:value="${joinableUsers.userId}">#username</option>

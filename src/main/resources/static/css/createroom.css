@@ -59,17 +59,10 @@ body {
   position: static !important;
 }
 
-.ms-parent .ms-drop ul > li label input[type="checkbox"] {
+.li label input[type="checkbox"] {
   position: static !important;
   margin-right: 5px !important;
   float: none !important;
-}
-
-
-.form-group br + span.text-secondary {
-  display: block;
-  clear: both;
-  margin-top: 10px;
 }
 
 .ms-parent {

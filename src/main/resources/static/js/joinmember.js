@@ -1,10 +1,16 @@
-"use strict";
+document.addEventListener("DOMContentLoaded", () => {
+  const elHiddenRoomList = document.getElementById("hiddenRoomId");
+  const elSendInput = document.getElementById("send");
+  elSendInput.value = elHiddenRoomList.getAttribute("value");
+
+});
+
 $(function () {
   const $sendButton = $("#send");
-  const $roomList = $("select");
+  const $userList = $("select");
 
   // multipleSelectの初期化とイベントハンドリング
-  $roomList.multipleSelect({
+  $userList.multipleSelect({
     width: 200,
     // 「すべて」チェックボックスの表示
     formatSelectAll: function () {
@@ -30,7 +36,7 @@ $(function () {
   // ボタンの活性・非活性
   function updateButtonState() {
     // 選択されている値の配列を取得
-    const selectedValues = $roomList.multipleSelect("getSelects");
+    const selectedValues = $userList.multipleSelect("getSelects");
 
     // 1つ以上選択されている場合
     if (selectedValues.length > 0) {

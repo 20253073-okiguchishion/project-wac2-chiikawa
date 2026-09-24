@@ -83,6 +83,13 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  /**
+   * チャットログ編集.
+   * @param chatLogId
+   * @param roomId
+   * @param message
+   * @return redirect:/?roomId= + roomId
+   */
   @PostMapping("/main/edit")
   public String update(
       @RequestParam(name = "chatLogId") Integer chatLogId,

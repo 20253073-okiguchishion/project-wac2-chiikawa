@@ -69,25 +69,4 @@ public class JoinRoomController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
-  // /**
-  //  * ダイレクトメッセージ追加画面表示.
-  //  * @param model
-  //  * @return
-  //  */
-  // @GetMapping("/joindirect")
-  // public String getDirect(Model model) {
-  //   String userId = loginService.getLoginedUserId();
-  //   List<Room> DirectRooms = roomService.getDirectRooms(userId);
-  //   model.addAttribute("DirectRooms", DirectRooms);
-  //   return "joindirect";
-  // }
-
-  // @PostMapping("/joindirect")
-  // public String postDirect (@RequestParam("roomId") String roomId, @RequestParam(name = "userId") Model model) {
-  //     //TODO: process POST request
-
-  //     return "redirect:/?roomId=" + entity;
-  // }
-
-
 }

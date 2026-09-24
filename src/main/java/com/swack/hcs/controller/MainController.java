@@ -2,6 +2,7 @@ package com.swack.hcs.controller;
 
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
 import com.swack.hcs.service.ChatService;
 import com.swack.hcs.service.LoginService;
@@ -15,6 +16,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 /**
  * メインコントローラ.
@@ -81,6 +84,38 @@ public class MainController implements Loggable {
     chatService.saveChatLog(roomId, loginService.getLoginedUserId(), message);
 
     return "redirect:/?roomId=" + roomId;
+  }
+
+  /**
+   * メッセージにスターを付ける
+   *
+   * @param roomId 部屋ID
+   * @param chatLogId チャットログID
+   *
+   * @return メイン画面
+   */
+  @PostMapping("/star")
+  public String star(
+      @RequestParam(name = "roomId") String roomId,
+      @RequestParam(name = "chatLogId") int chatLogId) {
+
+    chatService.star(loginService.getLoginedUserId(), chatLogId);
+
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  /**
+   * ユーザーごとの、スターの付いたメッセージを一覧表示
+   *
+   * @param model モデル
+   */
+  @PostMapping("/staredShow")
+  public String staredShow(Model model) {
+
+    List<StaredChatLog> staredChatLogList = chatService.getStaredChatLogList(loginService.getLoginedUserId());
+
+    model.addAttribute("staredChatLogList", staredChatLogList);
+    return "staredList";
   }
 
 }

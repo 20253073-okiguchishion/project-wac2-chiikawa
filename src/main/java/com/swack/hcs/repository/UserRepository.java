@@ -217,4 +217,5 @@ public class UserRepository {
     params.put("userId", userId);
     return jdbc.queryForObject(SQL, params, String.class);
   }
+
 }

@@ -29,25 +29,27 @@
   </head>
 
   <body>
-    <div class="container w-90 h-100" style="max-width: 500px">
-      <h2 class="fw-bold mt-4">まだ参加していない公開ルームに参加する</h2>
+    <div class="container w-90 h-100" style="max-width: 700px">
+      <div class="card">
+        <h2 class="fw-bold mt-4">まだ参加していない公開ルームに参加する</h2>
 
-      <form method="post" th:action="@{/joinroom}">
-        <div class="form-group mt-4" >
-          <label class="fw-bolder">まだ参加していない公開ルーム</label>
-          <select id="roomList" name="roomId" multiple="multiple">
-            <option th:each="publicRooms : ${publicRooms}" th:text="${publicRooms.roomName}"th:value="${publicRooms.roomId}">#roomname</option>
-          </select>
-          <span class="text-secondary ms-2">参加したいルームを選んでください。</span>
-        </div>
+        <form method="post" th:action="@{/joinroom}">
+          <div class="form-group mt-4" >
+            <label class="fw-bolder">まだ参加していない公開ルーム</label>
+            <select id="roomList" name="roomId" multiple="multiple">
+              <option th:each="publicRooms : ${publicRooms}" th:text="${publicRooms.roomName}"th:value="${publicRooms.roomId}">#roomname</option>
+            </select>
+            <span class="text-secondary ms-2">参加したいルームを選んでください。</span>
+          </div>
 
-        <div class="float-end mt-3">
-          <a class="text-decoration-none" href="/"
-            ><input type="button" class="btn btn-default" value="キャンセル"
-          /></a>
-          <button id="send" class="btn btn-secondary" value="join" disabled>参加する</button>
-        </div>
-      </form>
+          <div class="float-end mt-3">
+            <a class="text-decoration-none" href="/"
+              ><input type="button" class="btn btn-danger" value="キャンセル"
+            /></a>
+            <button id="send" class="btn btn-secondary" value="join" disabled>参加する</button>
+          </div>
+        </form>
+      </div>
     </div>
     <!-- container -->
 

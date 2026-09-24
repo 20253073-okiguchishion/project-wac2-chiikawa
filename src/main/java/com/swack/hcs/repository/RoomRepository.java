@@ -263,7 +263,7 @@ public class RoomRepository {
    * @return まだダイレクトルームに参加していないユーザーの一覧
    */
   public List<UserData> getDirectUsers(String userId) {
-    final String SQL = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND USERID NOT IN (SELECT USERID FROM JOINROOM WHERE ROOMID IN (SELECT ROOMID FROM JOINROOM J JOIN ROOMS R ON J.ROOMID = R.ROOMID WHERE J.USERID = :userId AND R.DIRECTED = TRUE) AND USERID <> :userId)";
+    final String SQL = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND USERID NOT IN (SELECT USERID FROM JOINROOM J1 WHERE J1.ROOMID IN (SELECT J2.ROOMID FROM JOINROOM J2 JOIN ROOMS R ON J2.ROOMID = R.ROOMID WHERE J2.USERID = :userId AND R.DIRECTED = TRUE) AND J1.USERID <> :userId)";
 
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);

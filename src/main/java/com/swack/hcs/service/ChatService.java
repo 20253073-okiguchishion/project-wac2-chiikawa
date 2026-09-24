@@ -82,4 +82,19 @@ public class ChatService {
     chatRepository.saveChatlog(roomId, userId, message);
   }
 
+  /**
+   * チャットログ編集.
+   *
+   * @param chatLogId 編集するチャットログのID
+   * @param userId    ユーザーのID
+   * @param message   新しいメッセージの内容
+   * @return 編集が成功した場合はtrue
+   */
+  public boolean updateMessage(Integer chatLogId, String userId, String message) {
+    int rows = chatRepository.updateMessage(chatLogId, userId, message);
+    if (rows == 1) {
+      return true;
+    }
+    return false;
+  }
 }

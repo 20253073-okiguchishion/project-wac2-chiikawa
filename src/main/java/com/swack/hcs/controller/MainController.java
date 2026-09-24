@@ -83,4 +83,21 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  @PostMapping("/main/edit")
+  public String update(
+      @RequestParam(name = "chatLogId") Integer chatLogId,
+      @RequestParam(name = "roomId") String roomId,
+      @RequestParam(name = "message") String message) {
+
+    String userId = loginService.getLoginedUserId();
+
+    log().info("[/main/edit]chatLogId:" + chatLogId + " userId:" + userId + " message:" + message);
+
+    boolean result = chatService.updateMessage(chatLogId, userId, message);
+    if (!result) {
+      log().warn("[/main/edit]編集失敗 chatLogId:" + chatLogId + " userId:" + userId);
+    }
+
+    return "redirect:/?roomId=" + roomId;
+  }
 }

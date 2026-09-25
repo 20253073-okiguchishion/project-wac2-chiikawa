@@ -76,7 +76,7 @@ public class MainController implements Loggable {
    * @param message メッセージ
    * @return メイン画面
    */
-  @PostMapping("/main")
+  @PostMapping(value = "/main", params = "action=send")
   public String save(
       @RequestParam(name = "roomId") String roomId,
       @RequestParam(name = "message") String message) {
@@ -128,7 +128,7 @@ public class MainController implements Loggable {
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
-  
+
     @PostMapping(value = "/main", params = "action=edit")
     public String editMessage(
     @RequestParam(name = "chatLogId") int chatLogId,

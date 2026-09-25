@@ -60,7 +60,7 @@ public class SignupController implements Loggable {
     }
 
     // 登録済チェック
-    boolean register = isRegistered(name, mailAddress);
+    boolean register = isRegistered(mailAddress);
     if (register) {
       model.addAttribute("errorMsg", AppConstants.MSG_ERR_USERS_ISREGISTERED);
       return "signup";
@@ -91,14 +91,13 @@ public class SignupController implements Loggable {
   /**
    * ユーザーの重複チェック
    *
-   * @param name 氏名
    * @param mailAddress メールアドレス
    * @param model モデル
    *
    * @return すでに登録済のユーザーならtrue、そうでなければfalse
    */
-  public boolean isRegistered(String name, String mailAddress) {
-    boolean result = userService.check(name, mailAddress);
+  public boolean isRegistered(String mailAddress) {
+    boolean result = userService.check(mailAddress);
 
     return result;
   }

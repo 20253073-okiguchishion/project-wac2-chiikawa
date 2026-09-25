@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class LoginController implements Loggable {
 
+  /** ログイン試行回数 */
+  private static int loginCount = 0;
+
   private final ChatRepository chatRepository;
 
   @Autowired
@@ -62,8 +65,23 @@ public class LoginController implements Loggable {
     // ログイン処理
     boolean result = loginService.login(mailAddress, password);
     if (!result) {
-      model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+      // ログイン失敗時に、試行回数がカウントアップ
+      // カウントが５に到達（＝連続５回失敗）したらアカウントをロック
+      loginCount++;
+      if (loginCount >= 5) {
+        userService.accountLock(mailAddress);
+        model.addAttribute("errorMsg", "locked");
+      } else {
+        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+      }
       return "login";
+    } else {
+      // ロックされたアカウントでログインしようとしていないか検証
+      boolean disabled = userService.isLocked(mailAddress);
+      if (disabled) {
+        model.addAttribute("errorMsg", "disabled");
+        return "login";
+      }
     }
 
     // 「ログイン状態保持」のチェックが入っているか？

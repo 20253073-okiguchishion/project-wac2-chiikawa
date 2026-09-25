@@ -19,6 +19,13 @@ import com.swack.hcs.service.LoginService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
 
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * メインコントローラ.
@@ -110,7 +117,7 @@ public class MainController implements Loggable {
    *
    * @param model モデル
    */
-  @PostMapping("/staredShow")
+  @GetMapping("/staredShow")
   public String staredShow(Model model) {
 
     List<StaredChatLog> staredChatLogList = chatService.getStaredChatLogList(loginService.getLoginedUserId());

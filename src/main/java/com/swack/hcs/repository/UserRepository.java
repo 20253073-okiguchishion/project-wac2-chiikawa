@@ -117,16 +117,14 @@ public class UserRepository {
   /**
    * ユーザー新規登録時の、登録済であるか確認
    *
-   * @param userName    登録時に入力されたユーザー名
    * @param mailAddress 登録時に入力されたメールアドレス
    *
    * @return SQLを実行したときに取得された行数(0 or 1)
    */
-  public int userDupticalCheck(String userName, String mailAddress) {
-    final String SQL_DUPTICAL_CHECK = "SELECT username, mailaddress FROM users WHERE username = :userName AND mailaddress = :mailAddress";
+  public int userDupticalCheck(String mailAddress) {
+    final String SQL_DUPTICAL_CHECK = "SELECT mailaddress FROM users WHERE mailaddress = :mailAddress";
 
     Map<String, Object> params = new HashMap<>();
-    params.put("userName", userName);
     params.put("mailAddress", mailAddress);
 
     List<Map<String, Object>> resultList = jdbc.queryForList(SQL_DUPTICAL_CHECK, params);
@@ -219,31 +217,67 @@ public class UserRepository {
   }
 
   /**
-   * 指定されたユーザーIDに対応するパスワードのハッシュを取得する.
-   * @param userId ユーザーID
-   * @return  パスワードのハッシュ
+   * アカウントロック
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 更新された行数
    */
-  public String getUserPasswordHash(String userId) {
-    final String SQL = "SELECT PASSWORD FROM USERS WHERE USERID = :userId";
+  public int accountLock(String mailAddress) {
+    final String SQL = "UPDATE users SET enabled = 'N' WHERE mailaddress = :mailAddress";
+
     Map<String, Object> params = new HashMap<>();
-    params.put("userId", userId);
-    return jdbc.queryForObject(SQL, params, String.class);
+    params.put("mailAddress", mailAddress);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
   }
 
   /**
-   * 指定されたユーザーIDのパスワードを更新する.
+   * ロックされたアカウントでログインしようとしていないか検証
    *
-   * @param userId ユーザーID
-   * @param password 新しいパスワード
+   * @param mailAddress メールアドレス
+   *
+   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   */
+  public boolean isLocked(String mailAddress) {
+    final String SQL = "SELECT enabled FROM users WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    String enabled = "";
+    for (Map<String, Object> map : resultList) {
+      enabled = (String) map.get("enabled");
+    }
+
+    if (enabled.equals("N")) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * （管理者専用）指定したユーザーを強制退会
+   *
+   * @param userId ユーザーＩＤ
+   *
    * @return 更新された行数
    */
-  public int updatePassword(String userId, String password) {
-    final String SQL = "UPDATE USERS SET PASSWORD = :password WHERE USERID = :userId";
+  public int admin_user_delete(String userId) {
+    final String SQL = "DELETE FROM users WHERE userid = :userId";
+
     Map<String, Object> params = new HashMap<>();
-    String newPasswordHash = passwordEncoder.encode(password);
     params.put("userId", userId);
-    params.put("password", newPasswordHash);
+
     int updateRow = jdbc.update(SQL, params);
+
     return updateRow;
   }
+
 }

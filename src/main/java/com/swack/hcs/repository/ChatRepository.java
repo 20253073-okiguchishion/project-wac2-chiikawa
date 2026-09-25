@@ -132,8 +132,7 @@ public class ChatRepository {
         room.createdUserId(),
         true,
         true,
-        2
-    );
+        2);
 
     return direct;
   }
@@ -221,7 +220,7 @@ public class ChatRepository {
   /**
    * メッセージにスターを付ける
    *
-   * @param userId ユーザーID
+   * @param userId    スターを付けたユーザーのID
    * @param chatLogId スターを付ける先のチャットログID
    *
    * @return 保存結果
@@ -295,6 +294,7 @@ public class ChatRepository {
    * @return チャットログリスト
    */
   public List<StaredChatLog> getStaredMessages(String userId) {
+    // だれかがスターを付けたメッセージをすべて取得
     final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
 
     List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
@@ -337,22 +337,60 @@ public class ChatRepository {
   }
 
   /**
-   * メッセージ編集
-   * @param chatLogId
-   * @param userId
-   * @param message
-   * @return 更新された行数
+   * メッセージに付けていたスターを削除
+   *
+   * @param userId    スターを付けたユーザーのID
+   * @param chatLogId スターが付いていたチャットログID
+   *
+   * @return 保存結果
    */
-  public int updateMessage(Integer chatLogId, String userId, String message) {
-    final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND userid = :userId";
+  public boolean deleteStar(String userId, int chatLogId) {
+    // まず、対象のメッセージに対してスターを付けているユーザー一覧を取得
+    final String SQL_SELECT = "SELECT stareduserid FROM chatlog WHERE chatlogid = :chatLogId";
 
-    Map<String, Object> params = new HashMap<>();
-    params.put("chatLogId", chatLogId);
-    params.put("userId", userId);
-    params.put("message", message);
+    Map<String, Object> selectParams = new HashMap<>();
+    selectParams.put("chatLogId", chatLogId);
 
-    int updateRow = jdbc.update(SQL, params);
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL_SELECT, selectParams);
 
-    return updateRow;
+    String staredUserId = "";
+    for (Map<String, Object> map : resultList) {
+      staredUserId = (String) map.get("stareduserid");
+    }
+
+    // ユーザー一覧から、スターを削除したユーザーを取りのぞいてＤＢに再格納
+    StringBuilder ids = new StringBuilder();
+    String[] userIds = staredUserId.split(",");
+
+    for (String id : userIds) {
+      if (!(id.equals(userId))) {
+        if (ids.isEmpty()) {
+          ids.append(id);
+        } else {
+          ids.append(",");
+          ids.append(id);
+        }
+      }
+    }
+
+    String newIds = ids.toString();
+
+    final String SQL_UPDATE = "UPDATE chatlog SET stareduserid = :newIds WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> updateParams = new HashMap<>();
+    updateParams.put("newIds", newIds);
+    updateParams.put("chatLogId", chatLogId);
+
+    int row = jdbc.update(SQL_UPDATE, updateParams);
+
+    if (row != AppConstants.EXPECTED_UPDATE_COUNT) {
+      // 更新件数が異常な場合
+      throw new IncorrectResultSizeDataAccessException(
+          "更新に失敗しました",
+          AppConstants.EXPECTED_UPDATE_COUNT);
+    }
+
+    return true;
+
   }
 }

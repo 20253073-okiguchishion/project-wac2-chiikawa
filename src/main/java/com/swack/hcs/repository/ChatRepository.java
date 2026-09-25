@@ -393,4 +393,26 @@ public class ChatRepository {
     return true;
 
   }
+
+  /**
+   * メッセージの編集
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @param message   新しいメッセージ内容
+   *
+   * @return 更新件数
+   */
+  public int updateMessage(Integer chatLogId, String userId, String message) {
+    final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND userid = :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+    params.put("userId", userId);
+    params.put("message", message);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
 }

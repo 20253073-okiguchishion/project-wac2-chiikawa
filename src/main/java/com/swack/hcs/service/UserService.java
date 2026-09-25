@@ -123,6 +123,38 @@ public class UserService {
   }
 
   /**
+   * パスワードの妥当性を検証する.
+   * パスワードは8文字以上で、少なくとも1つの小文字、1つの大文字、1つの数字を含む必要があります。
+   *
+   * @param password 検証するパスワード
+   * @return 妥当なパスワードであればtrue、そうでなければfalse
+   */
+  public boolean isPasswordValid(String password) {
+    if (password.length() < 8) {
+      return false;
+    }
+    Pattern p = Pattern.compile("\\p{Lower}+");
+    Matcher m = p.matcher(password);
+    if (!m.find()) {
+      return false;
+    }
+
+    Pattern p2 = Pattern.compile("\\p{Upper}+");
+    Matcher m2 = p2.matcher(password);
+    if (!(m2.find())) {
+      return false;
+    }
+
+    Pattern p3 = Pattern.compile("\\d+");
+    Matcher m3 = p3.matcher(password);
+    if (!(m3.find())) {
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
    * アカウントロック
    * ログインに連続５回失敗した場合、または３週間ログインがない場合はアカウントを停止（有効性を N に変更）
    *
@@ -166,5 +198,33 @@ public class UserService {
     }
 
     return true;
+  }
+
+
+
+  /**
+   * パスワードの妥当性を検証する.
+   * @param userId
+   * @param currentPassword
+   * @param newPassword
+   * @return パスワード変更が成功した場合はtrue、失敗した場合はfalse
+   */
+  public boolean changePassword(String userId, String currentPassword, String newPassword) {
+    // 現在のパスワードが正しいか確認
+    String storedPasswordHash = userRepository.getUserPasswordHash(userId);
+    if (!passwordEncoder.matches(currentPassword, storedPasswordHash)) {
+      return false;
+    }
+    if (!isPasswordValid(newPassword)) {
+      return false;
+    }
+
+    int rows = userRepository.updatePassword(userId, newPassword);
+
+    if (rows == 1) {
+      return true;
+    } else {
+      return false;
+    }
   }
 }

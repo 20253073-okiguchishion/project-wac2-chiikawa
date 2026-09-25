@@ -19,7 +19,6 @@ import com.swack.hcs.service.LoginService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
 
-
 /**
  * メインコントローラ.
  */
@@ -110,7 +109,7 @@ public class MainController implements Loggable {
    *
    * @param model モデル
    */
-  @PostMapping("/staredShow")
+  @GetMapping("/staredShow")
   public String staredShow(Model model) {
 
     List<StaredChatLog> staredChatLogList = chatService.getStaredChatLogList(loginService.getLoginedUserId());

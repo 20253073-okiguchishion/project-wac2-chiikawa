@@ -105,4 +105,15 @@ public class ChatService {
 
     return staredChatLogList;
   }
+
+  /**
+   * メッセージに付けていたスターを削除
+   *
+   * @param userId    スターを付けたユーザーのID
+   * @param chatLogId スターが付いていたチャットログID
+   *
+   */
+  public void deleteStar(String userId, int chatLogId) {
+    chatRepository.deleteStar(userId, chatLogId);
+  }
 }

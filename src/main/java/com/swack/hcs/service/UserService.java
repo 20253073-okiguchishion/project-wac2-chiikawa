@@ -109,4 +109,26 @@ public class UserService {
   public String getUserName(String userId) {
     return userRepository.selectUserName(userId);
   }
+
+  /**
+   * （管理者専用）指定したユーザーを強制退会
+   *
+   * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
+   *
+   * @return 成功可否
+   */
+  public boolean admin_user_delete(String userIds) {
+    String[] ids = userIds.split(",");
+
+    // 複数ある可能性もあるので、拡張for文で処理
+    for (String id : ids) {
+      int rows = userRepository.admin_user_delete(id);
+
+      if (!(rows == 1)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
 }

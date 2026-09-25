@@ -218,4 +218,22 @@ public class UserRepository {
     return jdbc.queryForObject(SQL, params, String.class);
   }
 
+  /**
+   * （管理者専用）指定したユーザーを強制退会
+   *
+   * @param userId ユーザーＩＤ
+   *
+   * @return 更新された行数
+   */
+  public int admin_user_delete(String userId) {
+    final String SQL = "DELETE FROM users WHERE userid = :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
+
 }

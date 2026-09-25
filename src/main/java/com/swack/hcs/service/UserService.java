@@ -75,6 +75,44 @@ public class UserService {
   }
 
   /**
+   * （新規登録用）パスワードの妥当性チェック
+   * パスワードは、８文字以上で、大文字、小文字、数字すべて併用されていなければなりません。
+   *
+   *  @param password パスワード
+   *
+   *  @return 問題がなければtrue、そうでなければfalse
+   */
+  public boolean isPasswordValid(String password) {
+    // ８文字以上であるか？
+    if (!(password.length() >= 8)) {
+      return false;
+    }
+
+    // 大文字が含まれているか？
+    Pattern p_upper = Pattern.compile("\\p{Upper}+");
+    Matcher m_upper = p_upper.matcher(password);
+    if (!(m_upper.find())) {
+      return false;
+    }
+
+    // 小文字が含まれているか？
+    Pattern p_lower = Pattern.compile("\\p{Lower}+");
+    Matcher m_lower = p_lower.matcher(password);
+    if (!(m_lower.find())) {
+      return false;
+    }
+
+    // 数字が含まれているか？
+    Pattern p_number = Pattern.compile("\\d+");
+    Matcher m_number = p_number.matcher(password);
+    if (!(m_number.find())) {
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
    * 指定のユーザーのログイン状態を保持
    *
    * @param userId ユーザーID

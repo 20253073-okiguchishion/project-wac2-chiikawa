@@ -55,3 +55,30 @@ function logout() {
   window.localStorage.setItem("keepLogin", false);
   elLogoutForm.submit();
 }
+
+// 編集ボタンがクリックされたときの処理
+//ボタン要素取得
+let editButton = document.getElementById("edit-button");
+let cancelButton = document.getElementById("cancel-button");
+//編集フォーム要素取得
+let editForm = document.getElementById("edit-form");
+
+//styleのdisplayを変更する関数
+let changeElement = (el)=> {
+
+  if(el.style.display==''){
+    el.style.display='none';
+  }else{
+    el.style.display='';
+  }
+
+}
+
+//上記関数をボタンクリック時に実行
+editButton.addEventListener('click', ()=> {
+  changeElement(editForm);
+}, false);
+
+cancelButton.addEventListener('click', () => {
+  changeElement(editForm);
+}, false);

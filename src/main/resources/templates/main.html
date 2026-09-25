@@ -95,17 +95,32 @@
                   />
                 </div>
                 <div class="log-box">
-                  <div class="log-box-header">
-                    <p class="log-name">
-                      <span th:text="${chatLog.userName}">#userName</span>
-                      <span class="log-time"
-                        >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
-                      >
+                  <form class="log-box-float-button" th:action="@{/main}" method="post">
+                    <div class="log-box-header">
+                      <p class="log-name">
+                        <span th:text="${chatLog.userName}">#userName</span>
+                        <span class="log-time"
+                          >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
+                        >
+                      </p>
+                      <div>
+                        <button id="edit-button" class="btn btn-outline-success btn-sm" type="button" value="edit" >編集</button>
+                        <button class="btn btn-outline-danger btn-sm" type="submit" value="delete">削除</button>
+                      </div>
+                    </div>
+                    <p>
+                      <article>
+                          <div id="edit-form" class="edit-form" style="display: none;">
+                            <textarea type="text" name="message"  th:placeholder="${chatLog.message}"></textarea>
+                            <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
+                            <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                            <button class="btn btn-outline-primary btn-sm" type="submit" value="update">更新</button>
+                            <button id="cancel-button" class="btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
+                          </div>
+                        </article>
+                      <span id="message"th:text="${chatLog.message}" >#message</span>
                     </p>
-                  </div>
-                  <p>
-                    <span th:text="${chatLog.message}">#message</span>
-                  </p>
+                  </form>
                 </div>
               </div>
               <!-- log-area -->
@@ -113,7 +128,7 @@
           </div>
           <!--contents-main -->
           <div class="contents-footer">
-            <form id="messageForm" th:action="main" method="post">
+            <form id="messageForm" th:action="@{/main}" method="post">
               <input type="hidden" name="roomId" th:value="${room.roomId}" />
               <div class="form-wrap input-group">
                 <input type="text" class="form-control" placeholder="メッセージを入力" id="message" name="message" autocomplete="off" />

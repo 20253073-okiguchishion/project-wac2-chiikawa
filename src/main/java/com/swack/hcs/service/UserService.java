@@ -1,12 +1,16 @@
 package com.swack.hcs.service;
 
-import com.swack.hcs.bean.UserData;
-import com.swack.hcs.repository.UserRepository;
-import com.swack.hcs.util.AppConstants;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.swack.hcs.bean.UserData;
+import com.swack.hcs.repository.UserRepository;
+import com.swack.hcs.util.AppConstants;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 /**
  * ユーザー機能を実行するサービスクラス.
@@ -18,6 +22,9 @@ public class UserService {
 
   @Autowired
   private UserRepository userRepository;
+
+  @Autowired
+  private PasswordEncoder passwordEncoder;
 
   /**
    * 指定されたメールアドレスに基づいたユーザー情報取得.
@@ -106,6 +113,11 @@ public class UserService {
     }
   }
 
+  /**
+   * 指定されたユーザーIDに基づいたユーザー名取得.
+   * @param userId
+   * @return ユーザー名
+   */
   public String getUserName(String userId) {
     return userRepository.selectUserName(userId);
   }

@@ -1,5 +1,15 @@
 package com.swack.hcs.controller;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
@@ -73,7 +83,7 @@ public class MainController implements Loggable {
    * @param message メッセージ
    * @return メイン画面
    */
-  @PostMapping("/main")
+  @PostMapping(value = "/main", params = "action=send")
   public String save(
       @RequestParam(name = "roomId") String roomId,
       @RequestParam(name = "message") String message) {
@@ -115,5 +125,30 @@ public class MainController implements Loggable {
     model.addAttribute("staredChatLogList", staredChatLogList);
     return "staredList";
   }
+
+  /**
+   * メッセージ編集
+   * @param chatLogId
+   * @param message
+   * @param roomId
+   * @param model
+   * @param redirectAttributes
+   * @return メッセージ編集後のメイン画面
+   */
+
+    @PostMapping(value = "/main", params = "action=edit")
+    public String editMessage(
+    @RequestParam(name = "chatLogId") int chatLogId,
+    @RequestParam(name = "message") String message,
+    @RequestParam(name = "roomId") String roomId,
+        Model model, RedirectAttributes redirectAttributes) {
+      String userId = loginService.getLoginedUserId();
+      boolean updated = chatService.updateMessage(chatLogId, userId, message);
+      if (!updated) {
+        redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");
+        return "redirect:/?roomId=" + roomId;
+      }
+      return "redirect:/?roomId=" + roomId;
+    }
 
 }

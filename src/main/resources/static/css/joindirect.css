@@ -1,25 +1,72 @@
 body {
-  margin: 0;
-  padding: 0;
+  margin: 0; /* 上下の余白を0に設定 */
+  padding: 0; /* 背景色を設定 */
   background: linear-gradient(#2f62ef96, #d406ae40);/*背景色*/
-  min-height: 100vh;
+  min-height: 100vh; /* ビューポートの高さを100%に設定 */
   background-attachment: fixed;/*背景を固定*/
   overflow: hidden;/*スクロールできないように設定*/
 }
 .card {
-  margin: 0;
-  margin-top: 10%;
-  width: 100%;
-  padding: 30px;
-  padding-top: 20px;
-  background-color: #efefef;
-  border-radius: 5px;
-  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-
-  text-align: left;
+  margin: 0; /* 上のマージンを0に設定 */
+  margin-top: 10%; /* 上のマージンを10%に設定 */
+  width: 100%; /* 幅を100%に設定 */
+  padding: 30px; /* 内側の余白を設定 */
+  padding-top: 20px; /* 内側の余白を設定 */
+  background-color: #efefef; /* 背景色を設定 */
+  border-radius: 5px; /* 角を丸くする */
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3); /* カードの影を設定 */
+  text-align: left; /* テキストを左寄せにする */
 }
 
+/* span要素のスタイルを調整 */
 .form-group {
-  padding-left: 20px;
-  padding-top: -10px;
+  padding-left: 20px; /* 左の余白を20pxに設定 */
+  padding-top: -10px; /* 上の余白を-10pxに設定 */
+}
+
+/* チェックボックスのスタイルを調整 */
+.colorback {
+  background-color: #ffffff; /* 背景色を設定 */
+}
+
+/* チェックボックスの親要素のスタイルを調整 */
+input[type="radio"] {
+  -webkit-appearance: none; /* デフォルトのラジオボタンのスタイルを無効化 */
+  display: inline-block; /* インラインブロックに指定 */
+  margin: 10px; /* 上下のマージンを10pxに設定 */
+  width: 24px; /* 幅を24pxに設定 */
+  height: 24px; /* 高さを24pxに設定 */
+  border-radius: 12px; /* 角を丸くする */
+  cursor: pointer; /* カーソルをポインターに設定 */
+  vertical-align: middle; /* 垂直方向の位置を中央に設定 */
+  box-shadow: white 0 1px 1px, inset gray 0 0 0 1px; /* ボックスの影を設定 */
+  background-color: white; /* 背景色を設定 */
+  background-image: -webkit-radial-gradient( lightblue 0%, blue 15%, lightblue 28%, white 70% ); /* 背景画像を設定 */
+  background-repeat: no-repeat; /* 背景画像の繰り返しを無効化 */
+  -webkit-transition: background-position .15s cubic-bezier(.8, 0, 1, 1), /* 背景位置の変化にアニメーションを設定 */
+    -webkit-transform .25s cubic-bezier(.8, 0, 1, 1); /* 変形の変化にアニメーションを設定 */
+  outline: none; /* フォーカス時のアウトラインを無効化 */
+}
+
+/* チェックボックスのスタイルを調整 */
+input[type="radio"]:checked {
+  -webkit-transition: background-position .2s .15s cubic-bezier(0, 0, .2, 1), /* 背景位置の変化にアニメーションを設定 */
+    -webkit-transform .25s cubic-bezier(0, 0, .2, 1); /* 変形の変化にアニメーションを設定 */
+}
+
+/* チェックボックスがアクティブなときのスタイルを調整 */
+input[type="radio"]:active {
+  -webkit-transform: scale(1.5); /* 変形を1.5倍に拡大 */
+  -webkit-transition: -webkit-transform .1s cubic-bezier(0, 0, .2, 1); /* 変形の変化にアニメーションを設定 */
+}
+
+/* チェックボックスがアクティブなときのスタイルを調整 */
+input[type="radio"],
+input[type="radio"]:active {
+  background-position: 0 24px; /* 背景位置を設定 */
+}
+
+/* チェックボックスが選択されているときのスタイルを調整 */
+input[type="radio"]:checked {
+  background-position: 0 0; /* 背景位置を設定 */
 }

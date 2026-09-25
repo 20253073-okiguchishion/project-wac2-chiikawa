@@ -106,6 +106,13 @@ public class ChatService {
     return staredChatLogList;
   }
 
+  /**
+   * メッセージを更新する
+   * @param chatLogId
+   * @param userId
+   * @param message
+   * @return 更新に成功した場合はtrue、失敗した場合はfalse
+   */
   public boolean updateMessage(Integer chatLogId, String userId, String message) {
     int rows = chatRepository.updateMessage(chatLogId, userId, message);
     if (rows == 1) {

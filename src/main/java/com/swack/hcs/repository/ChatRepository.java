@@ -336,6 +336,13 @@ public class ChatRepository {
     return staredChatLogList;
   }
 
+  /**
+   * メッセージ編集
+   * @param chatLogId
+   * @param userId
+   * @param message
+   * @return 更新された行数
+   */
   public int updateMessage(Integer chatLogId, String userId, String message) {
     final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND userid = :userId";
 

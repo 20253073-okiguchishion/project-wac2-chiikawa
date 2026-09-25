@@ -116,4 +116,21 @@ public class ChatService {
   public void deleteStar(String userId, int chatLogId) {
     chatRepository.deleteStar(userId, chatLogId);
   }
+
+  /**
+   * メッセージの編集
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @param message   新しいメッセージ内容
+   *
+   * @return 編集が成功した場合はtrue、失敗した場合はfalse
+   */
+  public boolean updateMessage(Integer chatLogId, String userId, String message) {
+    int rows = chatRepository.updateMessage(chatLogId, userId, message);
+    if (rows == 1) {
+      return true;
+    }
+    return false;
+  }
 }

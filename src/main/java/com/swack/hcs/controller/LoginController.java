@@ -41,9 +41,9 @@ public class LoginController implements Loggable {
    */
   @GetMapping("/login")
   public String get() {
-    /*if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
+    if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
       return "redirect:/?roomId=R0000";
-    }*/
+    }
     return "login";
   }
 

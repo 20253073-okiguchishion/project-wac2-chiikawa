@@ -32,34 +32,29 @@ public class PasswordController implements Loggable {
 
   @PostMapping("/changepassword")
   public String post(
-      @RequestParam(name = "currentpassword") String currentpassword,
-      @RequestParam(name = "newpassword") String newpassword,
-      @RequestParam(name = "confirmpassword") String confirmpassword,
+      @RequestParam(name = "currentpassword") String currentPassword,
+      @RequestParam(name = "newpassword") String newPassword,
+      @RequestParam(name = "confirmpassword") String confirmPassword,
       HttpSession session,
       Model model) {
 
-    // ログイン中のユーザー情報を取得する前提
-    UserData loginUser = (UserData) session.getAttribute("loginUser");
-    if (loginUser == null) {
-      model.addAttribute("errorMessage", "ログインしていません。");
+    // パスワード確認
+    if (!newPassword.equals(confirmPassword)) {
+      model.addAttribute("errorMessage", "新しいパスワードと確認用パスワードが一致しません。");
       return "changepassword";
     }
 
-    if (!newpassword.equals(confirmpassword)) {
-      model.addAttribute("errorMessage", "新しいパスワードが一致しません。");
-      return "changepassword";
-    }
-
-    // 現在のパスワードが正しいか確認
-    if (!userService.isPasswordValid(currentpassword)) {
-      model.addAttribute("errorMessage", "現在のパスワードが違います。");
-      return "changepassword";
-    }
-
+    String userId = loginService.getLoginedUserId();
     // パスワード変更
-    userService.changePassword(loginService.getLoginedUserId(), currentpassword, newpassword);
+    boolean updated = userService.changePassword(userId, currentPassword, newPassword);
 
-    model.addAttribute("Message", "パスワードを変更しました。");
-    return "changepassword";
+    if (!updated) {
+      model.addAttribute("errorMessage", "パスワードの変更に失敗しました。");
+      return "changepassword";
+    }
+
+    // パスワード変更成功後、セッションを無効化してログアウト
+    session.invalidate();
+    return "redirect:/login?passwordChanged=true";
   }
 }

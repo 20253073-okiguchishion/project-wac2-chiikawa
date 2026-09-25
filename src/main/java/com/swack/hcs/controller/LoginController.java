@@ -40,12 +40,18 @@ public class LoginController implements Loggable {
    * @return 前回ログインしたユーザーの、ログイン状態保持になっていればチャット画面、されていなければログイン画面
    */
   @GetMapping("/login")
-  public String get() {
+  public String get(@RequestParam(name = "passwordchanged", required = false, defaultValue = "false") boolean passwordChanged, Model model) {
     if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
       return "redirect:/?roomId=R0000";
     }
+
+    if (passwordChanged) {
+      model.addAttribute("successMessage", "パスワードが正常に変更されました。");
+    }
+
     return "login";
   }
+
 
   /**
    * ログイン.

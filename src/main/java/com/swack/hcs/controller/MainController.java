@@ -119,6 +119,16 @@ public class MainController implements Loggable {
     return "staredList";
   }
 
+  /**
+   * メッセージ編集
+   * @param chatLogId
+   * @param message
+   * @param roomId
+   * @param model
+   * @param redirectAttributes
+   * @return メッセージ編集後のメイン画面
+   */
+  
     @PostMapping(value = "/main", params = "action=edit")
     public String editMessage(
     @RequestParam(name = "chatLogId") int chatLogId,

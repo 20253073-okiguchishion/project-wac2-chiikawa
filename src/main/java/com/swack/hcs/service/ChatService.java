@@ -107,11 +107,24 @@ public class ChatService {
   }
 
   /**
-   * メッセージを更新する
-   * @param chatLogId
-   * @param userId
-   * @param message
-   * @return 更新に成功した場合はtrue、失敗した場合はfalse
+   * メッセージに付けていたスターを削除
+   *
+   * @param userId    スターを付けたユーザーのID
+   * @param chatLogId スターが付いていたチャットログID
+   *
+   */
+  public void deleteStar(String userId, int chatLogId) {
+    chatRepository.deleteStar(userId, chatLogId);
+  }
+
+  /**
+   * メッセージの編集
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @param message   新しいメッセージ内容
+   *
+   * @return 編集が成功した場合はtrue、失敗した場合はfalse
    */
   public boolean updateMessage(Integer chatLogId, String userId, String message) {
     int rows = chatRepository.updateMessage(chatLogId, userId, message);

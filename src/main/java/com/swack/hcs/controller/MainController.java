@@ -19,7 +19,6 @@ import com.swack.hcs.service.LoginService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
 
-
 /**
  * メインコントローラ.
  */
@@ -76,7 +75,7 @@ public class MainController implements Loggable {
    * @param message メッセージ
    * @return メイン画面
    */
-  @PostMapping("/main")
+  @PostMapping(value = "/main", params = "action=send")
   public String save(
       @RequestParam(name = "roomId") String roomId,
       @RequestParam(name = "message") String message) {
@@ -110,7 +109,7 @@ public class MainController implements Loggable {
    *
    * @param model モデル
    */
-  @PostMapping("/staredShow")
+  @GetMapping("/staredShow")
   public String staredShow(Model model) {
 
     List<StaredChatLog> staredChatLogList = chatService.getStaredChatLogList(loginService.getLoginedUserId());
@@ -128,7 +127,7 @@ public class MainController implements Loggable {
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
-  
+
     @PostMapping(value = "/main", params = "action=edit")
     public String editMessage(
     @RequestParam(name = "chatLogId") int chatLogId,

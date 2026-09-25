@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class LoginController implements Loggable {
 
+  /** ログイン試行回数 */
+  private static int loginCount = 0;
+
   private final ChatRepository chatRepository;
 
   @Autowired
@@ -37,12 +40,18 @@ public class LoginController implements Loggable {
    * @return 前回ログインしたユーザーの、ログイン状態保持になっていればチャット画面、されていなければログイン画面
    */
   @GetMapping("/login")
-  public String get() {
-    /*if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
+  public String get(@RequestParam(name = "passwordchanged", required = false, defaultValue = "false") boolean passwordChanged, Model model) {
+    if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
       return "redirect:/?roomId=R0000";
-    }*/
+    }
+
+    if (passwordChanged) {
+      model.addAttribute("successMessage", "パスワードが正常に変更されました。");
+    }
+
     return "login";
   }
+
 
   /**
    * ログイン.
@@ -62,8 +71,23 @@ public class LoginController implements Loggable {
     // ログイン処理
     boolean result = loginService.login(mailAddress, password);
     if (!result) {
-      model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+      // ログイン失敗時に、試行回数がカウントアップ
+      // カウントが５に到達（＝連続５回失敗）したらアカウントをロック
+      loginCount++;
+      if (loginCount >= 5) {
+        userService.accountLock(mailAddress);
+        model.addAttribute("errorMsg", "locked");
+      } else {
+        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+      }
       return "login";
+    } else {
+      // ロックされたアカウントでログインしようとしていないか検証
+      boolean disabled = userService.isLocked(mailAddress);
+      if (disabled) {
+        model.addAttribute("errorMsg", "disabled");
+        return "login";
+      }
     }
 
     // 「ログイン状態保持」のチェックが入っているか？

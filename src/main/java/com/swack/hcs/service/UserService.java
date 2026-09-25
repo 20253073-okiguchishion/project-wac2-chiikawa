@@ -58,14 +58,14 @@ public class UserService {
 
   /**
    * ユーザーの重複チェック
+   * メールアドレスがDBに存在する場合、登録済ユーザーと判断します。
    *
-   * @param userName 氏名
    * @param mailAddress メールアドレス
    *
    * @return 重複があればtrue、なければfalse
    */
-  public boolean check(String userName, String mailAddress) {
-    int rows = userRepository.userDupticalCheck(userName, mailAddress);
+  public boolean check(String mailAddress) {
+    int rows = userRepository.userDupticalCheck(mailAddress);
 
     if (rows == 1) {
       return true;
@@ -123,41 +123,29 @@ public class UserService {
   }
 
   /**
-   * パスワードの妥当性チェック.
+   * パスワードの妥当性を検証する.
+   * パスワードは8文字以上で、少なくとも1つの小文字、1つの大文字、1つの数字を含む必要があります。
    *
-   * @param password パスワード
-   * @return 妥当な場合はtrue、そうでなければfalse
+   * @param password 検証するパスワード
+   * @return 妥当なパスワードであればtrue、そうでなければfalse
    */
   public boolean isPasswordValid(String password) {
     if (password.length() < 8) {
       return false;
     }
-    // パスワードは、大文字小文字数字が併用されているか？
-    // 小文字の有無チェック
-    // 小文字が1文字以上というパターンを生成
     Pattern p = Pattern.compile("\\p{Lower}+");
-
-    // 入力されたパスワードと照合
     Matcher m = p.matcher(password);
     if (!m.find()) {
       return false;
     }
 
-    // 大文字の有無チェック
-    // 大文字が1文字以上というパターンを生成
     Pattern p2 = Pattern.compile("\\p{Upper}+");
-
-    // 入力されたパスワードと照合
     Matcher m2 = p2.matcher(password);
     if (!(m2.find())) {
       return false;
     }
 
-    // 数字の有無チェック
-    // 数字が1文字以上というパターンを生成
     Pattern p3 = Pattern.compile("\\d+");
-
-    // 入力されたパスワードと照合
     Matcher m3 = p3.matcher(password);
     if (!(m3.find())) {
       return false;
@@ -166,6 +154,61 @@ public class UserService {
     return true;
   }
 
+  /**
+   * アカウントロック
+   * ログインに連続５回失敗した場合、または３週間ログインがない場合はアカウントを停止（有効性を N に変更）
+   *
+   * @param mailAddress メールアドレス
+   */
+  public void accountLock(String mailAddress) {
+    userRepository.accountLock(mailAddress);
+  }
+
+  /**
+   * ロックされたアカウントでログインしようとしていないか検証
+   * ユーザーIDとパスワードでユーザーデータは取得できたものの、有効性が N ＝無効になっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   */
+  public boolean isLocked(String mailAddress) {
+    boolean result = userRepository.isLocked(mailAddress);
+
+    return result;
+  }
+
+  /**
+   * （管理者専用）指定したユーザーを強制退会
+   *
+   * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
+   *
+   * @return 成功可否
+   */
+  public boolean admin_user_delete(String userIds) {
+    String[] ids = userIds.split(",");
+
+    // 複数ある可能性もあるので、拡張for文で処理
+    for (String id : ids) {
+      int rows = userRepository.admin_user_delete(id);
+
+      if (!(rows == 1)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+
+
+  /**
+   * パスワードの妥当性を検証する.
+   * @param userId
+   * @param currentPassword
+   * @param newPassword
+   * @return パスワード変更が成功した場合はtrue、失敗した場合はfalse
+   */
   public boolean changePassword(String userId, String currentPassword, String newPassword) {
     // 現在のパスワードが正しいか確認
     String storedPasswordHash = userRepository.getUserPasswordHash(userId);

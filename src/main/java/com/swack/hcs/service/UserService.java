@@ -1,12 +1,16 @@
 package com.swack.hcs.service;
 
-import com.swack.hcs.bean.UserData;
-import com.swack.hcs.repository.UserRepository;
-import com.swack.hcs.util.AppConstants;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.swack.hcs.bean.UserData;
+import com.swack.hcs.repository.UserRepository;
+import com.swack.hcs.util.AppConstants;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 /**
  * ユーザー機能を実行するサービスクラス.
@@ -18,6 +22,9 @@ public class UserService {
 
   @Autowired
   private UserRepository userRepository;
+
+  @Autowired
+  private PasswordEncoder passwordEncoder;
 
   /**
    * 指定されたメールアドレスに基づいたユーザー情報取得.
@@ -106,7 +113,75 @@ public class UserService {
     }
   }
 
+  /**
+   * 指定されたユーザーIDに基づいたユーザー名取得.
+   * @param userId
+   * @return ユーザー名
+   */
   public String getUserName(String userId) {
     return userRepository.selectUserName(userId);
+  }
+
+  /**
+   * パスワードの妥当性チェック.
+   *
+   * @param password パスワード
+   * @return 妥当な場合はtrue、そうでなければfalse
+   */
+  public boolean isPasswordValid(String password) {
+    if (password.length() < 8) {
+      return false;
+    }
+    // パスワードは、大文字小文字数字が併用されているか？
+    // 小文字の有無チェック
+    // 小文字が1文字以上というパターンを生成
+    Pattern p = Pattern.compile("\\p{Lower}+");
+
+    // 入力されたパスワードと照合
+    Matcher m = p.matcher(password);
+    if (!m.find()) {
+      return false;
+    }
+
+    // 大文字の有無チェック
+    // 大文字が1文字以上というパターンを生成
+    Pattern p2 = Pattern.compile("\\p{Upper}+");
+
+    // 入力されたパスワードと照合
+    Matcher m2 = p2.matcher(password);
+    if (!(m2.find())) {
+      return false;
+    }
+
+    // 数字の有無チェック
+    // 数字が1文字以上というパターンを生成
+    Pattern p3 = Pattern.compile("\\d+");
+
+    // 入力されたパスワードと照合
+    Matcher m3 = p3.matcher(password);
+    if (!(m3.find())) {
+      return false;
+    }
+
+    return true;
+  }
+
+  public boolean changePassword(String userId, String currentPassword, String newPassword) {
+    // 現在のパスワードが正しいか確認
+    String storedPasswordHash = userRepository.getUserPasswordHash(userId);
+    if (!passwordEncoder.matches(currentPassword, storedPasswordHash)) {
+      return false;
+    }
+    if (!isPasswordValid(newPassword)) {
+      return false;
+    }
+
+    int rows = userRepository.updatePassword(userId, newPassword);
+
+    if (rows == 1) {
+      return true;
+    } else {
+      return false;
+    }
   }
 }

@@ -218,4 +218,32 @@ public class UserRepository {
     return jdbc.queryForObject(SQL, params, String.class);
   }
 
+  /**
+   * 指定されたユーザーIDに対応するパスワードのハッシュを取得する.
+   * @param userId ユーザーID
+   * @return  パスワードのハッシュ
+   */
+  public String getUserPasswordHash(String userId) {
+    final String SQL = "SELECT PASSWORD FROM USERS WHERE USERID = :userId";
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+    return jdbc.queryForObject(SQL, params, String.class);
+  }
+
+  /**
+   * 指定されたユーザーIDのパスワードを更新する.
+   *
+   * @param userId ユーザーID
+   * @param password 新しいパスワード
+   * @return 更新された行数
+   */
+  public int updatePassword(String userId, String password) {
+    final String SQL = "UPDATE USERS SET PASSWORD = :password WHERE USERID = :userId";
+    Map<String, Object> params = new HashMap<>();
+    String newPasswordHash = passwordEncoder.encode(password);
+    params.put("userId", userId);
+    params.put("password", newPasswordHash);
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
 }

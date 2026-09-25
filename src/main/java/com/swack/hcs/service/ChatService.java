@@ -105,4 +105,12 @@ public class ChatService {
 
     return staredChatLogList;
   }
+
+  public boolean updateMessage(Integer chatLogId, String userId, String message) {
+    int rows = chatRepository.updateMessage(chatLogId, userId, message);
+    if (rows == 1) {
+      return true;
+    }
+    return false;
+  }
 }

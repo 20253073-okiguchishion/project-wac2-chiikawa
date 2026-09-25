@@ -104,20 +104,19 @@
                         >
                       </p>
                       <div>
-                        <button id="edit-button" class="btn btn-outline-success btn-sm" type="button" value="edit" >編集</button>
+                        <button id="edit-button" class="btn btn-outline-success btn-sm" type="button"  >編集</button>
                         <button class="btn btn-outline-danger btn-sm" type="submit" value="delete">削除</button>
                       </div>
                     </div>
                     <p>
-                      <article>
-                          <div id="edit-form" class="edit-form" style="display: none;">
-                            <textarea type="text" name="message"  th:placeholder="${chatLog.message}"></textarea>
-                            <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
-                            <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                            <button class="btn btn-outline-primary btn-sm" type="submit" value="update">更新</button>
-                            <button id="cancel-button" class="btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
-                          </div>
-                        </article>
+                      <!-- 編集form -->
+                      <div id="edit-form" class="edit-form" style="display: none;">
+                        <input type="text" name="message"  th:placeholder="${chatLog.message}" />
+                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
+                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                        <button class="btn btn-outline-primary btn-sm" type="submit" name="action" value="edit">更新</button>
+                        <button id="cancel-button" class="btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
+                      </div>
                       <span id="message"th:text="${chatLog.message}" >#message</span>
                     </p>
                   </form>
@@ -132,7 +131,7 @@
               <input type="hidden" name="roomId" th:value="${room.roomId}" />
               <div class="form-wrap input-group">
                 <input type="text" class="form-control" placeholder="メッセージを入力" id="message" name="message" autocomplete="off" />
-                <button type="submit" class="btn btn-secondary" id="send">
+                <button type="submit" class="btn btn-secondary" id="send" name="action" value="send" >
                   <img th:src="@{/images/send.png}" alt="送信" style="width: 30px; height: auto;" />
                 </button>
               </div>

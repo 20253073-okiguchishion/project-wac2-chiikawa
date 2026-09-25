@@ -2,6 +2,7 @@ package com.swack.hcs.repository;
 
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.util.AppConstants;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -21,6 +23,10 @@ public class ChatRepository {
 
   @Autowired
   private NamedParameterJdbcTemplate jdbc;
+
+  // パラメータなしでSQLを実行する場合はこちら
+  @Autowired
+  private JdbcTemplate jdbc_without_params;
 
   /**
    * チャットログリスト取得.
@@ -213,11 +219,128 @@ public class ChatRepository {
   }
 
   /**
-   * 指定されたチャットログID、ユーザーIDに対応するメッセージを更新する.
+   * メッセージにスターを付ける
+   *
+   * @param userId ユーザーID
+   * @param chatLogId スターを付ける先のチャットログID
+   *
+   * @return 保存結果
+   */
+  public boolean star(String userId, int chatLogId) {
+    // ユーザーＩＤを取り出す
+    // 取り出した後、新たにスターを付けたユーザーを末尾に連結して再度DBに格納
+    String userIds = getStaredUserId(chatLogId);
+
+    // ID連結 対象のメッセージにスターを付けたユーザーのID一覧
+    StringBuilder ids = new StringBuilder();
+
+    // 取り出したユーザーＩＤが空白でない場合
+    if (userIds.length() > 1) {
+      ids.append(userIds);
+      ids.append(",");
+      ids.append(userId);
+    } else {
+      ids.append(userId);
+    }
+
+    String newIds = ids.toString();
+
+    // 対象のメッセージにスターを付けたユーザーのIDを保持
+    final String SQL = "UPDATE chatlog SET stareduserid = :newIds WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("newIds", newIds);
+    params.put("chatLogId", chatLogId);
+
+    int row = jdbc.update(SQL, params);
+
+    if (row != AppConstants.EXPECTED_UPDATE_COUNT) {
+      // 更新件数が異常な場合
+      throw new IncorrectResultSizeDataAccessException(
+          "更新に失敗しました",
+          AppConstants.EXPECTED_UPDATE_COUNT);
+    }
+
+    return true;
+  }
+
+  /**
+   * 指定のメッセージに対してスターを付けたユーザーのIDを取得
    *
    * @param chatLogId チャットログID
-   * @param userId    ユーザーID
-   * @param message   メッセージ
+   *
+   * @return ユーザーID（複数ある場合はカンマ区切り、１つもない場合は空白文字）
+   */
+  public String getStaredUserId(int chatLogId) {
+    final String SQL = "SELECT stareduserid FROM chatlog WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    String userIds = ""; // 複数のユーザーが同一のメッセージにスターを付けている可能性があるので複数形
+    for (Map<String, Object> map : resultList) {
+      userIds = (String) map.get("stareduserid");
+    }
+
+    return userIds;
+  }
+
+  /**
+   * ユーザーごとの、スターの付いたメッセージを一覧表示
+   *
+   * @param userId ユーザーID
+   *
+   * @return チャットログリスト
+   */
+  public List<StaredChatLog> getStaredMessages(String userId) {
+    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
+
+    List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
+
+    List<StaredChatLog> staredChatLogList = new ArrayList<StaredChatLog>();
+    for (Map<String, Object> map : resultList) {
+      String staredId = (String) map.get("STAREDUSERID");
+
+      // スターを付けたユーザー一覧に、指定されたユーザーIDがあるか？
+      if (!(staredId.contains(userId))) {
+        continue;
+      }
+
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("CHATLOGID")));
+      String id = (String) map.get("USERID");
+      String userName = (String) map.get("USERNAME");
+      String userImgPath = (String) map.get("USERIMGPATH");
+      String message = (String) map.get("MESSAGE");
+      Object createdAtObj = map.get("CREATED_AT");
+
+      // Timestamp型へ変換
+      Timestamp createdAt;
+      if (createdAtObj instanceof Timestamp) {
+        createdAt = (Timestamp) createdAtObj;
+      } else {
+        createdAt = Timestamp.valueOf((String) createdAtObj);
+      }
+
+      StaredChatLog staredChatLog = new StaredChatLog(
+          chatLogId,
+          id,
+          userName,
+          userImgPath,
+          message,
+          createdAt);
+      staredChatLogList.add(staredChatLog);
+    }
+
+    return staredChatLogList;
+  }
+
+  /**
+   * メッセージ編集
+   * @param chatLogId
+   * @param userId
+   * @param message
    * @return 更新された行数
    */
   public int updateMessage(Integer chatLogId, String userId, String message) {

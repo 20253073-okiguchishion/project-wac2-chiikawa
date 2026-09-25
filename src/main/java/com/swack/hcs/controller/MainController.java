@@ -1,20 +1,24 @@
 package com.swack.hcs.controller;
 
-import com.swack.hcs.bean.ChatLog;
-import com.swack.hcs.bean.Room;
-import com.swack.hcs.bean.UserData;
-import com.swack.hcs.service.ChatService;
-import com.swack.hcs.service.LoginService;
-// import com.swack.hcs.service.ChatServiceDummy;
-import com.swack.hcs.util.Loggable;
-
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.StaredChatLog;
+import com.swack.hcs.bean.UserData;
+import com.swack.hcs.service.ChatService;
+import com.swack.hcs.service.LoginService;
+// import com.swack.hcs.service.ChatServiceDummy;
+import com.swack.hcs.util.Loggable;
+
 
 /**
  * メインコントローラ.
@@ -83,21 +87,61 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
-  @PostMapping("/main/edit")
-  public String update(
-      @RequestParam(name = "chatLogId") Integer chatLogId,
+  /**
+   * メッセージにスターを付ける
+   *
+   * @param roomId 部屋ID
+   * @param chatLogId チャットログID
+   *
+   * @return メイン画面
+   */
+  @PostMapping("/star")
+  public String star(
       @RequestParam(name = "roomId") String roomId,
-      @RequestParam(name = "message") String message) {
+      @RequestParam(name = "chatLogId") int chatLogId) {
 
-    String userId = loginService.getLoginedUserId();
-
-    log().info("[/main/edit]chatLogId:" + chatLogId + " userId:" + userId + " message:" + message);
-
-    boolean result = chatService.updateMessage(chatLogId, userId, message);
-    if (!result) {
-      log().warn("[/main/edit]編集失敗 chatLogId:" + chatLogId + " userId:" + userId);
-    }
+    chatService.star(loginService.getLoginedUserId(), chatLogId);
 
     return "redirect:/?roomId=" + roomId;
   }
+
+  /**
+   * ユーザーごとの、スターの付いたメッセージを一覧表示
+   *
+   * @param model モデル
+   */
+  @PostMapping("/staredShow")
+  public String staredShow(Model model) {
+
+    List<StaredChatLog> staredChatLogList = chatService.getStaredChatLogList(loginService.getLoginedUserId());
+
+    model.addAttribute("staredChatLogList", staredChatLogList);
+    return "staredList";
+  }
+
+  /**
+   * メッセージ編集
+   * @param chatLogId
+   * @param message
+   * @param roomId
+   * @param model
+   * @param redirectAttributes
+   * @return メッセージ編集後のメイン画面
+   */
+  
+    @PostMapping(value = "/main", params = "action=edit")
+    public String editMessage(
+    @RequestParam(name = "chatLogId") int chatLogId,
+    @RequestParam(name = "message") String message,
+    @RequestParam(name = "roomId") String roomId,
+        Model model, RedirectAttributes redirectAttributes) {
+      String userId = loginService.getLoginedUserId();
+      boolean updated = chatService.updateMessage(chatLogId, userId, message);
+      if (!updated) {
+        redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");
+        return "redirect:/?roomId=" + roomId;
+      }
+      return "redirect:/?roomId=" + roomId;
+    }
+
 }

@@ -2,6 +2,7 @@ package com.swack.hcs.service;
 
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
 import java.util.ArrayList;
 import java.util.List;
@@ -83,12 +84,34 @@ public class ChatService {
   }
 
   /**
-   * チャットログ編集.
+   * メッセージにスターを付ける
    *
-   * @param chatLogId 編集するチャットログのID
-   * @param userId    ユーザーのID
-   * @param message   新しいメッセージの内容
-   * @return 編集が成功した場合はtrue
+   * @param chatLogId チャットログID
+   *
+   */
+  public void star(String userId, int chatLogId) {
+    chatRepository.star(userId, chatLogId);
+  }
+
+  /**
+   * ユーザーごとの、スターの付いたメッセージを一覧表示
+   *
+   * @param userId ユーザーID
+   *
+   * @return チャットログリスト
+   */
+  public List<StaredChatLog> getStaredChatLogList(String userId) {
+    List<StaredChatLog> staredChatLogList = chatRepository.getStaredMessages(userId);
+
+    return staredChatLogList;
+  }
+
+  /**
+   * メッセージを更新する
+   * @param chatLogId
+   * @param userId
+   * @param message
+   * @return 更新に成功した場合はtrue、失敗した場合はfalse
    */
   public boolean updateMessage(Integer chatLogId, String userId, String message) {
     int rows = chatRepository.updateMessage(chatLogId, userId, message);

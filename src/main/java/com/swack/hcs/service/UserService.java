@@ -51,14 +51,14 @@ public class UserService {
 
   /**
    * ユーザーの重複チェック
+   * メールアドレスがDBに存在する場合、登録済ユーザーと判断します。
    *
-   * @param userName 氏名
    * @param mailAddress メールアドレス
    *
    * @return 重複があればtrue、なければfalse
    */
-  public boolean check(String userName, String mailAddress) {
-    int rows = userRepository.userDupticalCheck(userName, mailAddress);
+  public boolean check(String mailAddress) {
+    int rows = userRepository.userDupticalCheck(mailAddress);
 
     if (rows == 1) {
       return true;
@@ -108,6 +108,30 @@ public class UserService {
 
   public String getUserName(String userId) {
     return userRepository.selectUserName(userId);
+  }
+
+  /**
+   * アカウントロック
+   * ログインに連続５回失敗した場合、または３週間ログインがない場合はアカウントを停止（有効性を N に変更）
+   *
+   * @param mailAddress メールアドレス
+   */
+  public void accountLock(String mailAddress) {
+    userRepository.accountLock(mailAddress);
+  }
+
+  /**
+   * ロックされたアカウントでログインしようとしていないか検証
+   * ユーザーIDとパスワードでユーザーデータは取得できたものの、有効性が N ＝無効になっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   */
+  public boolean isLocked(String mailAddress) {
+    boolean result = userRepository.isLocked(mailAddress);
+
+    return result;
   }
 
   /**

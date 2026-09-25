@@ -117,16 +117,14 @@ public class UserRepository {
   /**
    * ユーザー新規登録時の、登録済であるか確認
    *
-   * @param userName    登録時に入力されたユーザー名
    * @param mailAddress 登録時に入力されたメールアドレス
    *
    * @return SQLを実行したときに取得された行数(0 or 1)
    */
-  public int userDupticalCheck(String userName, String mailAddress) {
-    final String SQL_DUPTICAL_CHECK = "SELECT username, mailaddress FROM users WHERE username = :userName AND mailaddress = :mailAddress";
+  public int userDupticalCheck(String mailAddress) {
+    final String SQL_DUPTICAL_CHECK = "SELECT mailaddress FROM users WHERE mailaddress = :mailAddress";
 
     Map<String, Object> params = new HashMap<>();
-    params.put("userName", userName);
     params.put("mailAddress", mailAddress);
 
     List<Map<String, Object>> resultList = jdbc.queryForList(SQL_DUPTICAL_CHECK, params);
@@ -216,6 +214,52 @@ public class UserRepository {
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);
     return jdbc.queryForObject(SQL, params, String.class);
+  }
+
+  /**
+   * アカウントロック
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 更新された行数
+   */
+  public int accountLock(String mailAddress) {
+    final String SQL = "UPDATE users SET enabled = 'N' WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
+
+  /**
+   * ロックされたアカウントでログインしようとしていないか検証
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   */
+  public boolean isLocked(String mailAddress) {
+    final String SQL = "SELECT enabled FROM users WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    String enabled = "";
+    for (Map<String, Object> map : resultList) {
+      enabled = (String) map.get("enabled");
+    }
+
+    if (enabled.equals("N")) {
+      return true;
+    } else {
+      return false;
+    }
+
   }
 
   /**

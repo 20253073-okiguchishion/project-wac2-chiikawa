@@ -133,4 +133,12 @@ public class ChatService {
     }
     return false;
   }
+
+  public boolean deleteMessage(Integer chatLogId, String userId) {
+    int rows = chatRepository.deleteMessage(chatLogId, userId);
+    if (rows == 1) {
+      return true;
+    }
+    return false;
+  }
 }

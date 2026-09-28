@@ -1,7 +1,6 @@
 package com.swack.hcs.controller;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -117,6 +116,25 @@ public class MainController implements Loggable {
     model.addAttribute("staredChatLogList", staredChatLogList);
     return "staredList";
   }
+
+  /**
+   * メッセージに付けていたスターを削除
+   *
+   * @param roomId    部屋ID
+   * @param chatLogId チャットログID
+   * @param model     モデル
+   *
+   * @return メイン画面
+   */
+  @PostMapping("/starDel")
+  public String starDel(@RequestParam(name = "chatLogId") String chatLogId,
+      @RequestParam (name = "roomId") String roomId, Model model) {
+
+    chatService.deleteStar(loginService.getLoginedUserId(), Integer.parseInt(chatLogId));
+
+    return "redirect:/?roomId=" + roomId;
+  }
+
 
   /**
    * メッセージ編集

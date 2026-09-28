@@ -17,7 +17,7 @@ VALUES
     'taro@swack.com',
     '$2a$10$upDb5x4NvBUgXjRLezpRpuJZKfrCiPufoPAHZjZzBRYE6QYZo3cwO',
     'ADMIN',
-    CURRENT_TIMESTAMP
+    CURRENT_DATE
   );
 
 -- PASS:swack0002
@@ -30,7 +30,7 @@ VALUES
     'hanako@swack.com',
     '$2a$10$TgNLilzu3F/npKlXpNFjuuWgfU2NzstMGhKItHgN6CT/y5Y2UXf..',
     'USER',
-    CURRENT_TIMESTAMP
+    CURRENT_DATE
   );
 
 -- PASS:swack0003
@@ -43,7 +43,7 @@ VALUES
     'saburo@swack.com',
     '$2a$10$1ncBUPjbXA1dPqKEJuZxyuUtE6udM6VkkdhhqGSbBHMmD2uUMN6Ve',
     'USER',
-    CURRENT_TIMESTAMP
+    CURRENT_DATE
   );
 
 -- PASS:swack0004
@@ -56,7 +56,7 @@ VALUES
     'shiro@swack.com',
     '$2a$10$vI5OgbsL3e0f7qShxgbl2.c1pCrryKiNdnxKKo/r3zBz2FhUwc4ju',
     'USER',
-    CURRENT_TIMESTAMP
+    CURRENT_DATE
   );
 
 INSERT INTO

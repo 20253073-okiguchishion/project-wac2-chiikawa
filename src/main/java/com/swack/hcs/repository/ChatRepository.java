@@ -415,4 +415,23 @@ public class ChatRepository {
 
     return updateRow;
   }
+
+  /**
+   * 指定されたメッセージを論理削除する（DELETEではなくdeletedフラグをTRUEにする）.
+   * 自分の投稿かつ未削除のメッセージのみが対象.
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @return 更新された行数
+   */
+  public int deleteMessage(Integer chatLogId, String userId) {
+    final String SQL = "UPDATE chatlog SET deleted = TRUE WHERE chatlogid = :chatLogId AND userid = :userId AND deleted = FALSE";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+    params.put("userId", userId);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
 }

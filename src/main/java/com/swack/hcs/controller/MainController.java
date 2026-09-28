@@ -17,6 +17,7 @@ import com.swack.hcs.service.ChatService;
 import com.swack.hcs.service.LoginService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  * メインコントローラ.
@@ -88,7 +89,7 @@ public class MainController implements Loggable {
   /**
    * メッセージにスターを付ける
    *
-   * @param roomId 部屋ID
+   * @param roomId    部屋ID
    * @param chatLogId チャットログID
    *
    * @return メイン画面
@@ -138,6 +139,7 @@ public class MainController implements Loggable {
 
   /**
    * メッセージ編集
+   *
    * @param chatLogId
    * @param message
    * @param roomId
@@ -146,19 +148,31 @@ public class MainController implements Loggable {
    * @return メッセージ編集後のメイン画面
    */
 
-    @PostMapping(value = "/main", params = "action=edit")
-    public String editMessage(
-    @RequestParam(name = "chatLogId") int chatLogId,
-    @RequestParam(name = "message") String message,
-    @RequestParam(name = "roomId") String roomId,
-        Model model, RedirectAttributes redirectAttributes) {
-      String userId = loginService.getLoginedUserId();
-      boolean updated = chatService.updateMessage(chatLogId, userId, message);
-      if (!updated) {
-        redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");
-        return "redirect:/?roomId=" + roomId;
-      }
+  @PostMapping(value = "/main", params = "action=edit")
+  public String editMessage(
+      @RequestParam(name = "chatLogId") int chatLogId,
+      @RequestParam(name = "message") String message,
+      @RequestParam(name = "roomId") String roomId,
+      Model model, RedirectAttributes redirectAttributes) {
+    String userId = loginService.getLoginedUserId();
+    boolean updated = chatService.updateMessage(chatLogId, userId, message);
+    if (!updated) {
+      redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;
     }
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  @PostMapping(value = "/main", params = "action=delete")
+  public String deleteMessage(@RequestParam(name = "chatLogId") int chatLogId,
+      @RequestParam(name = "roomId") String roomId, RedirectAttributes redirectAttributes) {
+    String userId = loginService.getLoginedUserId();
+    boolean deleted = chatService.deleteMessage(chatLogId, userId);
+    if (!deleted) {
+      redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの削除に失敗しました。");
+      return "redirect:/?roomId=" + roomId;
+    }
+    return "redirect:/?roomId=" + roomId;
+  }
 
 }

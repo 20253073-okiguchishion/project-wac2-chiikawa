@@ -86,45 +86,41 @@
           </div>
           <hr />
           <div id="logArea" class="contents-main">
+            <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
             <div th:each="chatLog, status : ${chatLogList}">
               <div class="log-area">
                 <div class="log-icon">
-                  <img
-                    src="../static/images/profile.png"
-                    onerror="this.src='/images/profile.png';"
-                  />
+                  <img src="../static/images/profile.png" onerror="this.src='/images/profile.png';" />
                 </div>
                 <div class="log-box">
                   <form class="log-box-float-button" th:action="@{/main}" method="post">
                     <div class="log-box-header">
                       <p class="log-name">
                         <span th:text="${chatLog.userName}">#userName</span>
-                        <span class="log-time"
-                          >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
-                        >
+                        <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
                       </p>
                       <div>
-                        <button id="edit-button" class="btn btn-outline-success btn-sm" type="button"  >編集</button>
+                        <button class="edit-button btn btn-outline-success btn-sm" type="button">編集</button>
                         <button class="btn btn-outline-danger btn-sm" type="submit" value="delete">削除</button>
                       </div>
                     </div>
                     <p>
-                      <!-- 編集form -->
-                      <div id="edit-form" class="edit-form" style="display: none;">
-                        <input type="text" name="message"  th:placeholder="${chatLog.message}" />
+                      <!-- 編集form  -->
+                      <div class="edit-form" style="display: none;">
+                        <input type="text" name="message" th:placeholder="${chatLog.message}" />
                         <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                         <button class="btn btn-outline-primary btn-sm" type="submit" name="action" value="edit">更新</button>
-                        <button id="cancel-button" class="btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
+                        <button class="cancel-button btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
                       </div>
-                      <span id="message"th:text="${chatLog.message}" >#message</span>
+                      <span class="message-text" th:text="${chatLog.message}">#message</span>
                     </p>
                   </form>
                 </div>
               </div>
-              <!-- log-area -->
             </div>
           </div>
+
           <!--contents-main -->
           <div class="contents-footer">
             <form id="messageForm" th:action="@{/main}" method="post">

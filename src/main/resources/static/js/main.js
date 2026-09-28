@@ -45,6 +45,35 @@ document.addEventListener("DOMContentLoaded", () => {
   elMessage.addEventListener("input", () => {
     updateSendButtonState();
   });
+
+  // メッセージ編集
+  const logForms = document.querySelectorAll(".log-box-float-button");
+
+  logForms.forEach((form) => {
+    const editButton = form.querySelector(".edit-button");
+    const cancelButton = form.querySelector(".cancel-button");
+    const editForm = form.querySelector(".edit-form");
+    const messageText = form.querySelector(".message-text");
+
+    // 表示非表示切り替え
+    const toggleEditMode = () => {
+      if (editForm.style.display === "none" || editForm.style.display === "") {
+        editForm.style.display = "block";
+        if (messageText) messageText.style.display = "none";
+      } else {
+        editForm.style.display = "none";
+        if (messageText) messageText.style.display = "inline"; // キャンセル時は戻す
+      }
+    };
+
+    // ボタン
+    if (editButton && editForm) {
+      editButton.addEventListener("click", toggleEditMode);
+    }
+    if (cancelButton && editForm) {
+      cancelButton.addEventListener("click", toggleEditMode);
+    }
+  });
 });
 
 // ログアウト処理を行う関数
@@ -56,29 +85,29 @@ function logout() {
   elLogoutForm.submit();
 }
 
-// 編集ボタンがクリックされたときの処理
-//ボタン要素取得
-let editButton = document.getElementById("edit-button");
-let cancelButton = document.getElementById("cancel-button");
-//編集フォーム要素取得
-let editForm = document.getElementById("edit-form");
+// // 編集ボタンがクリックされたときの処理
+// //ボタン要素取得
+// let editButton = document.getElementById("edit-button");
+// let cancelButton = document.getElementById("cancel-button");
+// //編集フォーム要素取得
+// let editForm = document.getElementById("edit-form");
 
-//styleのdisplayを変更する関数
-let changeElement = (el)=> {
+// //styleのdisplayを変更する関数
+// let changeElement = (el)=> {
 
-  if(el.style.display==''){
-    el.style.display='none';
-  }else{
-    el.style.display='';
-  }
+//   if(el.style.display==''){
+//     el.style.display='none';
+//   }else{
+//     el.style.display='';
+//   }
 
-}
+// }
 
-//上記関数をボタンクリック時に実行
-editButton.addEventListener('click', ()=> {
-  changeElement(editForm);
-}, false);
+// //上記関数をボタンクリック時に実行
+// editButton.addEventListener('click', ()=> {
+//   changeElement(editForm);
+// }, false);
 
-cancelButton.addEventListener('click', () => {
-  changeElement(editForm);
-}, false);
+// cancelButton.addEventListener('click', () => {
+//   changeElement(editForm);
+// }, false);

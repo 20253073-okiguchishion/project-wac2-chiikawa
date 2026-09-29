@@ -1,7 +1,9 @@
 package com.swack.hcs.repository;
 
+import com.swack.hcs.bean.AdminUserData;
 import com.swack.hcs.bean.UserData;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -235,6 +237,35 @@ public class UserRepository {
   }
 
   /**
+   * 最終ログインから３週間経過しているか検証
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 検証結果
+   */
+  public boolean loginWeekCheck(String mailAddress) {
+    // 本日の日付から最終ログイン日の差を求める
+    final String SQL = "SELECT CURRENT_DATE - logined_at AS weeks FROM users WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    int weeks = 0;
+    for (Map<String, Object> map : resultList) {
+      weeks = Integer.parseInt(String.valueOf(map.get("weeks")));
+    }
+
+    // 最終ログイン日から３週間（２１日）経過しているか？
+    if (weeks >= 21) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  /**
    * ロックされたアカウントでログインしようとしていないか検証
    *
    * @param mailAddress メールアドレス
@@ -263,6 +294,46 @@ public class UserRepository {
   }
 
   /**
+   * 最終ログイン日を更新
+   *
+   * @param userId ユーザーＩＤ
+   *
+   * @return 更新された行数
+   */
+  public int logined_at_update(String userId) {
+    final String SQL = "UPDATE users SET logined_at = CURRENT_DATE WHERE userid = :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
+
+  /**
+   * （管理者専用）管理者以外で登録されているユーザー一覧を取得
+   *
+   * @return 管理者以外で登録されているユーザー一覧（リスト形式）
+   */
+  public List<AdminUserData> getNotAdminUsers() {
+    final String SQL = "SELECT userid, username FROM users WHERE role <> 'ADMIN'";
+
+    List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
+
+    List<AdminUserData> users = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      String userId = (String) map.get("userid");
+      String userName = (String) map.get("username");
+
+      AdminUserData adminUserData = new AdminUserData(userId, userName);
+      users.add(adminUserData);
+    }
+
+    return users;
+  }
+
+  /**
    * （管理者専用）指定したユーザーを強制退会
    *
    * @param userId ユーザーＩＤ
@@ -279,6 +350,27 @@ public class UserRepository {
 
     return updateRow;
   }
+
+  /**
+   * （管理者専用）現在アカウントロックがかかっている（enabled＝ N ）ユーザーを取得
+   *
+   * @return enabled = N のユーザー一覧（リスト形式）
+   */
+  public List<String> getNowLockedUsers() {
+    final String SQL = "SELECT username FROM users WHERE enabled = 'N'";
+
+    List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
+
+    List<String> nowLockedUsers = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      String userName = (String) map.get("username");
+      nowLockedUsers.add(userName);
+    }
+
+    return nowLockedUsers;
+  }
+
+
 
   /**
    * 指定されたユーザーIDに基づいたユーザーのパスワードハッシュを取得する.

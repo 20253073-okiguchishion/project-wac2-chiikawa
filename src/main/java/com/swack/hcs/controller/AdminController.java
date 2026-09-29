@@ -1,10 +1,13 @@
 package com.swack.hcs.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.swack.hcs.bean.AdminUserData;
 import com.swack.hcs.bean.UserData;
 import com.swack.hcs.service.LoginService;
 import com.swack.hcs.service.UserService;
@@ -44,6 +47,29 @@ public class AdminController {
   }
 
   /**
+   * （強制退会用）登録されている管理者以外のユーザーを一覧表示
+   *
+   * @param model モデル
+   *
+   * @return 強制退会・ユーザー選択画面（管理者以外のユーザーがいない場合は管理者用画面）
+   */
+  @GetMapping("/admin_user_del")
+  public String getNotAdminUsers(Model model) {
+    List<AdminUserData> users = userService.getNotAdminUsers();
+
+    // 管理者以外のユーザーがいない場合
+    if (users.size() == 0) {
+      model.addAttribute("noUsersMsg", "No users.");
+      return "admin";
+    } else {
+      model.addAttribute("users", users);
+    }
+
+    return "userDel";
+  }
+
+
+  /**
    * 指定したユーザーを強制退会
    *
    * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
@@ -51,8 +77,8 @@ public class AdminController {
    *
    * @return 管理者用画面
    */
-  @PostMapping("admin_user_del")
-  public String admin_user_delete(@RequestParam (name = "userIds") String userIds, Model model) {
+  @PostMapping("/admin_user_del")
+  public String admin_user_delete(@RequestParam(name = "userIds") String userIds, Model model) {
     boolean result = userService.admin_user_delete(userIds);
 
     if (!result) {
@@ -62,6 +88,27 @@ public class AdminController {
     }
 
     return "admin";
+  }
+
+  /**
+   * （アカウントロック解除用）現在アカウントロックがかかっているユーザーを取得
+   *
+   * @param model モデル
+   *
+   * @return アカウントロック解除・ユーザー選択画面（ロック中のユーザーがいない場合は管理者用画面）
+   */
+  @GetMapping("/admin_account_unlock")
+  public String getNowLockedUsers(Model model) {
+    List<String> nowLockedUsers = userService.getNowLockedUsers();
+
+    if (nowLockedUsers.size() == 0) {
+      model.addAttribute("noUsersMsg", "No users");
+      return "admin";
+    } else {
+      model.addAttribute("nowLockedUsers", nowLockedUsers);
+    }
+
+    return "accountUnlock";
   }
 
   /**

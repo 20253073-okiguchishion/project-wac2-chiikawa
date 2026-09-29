@@ -90,6 +90,22 @@ public class LoginController implements Loggable {
       }
     }
 
+    // 最終ログインから３週間経過しているか？
+    boolean weeksCheck = userService.loginWeekCheck(mailAddress);
+
+    if (weeksCheck) {
+      // ３週間経過していた場合はアカウントをロック
+      userService.accountLock(mailAddress);
+      model.addAttribute("errorMsg", "locked");
+      return "login";
+    }
+
+    // ここまで来たら、最終ログイン日を更新
+    if (!(userService.logined_at_update(loginService.getLoginedUserId()))) {
+      model.addAttribute("errorMsg", AppConstants.MSG_ERR_DB_PROCESS);
+      return "login";
+    }
+
     // 「ログイン状態保持」のチェックが入っているか？
     if (isLoginStore != null) {
       userService.loginStore(loginService.getLoginedUserId());

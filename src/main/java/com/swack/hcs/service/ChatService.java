@@ -1,6 +1,7 @@
 package com.swack.hcs.service;
 
 import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
@@ -140,5 +141,18 @@ public class ChatService {
       return true;
     }
     return false;
+  }
+
+  /**
+   * ユーザーごと、ルームごとの未読のメッセージ数をカウント
+   *
+   * @param userId ユーザーID
+   *
+   * @return ユーザーごと、ルームごとの未読のメッセージ数（リスト形式）
+   */
+  public List<ChatUnReaded> unReadedCount(String userId) {
+    List<ChatUnReaded> chatUnReadedList = chatRepository.unReadedCount(userId);
+
+    return chatUnReadedList;
   }
 }

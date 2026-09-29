@@ -1,12 +1,15 @@
 package com.swack.hcs.service;
 
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.kafka.KafkaProperties.Admin;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.swack.hcs.bean.AdminUserData;
 import com.swack.hcs.bean.UserData;
 import com.swack.hcs.repository.UserRepository;
 import com.swack.hcs.util.AppConstants;
@@ -165,6 +168,19 @@ public class UserService {
   }
 
   /**
+   * 最終ログインから３週間経過しているか検証
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 検証結果
+   */
+  public boolean loginWeekCheck(String mailAddress) {
+    boolean result = userRepository.loginWeekCheck(mailAddress);
+
+    return result;
+  }
+
+  /**
    * ロックされたアカウントでログインしようとしていないか検証
    * ユーザーIDとパスワードでユーザーデータは取得できたものの、有効性が N ＝無効になっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
    *
@@ -176,6 +192,34 @@ public class UserService {
     boolean result = userRepository.isLocked(mailAddress);
 
     return result;
+  }
+
+  /**
+   * 最終ログイン日を更新
+   *
+   * @param userId ユーザーＩＤ
+   *
+   * @return 成功可否
+   */
+  public boolean logined_at_update(String userId) {
+    int rows = userRepository.logined_at_update(userId);
+
+    if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  /**
+   * （管理者専用）管理者以外で登録されているユーザー一覧を取得
+   *
+   * @return 管理者以外で登録されているユーザー一覧（リスト形式）
+   */
+  public List<AdminUserData> getNotAdminUsers() {
+    List<AdminUserData> users = userRepository.getNotAdminUsers();
+
+    return users;
   }
 
   /**
@@ -192,7 +236,7 @@ public class UserService {
     for (String id : ids) {
       int rows = userRepository.admin_user_delete(id);
 
-      if (!(rows == 1)) {
+      if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
         return false;
       }
     }
@@ -200,7 +244,16 @@ public class UserService {
     return true;
   }
 
+  /**
+   * （管理者専用）現在アカウントロックがかかっているユーザーを取得
+   *
+   * @return 現在アカウントロックがかかっているユーザー一覧（リスト形式）
+   */
+  public List<String> getNowLockedUsers() {
+    List<String> nowLockedUsers = userRepository.getNowLockedUsers();
 
+    return nowLockedUsers;
+  }
 
   /**
    * パスワードの妥当性を検証する.
@@ -221,10 +274,10 @@ public class UserService {
 
     int rows = userRepository.updatePassword(userId, newPassword);
 
-    if (rows == 1) {
-      return true;
-    } else {
+    if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
       return false;
+    } else {
+      return true;
     }
   }
 }

@@ -252,3 +252,9 @@
 .edit-button{
   display: none;
 }
+
+.star {
+  font-size: 20px;
+  color: transparent;
+  -webkit-text-stroke: 1px black; /* 枠線の太さと色を指定 */
+}

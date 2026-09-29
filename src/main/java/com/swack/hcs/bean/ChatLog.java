@@ -42,5 +42,10 @@ public record ChatLog(
      * 投稿日時.
      * メッセージが投稿された時刻です。
      */
-    Timestamp createdAt) {
+    Timestamp createdAt,
+    /**
+     * 削除フラグ.
+     * メッセージが削除されたかの判定です。
+     */
+    boolean deleted) {
 }

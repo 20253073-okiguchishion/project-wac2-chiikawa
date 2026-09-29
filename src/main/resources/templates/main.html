@@ -32,6 +32,12 @@
           <span th:text="${user.userName}">#userName</span>
           <p type="hidden" class="hiddenUserId" id="hiddenUserId" th:text="${user.userId}"></p>
         </div>
+        <form action="changepassword" id="changepasswordForm" method="get">
+          <button
+            type="submit"
+            class="btn btn-primary btn-sm ptn-pop"
+            onclick="logout();"
+          >パスワード変更</button>
         <form action="logout" id="logoutForm" method="get">
           <button
             type="submit"

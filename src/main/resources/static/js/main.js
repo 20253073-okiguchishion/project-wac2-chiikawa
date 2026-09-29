@@ -46,16 +46,31 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSendButtonState();
   });
 
-  // メッセージ編集
+
+
+  // メッセージ編集変数
   const logForms = document.querySelectorAll(".log-box-float-button");
 
-  logForms.forEach((form) => {
-    const editButton = form.querySelector(".edit-button");
-    const cancelButton = form.querySelector(".cancel-button");
-    const editForm = form.querySelector(".edit-form");
-    const messageText = form.querySelector(".message-text");
+  //ユーザーが一致しているとき編集ボタンdisplay切り替え 変数
+  const userId = document.querySelector(".hiddenUserId").textContent;
 
-    // 表示非表示切り替え
+  //メッセージ編集 表示・非表示切り替え
+  logForms.forEach((editform) => {
+    //メッセージ編集 変数
+    const editButton = editform.querySelector(".edit-button");
+    const cancelButton = editform.querySelector(".cancel-button");
+    const editForm = editform.querySelector(".edit-form");
+    const messageText = editform.querySelector(".message-text");
+
+    const logUserId = editform.querySelector(".log-boxHiddenUserId").textContent;
+
+    //ユーザーが一致しているとき編集ボタンdisplay切り替え display:inline
+    if (userId === logUserId) {
+      editButton.style.display = "inline";
+    } else {
+      editButton.style.display = "none";
+    }
+
     const toggleEditMode = () => {
       if (editForm.style.display === "none" || editForm.style.display === "") {
         editForm.style.display = "block";
@@ -66,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    // ボタン
+    // 編集・キャンセルボタン
     if (editButton && editForm) {
       editButton.addEventListener("click", toggleEditMode);
     }
@@ -74,6 +89,20 @@ document.addEventListener("DOMContentLoaded", () => {
       cancelButton.addEventListener("click", toggleEditMode);
     }
   });
+
+  //starカラー切り替え
+  //starForms 変数
+  const starFroms = document.querySelectorAll(".log-box-star");
+
+  starFroms.forEach((starform) => {
+    //star 変数
+    const starSubmit = starform.querySelector(".star-submit");
+
+    const toggleStarMode = () => {
+      
+    }
+
+  })
 });
 
 // ログアウト処理を行う関数

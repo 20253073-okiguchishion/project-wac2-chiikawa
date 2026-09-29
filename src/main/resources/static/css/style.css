@@ -15,5 +15,5 @@ html {
   width: 100vw; /* ビューポートの100%の幅 */
   height: 100vh; /* ビューポートの100%の高さ */
   font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka,
-    "ＭＳ Ｐゴシック", "MS PGothic", sans-serif; /* フォントファミリーの指定 */
+    "ＭＳ Ｐゴシック", "MS PGothic", sans-serif !important; /* フォントファミリーの指定 */
 }

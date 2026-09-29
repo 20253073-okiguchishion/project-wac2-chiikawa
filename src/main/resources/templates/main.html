@@ -97,10 +97,14 @@
                   <form class="log-box-float-button" th:action="@{/main}" method="post">
                     <div class="log-box-header">
                       <p class="log-name">
-                        <button class="star" type="submit"></button>
-                        <span th:text="${chatLog.userName}">#userName</span>
-                        <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                        <p type="hidden" class="log-boxHiddenUserId" th:text="${chatLog.userId}"></p>
+                        <form class="log-box-star" th:action="@{/star}" method="post">
+                          <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                          <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
+                          <span class="star-submit" type="submit">★</span>
+                          <span th:text="${chatLog.userName}">#userName</span>
+                          <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                          <p type="hidden" class="log-boxHiddenUserId" th:text="${chatLog.userId}"></p>
+                        </form>
                       </p>
                       <div>
                         <button class="edit-button btn btn-outline-success btn-sm" type="button" >編集</button>

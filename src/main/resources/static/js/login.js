@@ -60,10 +60,11 @@ function pushHideButton() {
   var btnEye = document.getElementById("buttonEye");
   if (txtPass.type === "text") {
     txtPass.type = "password";
-    btnEye.className = "fa fa-eye";
+    btnEye.classList.replace("fa-eye-slash", "fa-eye");
   } else {
     txtPass.type = "text";
-    btnEye.className = "fa fa-eye-slash";
+    btnEye.classList.replace("fa-eye", "fa-eye-slash");
   }
 }
+
 // test

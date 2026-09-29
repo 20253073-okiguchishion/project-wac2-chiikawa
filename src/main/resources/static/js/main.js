@@ -46,16 +46,28 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSendButtonState();
   });
 
-  // メッセージ編集
+  // メッセージ編集変数
   const logForms = document.querySelectorAll(".log-box-float-button");
 
-  logForms.forEach((form) => {
-    const editButton = form.querySelector(".edit-button");
-    const cancelButton = form.querySelector(".cancel-button");
-    const editForm = form.querySelector(".edit-form");
-    const messageText = form.querySelector(".message-text");
+  //編集ボタンdisplay切り替え変数
+  const userId = document.querySelector(".hiddenUserId").textContent;
 
-    // 表示非表示切り替え
+  logForms.forEach((editform) => {
+    //メッセージ編集 表示・非表示切り替え
+    const editButton = editform.querySelector(".edit-button");
+    const cancelButton = editform.querySelector(".cancel-button");
+    const editForm = editform.querySelector(".edit-form");
+    const messageText = editform.querySelector(".message-text");
+
+    const logUserId = editform.querySelector(".log-boxHiddenUserId").textContent;
+
+    //ユーザーが一致しているときdisplay:inline
+    if (userId === logUserId) {
+      editButton.style.display = "inline";
+    } else {
+      editButton.style.display = "none";
+    }
+
     const toggleEditMode = () => {
       if (editForm.style.display === "none" || editForm.style.display === "") {
         editForm.style.display = "block";
@@ -65,6 +77,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (messageText) messageText.style.display = "inline"; // キャンセル時は戻す
       }
     };
+
+
 
     // ボタン
     if (editButton && editForm) {

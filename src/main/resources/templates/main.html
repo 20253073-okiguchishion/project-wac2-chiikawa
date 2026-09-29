@@ -30,6 +30,7 @@
             style="width: 25px; height: 25px"
           />
           <span th:text="${user.userName}">#userName</span>
+          <p type="hidden" class="hiddenUserId" id="hiddenUserId" th:text="${user.userId}"></p>
         </div>
         <form action="logout" id="logoutForm" method="get">
           <button
@@ -98,15 +99,16 @@
                       <p class="log-name">
                         <span th:text="${chatLog.userName}">#userName</span>
                         <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                        <p type="hidden" class="log-boxHiddenUserId" th:text="${chatLog.userId}"></p>
                       </p>
                       <div>
-                        <button class="edit-button btn btn-outline-success btn-sm" type="button">編集</button>
-                        <button class="btn btn-outline-danger btn-sm" type="submit" value="delete">削除</button>
+                        <button class="edit-button btn btn-outline-success btn-sm" type="button" >編集</button>
+                        <button class="btn btn-outline-danger btn-sm" type="submit" value="delete" >削除</button>
                       </div>
                     </div>
                     <p>
                       <!-- 編集form  -->
-                      <div class="edit-form" style="display: none;">
+                      <div class="edit-form" >
                         <input type="text" name="message" th:placeholder="${chatLog.message}" />
                         <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />

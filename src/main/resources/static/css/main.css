@@ -22,6 +22,7 @@
   color: white; /* テキストの色を白に設定 */
 }
 
+
 /* メインコンテンツ部分のスタイリング */
 .main {
   display: flex; /* フレックスボックスモデルを使用 */
@@ -232,4 +233,22 @@
 .btn-square-pop:active {
   /*押したとき*/
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.30);
+}
+
+/*hidden*/
+.hiddenUserId{
+  display: none;
+}
+
+.log-boxHiddenUserId{
+  display: none;
+}
+
+/*editfrom*/
+.edit-form{
+  display: none;
+}
+
+.edit-button{
+  display: none;
 }

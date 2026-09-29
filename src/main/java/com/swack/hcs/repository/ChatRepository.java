@@ -35,7 +35,7 @@ public class ChatRepository {
    * @return チャットログリスト
    */
   public List<ChatLog> getChatlogList(String roomId) {
-    final String sql = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE ROOMID = :roomId ORDER BY CREATED_AT ASC";
+    final String sql = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.DELETED AS DELETED FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE ROOMID = :roomId ORDER BY CREATED_AT ASC";
 
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
@@ -50,6 +50,7 @@ public class ChatRepository {
       String userImgPath = (String) map.get("USERIMGPATH");
       String message = (String) map.get("MESSAGE");
       Object createdAtObj = map.get("CREATED_AT");
+      boolean deleted = (boolean) map.get("DELETED");
 
       // Timestamp型へ変換
       Timestamp createdAt;
@@ -59,6 +60,11 @@ public class ChatRepository {
         createdAt = Timestamp.valueOf((String) createdAtObj);
       }
 
+      // メッセージが削除されている場合、メッセージ内容を置き換える
+      if (deleted) {
+        message = "このメッセージは削除されました。";
+      }
+
       ChatLog chatLog = new ChatLog(
           chatLogId,
           roomId,
@@ -66,7 +72,8 @@ public class ChatRepository {
           userName,
           userImgPath,
           message,
-          createdAt);
+          createdAt,
+          deleted);
       chatLogList.add(chatLog);
     }
 
@@ -404,7 +411,7 @@ public class ChatRepository {
    * @return 更新件数
    */
   public int updateMessage(Integer chatLogId, String userId, String message) {
-    final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND userid = :userId";
+    final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND userid = :userId AND deleted = FALSE";
 
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);

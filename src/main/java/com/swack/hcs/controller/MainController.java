@@ -172,11 +172,27 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  /**
+   * メッセージ削除
+   *
+   * @param chatLogId
+   * @param roomId
+   * @param redirectAttributes
+   * @param model
+   * @param userId
+   * @param isAdmin
+   * @return メッセージ削除後のメイン画面
+   */
   @PostMapping(value = "/main", params = "action=delete")
   public String deleteMessage(@RequestParam(name = "chatLogId") int chatLogId,
       @RequestParam(name = "roomId") String roomId, RedirectAttributes redirectAttributes) {
-    String userId = loginService.getLoginedUserId();
-    boolean deleted = chatService.deleteMessage(chatLogId, userId);
+    UserData user = loginService.getLoginedUserInfo();
+    String userId = user.userId();
+    if (userId == null) {
+      return "redirect:/login";
+    }
+    boolean isAdmin = user != null && user.isAdmin();
+    boolean deleted = chatService.deleteMessage(chatLogId, userId, isAdmin);
     if (!deleted) {
       redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの削除に失敗しました。");
       return "redirect:/?roomId=" + roomId;

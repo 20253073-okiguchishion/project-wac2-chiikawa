@@ -1,6 +1,7 @@
 package com.swack.hcs.repository;
 
 import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.util.AppConstants;
@@ -205,12 +206,15 @@ public class ChatRepository {
    * @return 保存結果
    */
   public boolean saveChatlog(String roomId, String userId, String message) {
-    final String sql = "INSERT INTO CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT) VALUES (nextval('CHATLOGID_SEQ'), :roomId, :userId, :message, CURRENT_TIMESTAMP)";
+    final String sql = "INSERT INTO CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT, UNREADEDUSERID) VALUES (nextval('CHATLOGID_SEQ'), :roomId, :userId, :message, CURRENT_TIMESTAMP, :unReadedUserId)";
 
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
     params.put("userId", userId);
     params.put("message", message);
+
+    String otherIds = selectOtherUsers(roomId, userId);
+    params.put("unReadedUserId", otherIds);
 
     int row = jdbc.update(sql, params);
 
@@ -222,6 +226,100 @@ public class ChatRepository {
     }
 
     return true;
+  }
+
+  /**
+   * チャットログ保存にあたり、自分の所属するグループかつ自分以外のメンバーに、自分が投稿したチャットに対して未読フラグを付けるために、自分以外のメンバーのユーザーIDを取得
+   *
+   * @param roomId 「自分」の所属する部屋ID
+   * @param userId 「自分」のユーザーID
+   *
+   * @return 「自分」以外のすべてのユーザーID
+   */
+  public String selectOtherUsers(String roomId, String userId) {
+    final String SQL = "SELECT userid FROM joinroom WHERE roomid = :roomId AND userid <> :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+    params.put("userId", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+    StringBuilder ids = new StringBuilder();
+
+    for (Map<String, Object> map : resultList) {
+      String id = (String) map.get("userid");
+
+      if (ids.isEmpty()) {
+        ids.append(id);
+      } else {
+        ids.append(",");
+        ids.append(id);
+      }
+    }
+
+    String otherIds = ids.toString();
+    return otherIds;
+  }
+
+  /**
+   * ユーザーごと、ルームごとの未読のメッセージ数をカウント
+   *
+   * @param userId ユーザーID
+   *
+   * @return ユーザーごと、ルームごとの未読のメッセージ数（リスト形式）
+   */
+  public List<ChatUnReaded> unReadedCount(String userId) {
+    String roomList = getAllRoomIds();
+
+    // chatlog表において、部屋IDのある数だけ繰り返す
+    String[] rooms = roomList.split(",");
+    List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
+    for (String roomId : rooms) {
+      final String SQL = "SELECT unreadeduserid FROM chatlog WHERE roomid = :roomId";
+
+      Map<String, Object> params = new HashMap<>();
+      params.put("roomId", roomId);
+
+      List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+      for (Map<String, Object> map : resultList) {
+        int count = 0;
+        String unReadedUserIds = (String) map.get("unreadeduserid");
+
+        if (unReadedUserIds.contains(userId)) {
+          count++;
+        }
+
+        ChatUnReaded chatUnReaded = new ChatUnReaded(userId, roomId, count);
+        chatUnReadedList.add(chatUnReaded);
+      }
+    }
+
+    return chatUnReadedList;
+  }
+
+  /**
+   * ルームごとの未読のメッセージ数をカウントするために、部屋ID一覧を取得
+   *
+   * @return 部屋ID一覧
+   */
+  public String getAllRoomIds() {
+    final String SQL = "SELECT DISTINCT roomid FROM chatlog";
+
+    List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
+    StringBuilder rooms = new StringBuilder();
+    for (Map<String, Object> map : resultList) {
+      String roomid = (String) map.get("roomid");
+      if (rooms.isEmpty()) {
+        rooms.append(roomid);
+      } else {
+        rooms.append(",");
+        rooms.append(roomid);
+      }
+    }
+
+    String roomList = rooms.toString();
+    return roomList;
   }
 
   /**
@@ -439,6 +537,25 @@ public class ChatRepository {
     params.put("userId", userId);
 
     int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
+
+  /**
+   * 管理者権限でメッセージを更新する
+   *
+   * @param chatLogId チャットログID
+   * @param message   新しいメッセージ内容
+   * @return 更新された行数
+   */
+  public int updateMessageAsAdmin(Integer chatLogId, String message) {
+    final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND deleted = FALSE";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+    params.put("message", message);
+
+    int updateRow = jdbc.update(SQL, params);
+
     return updateRow;
   }
 }

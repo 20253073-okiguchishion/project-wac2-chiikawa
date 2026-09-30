@@ -1,6 +1,7 @@
 package com.swack.hcs.service;
 
 import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
@@ -123,11 +124,17 @@ public class ChatService {
    * @param chatLogId チャットログID
    * @param userId    ユーザーID
    * @param message   新しいメッセージ内容
+   * @param isAdmin   管理者かどうかのフラグ
    *
    * @return 編集が成功した場合はtrue、失敗した場合はfalse
    */
-  public boolean updateMessage(Integer chatLogId, String userId, String message) {
-    int rows = chatRepository.updateMessage(chatLogId, userId, message);
+  public boolean updateMessage(Integer chatLogId, String userId, String message, boolean isAdmin) {
+    int rows;
+    if (isAdmin) {
+      rows = chatRepository.updateMessageAsAdmin(chatLogId, message);
+    } else {
+      rows = chatRepository.updateMessage(chatLogId, userId, message);
+    }
     if (rows == 1) {
       return true;
     }
@@ -141,4 +148,18 @@ public class ChatService {
     }
     return false;
   }
+
+  /**
+   * ユーザーごと、ルームごとの未読のメッセージ数をカウント
+   *
+   * @param userId ユーザーID
+   *
+   * @return ユーザーごと、ルームごとの未読のメッセージ数（リスト形式）
+   */
+  public List<ChatUnReaded> unReadedCount(String userId) {
+    List<ChatUnReaded> chatUnReadedList = chatRepository.unReadedCount(userId);
+
+    return chatUnReadedList;
+  }
+
 }

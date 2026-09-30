@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
@@ -17,7 +18,6 @@ import com.swack.hcs.service.ChatService;
 import com.swack.hcs.service.LoginService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  * メインコントローラ.
@@ -59,12 +59,14 @@ public class MainController implements Loggable {
     List<Room> roomList = chatService.getRoomList(user.userId());
     List<Room> directList = chatService.getDirectList(user.userId());
     List<ChatLog> chatLogList = chatService.getChatlogList(user.userId(), roomId);
+    List<ChatUnReaded> chatUnReadedList = chatService.unReadedCount(user.userId());
 
     model.addAttribute("user", user);
     model.addAttribute("room", room);
     model.addAttribute("roomList", roomList);
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
+    model.addAttribute("chatUnReadedList", chatUnReadedList);
     return "main";
   }
 

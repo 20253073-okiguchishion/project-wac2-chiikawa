@@ -34,9 +34,26 @@
                 </div>
               </div>
           <div class="float-end mt-3">
-            <a class="text-decoration-none" href="/"
-              ><input type="button" class="btn btn-danger" value="キャンセル"
-            /></a>
+          <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
+            <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
+          </a>
+            <!-- モーダルウィンドウ -->
+            <div class="modal fade" id="Modal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
+                  </div>
+                  <div class="modal-body">
+                    <p>入力した内容は保存されません</p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal" >いいえ</button>
+                    <button type="button" class="btn btn-danger btn-pop" onclick="location.href='/'">はい</button>
+                  </div>
+                </div>
+              </div>
+            </div>
             <button id="send" class="btn btn-secondary" value="join" disabled>追加する</button>
           </div>
         </form>

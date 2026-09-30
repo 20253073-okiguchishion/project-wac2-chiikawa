@@ -145,6 +145,8 @@ public class MainController implements Loggable {
    * @param chatLogId
    * @param message
    * @param roomId
+   * @param userId
+   * @param isAdmin
    * @param model
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
@@ -156,8 +158,13 @@ public class MainController implements Loggable {
       @RequestParam(name = "message") String message,
       @RequestParam(name = "roomId") String roomId,
       Model model, RedirectAttributes redirectAttributes) {
-    String userId = loginService.getLoginedUserId();
-    boolean updated = chatService.updateMessage(chatLogId, userId, message);
+    UserData user = loginService.getLoginedUserInfo();
+    if (user == null) {
+      return "redirect:/login";
+    }
+    String userId = user.userId();
+    boolean isAdmin = user.isAdmin();
+    boolean updated = chatService.updateMessage(chatLogId, userId, message, isAdmin);
     if (!updated) {
       redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;

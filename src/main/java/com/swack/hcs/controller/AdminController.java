@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
-
 /**
  * 管理者用コントローラ
  * 登録済のすべてのユーザーに対して、管理者のみが実行できる機能を提供します。
@@ -99,7 +98,7 @@ public class AdminController {
    */
   @GetMapping("/admin_account_unlock")
   public String getNowLockedUsers(Model model) {
-    List<String> nowLockedUsers = userService.getNowLockedUsers();
+    List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
 
     if (nowLockedUsers.size() == 0) {
       model.addAttribute("noUsersMsg", "No users");
@@ -110,6 +109,27 @@ public class AdminController {
 
     return "accountUnlock";
   }
+
+  /**
+   * アカウントロック解除
+   *
+   * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
+   * @param model   モデル
+   *
+   */
+  @PostMapping("/admin_account_unlock")
+  public String accountUnlock(@RequestParam(name = "userIds") String userIds, Model model) {
+    boolean result = userService.accountUnlock(userIds);
+
+    if (!result) {
+      model.addAttribute("errorMsg", "unlock failed");
+    } else {
+      model.addAttribute("message", "unlocked");
+    }
+
+    return "admin";
+  }
+
 
   /**
    * 管理者かどうかを判定する.

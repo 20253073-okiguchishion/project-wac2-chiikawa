@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.kafka.KafkaProperties.Admin;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -356,21 +357,41 @@ public class UserRepository {
    *
    * @return enabled = N のユーザー一覧（リスト形式）
    */
-  public List<String> getNowLockedUsers() {
-    final String SQL = "SELECT username FROM users WHERE enabled = 'N'";
+  public List<AdminUserData> getNowLockedUsers() {
+    final String SQL = "SELECT userid, username FROM users WHERE enabled = 'N'";
 
     List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
 
-    List<String> nowLockedUsers = new ArrayList<>();
+    List<AdminUserData> nowLockedUsers = new ArrayList<>();
     for (Map<String, Object> map : resultList) {
+      String userId = (String) map.get("userId");
       String userName = (String) map.get("username");
-      nowLockedUsers.add(userName);
+
+      AdminUserData adminUserData = new AdminUserData(userId, userName);
+      nowLockedUsers.add(adminUserData);
     }
 
     return nowLockedUsers;
   }
 
+  /**
+   * （管理者専用）アカウントロック解除
+   * users テーブルの指定されたユーザーIDの行のenabled 列を Y にします。
+   *
+   * @param userId ユーザーID
+   *
+   * @return 更新された行数
+   */
+  public int accountUnlock(String userId) {
+    final String SQL = "UPDATE users SET enabled = 'Y' WHERE userid = :userId";
 
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
 
   /**
    * 指定されたユーザーIDに基づいたユーザーのパスワードハッシュを取得する.

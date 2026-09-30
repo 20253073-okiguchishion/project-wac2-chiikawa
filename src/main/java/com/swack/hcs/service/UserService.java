@@ -249,10 +249,32 @@ public class UserService {
    *
    * @return 現在アカウントロックがかかっているユーザー一覧（リスト形式）
    */
-  public List<String> getNowLockedUsers() {
-    List<String> nowLockedUsers = userRepository.getNowLockedUsers();
+  public List<AdminUserData> getNowLockedUsers() {
+    List<AdminUserData> nowLockedUsers = userRepository.getNowLockedUsers();
 
     return nowLockedUsers;
+  }
+
+  /**
+   * （管理者専用）アカウントロック解除
+   *
+   * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
+   *
+   * @return 成功可否
+   */
+  public boolean accountUnlock(String userIds) {
+    String[] ids = userIds.split(",");
+
+    // 複数ある可能性もあるので、拡張for文で処理
+    for (String id : ids) {
+      int rows = userRepository.accountUnlock(id);
+
+      if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   /**

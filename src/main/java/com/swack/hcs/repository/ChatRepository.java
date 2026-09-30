@@ -22,12 +22,18 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ChatRepository {
 
+  private final UserRepository userRepository;
+
   @Autowired
   private NamedParameterJdbcTemplate jdbc;
 
   // パラメータなしでSQLを実行する場合はこちら
   @Autowired
   private JdbcTemplate jdbc_without_params;
+
+  ChatRepository(UserRepository userRepository) {
+    this.userRepository = userRepository;
+  }
 
   /**
    * チャットログリスト取得.
@@ -213,6 +219,7 @@ public class ChatRepository {
     params.put("userId", userId);
     params.put("message", message);
 
+    // チャットしたユーザー以外のすべてのユーザーに未読フラグを付ける
     String otherIds = selectOtherUsers(roomId, userId);
     params.put("unReadedUserId", otherIds);
 
@@ -229,7 +236,7 @@ public class ChatRepository {
   }
 
   /**
-   * チャットログ保存にあたり、自分の所属するグループかつ自分以外のメンバーに、自分が投稿したチャットに対して未読フラグを付けるために、自分以外のメンバーのユーザーIDを取得
+   * チャットログ保存にあたり、自分の所属するグループかつ自分以外のメンバーに、自分が投稿したチャットに対して未読フラグを付けるために、自分以外のメンバーのユーザーIDを取得（ダイレクトルームの場合は、相手となるユーザーIDを取得）
    *
    * @param roomId 「自分」の所属する部屋ID
    * @param userId 「自分」のユーザーID
@@ -237,28 +244,71 @@ public class ChatRepository {
    * @return 「自分」以外のすべてのユーザーID
    */
   public String selectOtherUsers(String roomId, String userId) {
-    final String SQL = "SELECT userid FROM joinroom WHERE roomid = :roomId AND userid <> :userId";
+    // ダイレクトルームか？
+    boolean directed = isDirect(roomId);
+
+    if (!directed) {
+      // グループルーム
+      final String SQL_GROUP = "SELECT userid FROM joinroom WHERE roomid = :roomId AND userid <> :userId";
+
+      Map<String, Object> params = new HashMap<>();
+      params.put("roomId", roomId);
+      params.put("userId", userId);
+
+      List<Map<String, Object>> resultList = jdbc.queryForList(SQL_GROUP, params);
+      StringBuilder ids = new StringBuilder();
+
+      for (Map<String, Object> map : resultList) {
+        String id = (String) map.get("userid");
+
+        if (ids.isEmpty()) {
+          ids.append(id);
+        } else {
+          ids.append(",");
+          ids.append(id);
+        }
+      }
+
+      String otherIds = ids.toString();
+      return otherIds;
+    } else {
+      // ダイレクトルーム
+      final String SQL_DIRECT = "SELECT userid FROM joinroom WHERE roomid = :roomId AND userid <> :userId";
+
+      Map<String, Object> params = new HashMap<>();
+      params.put("roomId", roomId);
+      params.put("userId", userId);
+
+      List<Map<String, Object>> resultList = jdbc.queryForList(SQL_DIRECT, params);
+      String pair_id = "";
+      for (Map<String, Object> map : resultList) {
+        pair_id = (String) map.get("userid");
+      }
+
+      return pair_id;
+    }
+  }
+
+  /**
+   * （未読フラグ用）「自分」の所属する部屋がダイレクトルームであるか検証
+   *
+   * @param roomId 「自分」の所属する部屋ID
+   *
+   * @return ダイレクトならtrue、グループならfalse
+   */
+  public boolean isDirect(String roomId) {
+    final String SQL = "SELECT directed FROM rooms WHERE roomid = :roomId";
 
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
-    params.put("userId", userId);
 
     List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
-    StringBuilder ids = new StringBuilder();
-
+    boolean directed = false;
     for (Map<String, Object> map : resultList) {
-      String id = (String) map.get("userid");
-
-      if (ids.isEmpty()) {
-        ids.append(id);
-      } else {
-        ids.append(",");
-        ids.append(id);
-      }
+      directed = (boolean) map.get("directed");
     }
 
-    String otherIds = ids.toString();
-    return otherIds;
+    return directed;
   }
 
   /**
@@ -320,6 +370,74 @@ public class ChatRepository {
 
     String roomList = rooms.toString();
     return roomList;
+  }
+
+  /**
+   * 未読フラグを削除
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return 保存結果
+   */
+  public boolean deleteUnReaded(String roomId, String userId) {
+    final String SQL_SELECT = "SELECT chatlogid, unreadeduserid FROM chatlog WHERE roomid = :roomId";
+
+    Map<String, Object> params_select = new HashMap<>();
+    params_select.put("roomId", roomId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL_SELECT, params_select);
+
+    // 未読フラグのあるユーザー一覧から、見たユーザーのIDを除いて再編成
+    StringBuilder userIds = new StringBuilder();
+    for (Map<String, Object> map : resultList) {
+      String unReadedUsers = (String) map.get("unreadeduserid");
+
+      if (unReadedUsers == null || unReadedUsers.isBlank() || unReadedUsers.isEmpty()) {
+        continue;
+      }
+
+      if (!(unReadedUsers.contains(userId))) {
+        continue;
+      }
+
+      String[] ids = unReadedUsers.split(",");
+      for (String id : ids) {
+
+        if (id.equals(userId)) {
+          continue;
+        } else {
+
+          if (userIds.isEmpty()) {
+            userIds.append(id);
+          } else {
+            userIds.append(",");
+            userIds.append(id);
+          }
+
+        }
+
+      }
+      String newIds = userIds.toString();
+
+      // 未読フラグのあるユーザー一覧が変わった行
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("chatlogid")));
+
+      // 未読フラグのあるユーザー一覧を更新
+      final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = :newIds WHERE chatlogid = :chatLogId";
+
+      Map<String, Object> params_update = new HashMap<>();
+      params_update.put("newIds", newIds);
+      params_update.put("chatLogId", chatLogId);
+
+      int updateRow = jdbc.update(SQL_UPDATE, params_update);
+
+      if (updateRow != AppConstants.EXPECTED_UPDATE_COUNT) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   /**
@@ -540,7 +658,4 @@ public class ChatRepository {
     return updateRow;
   }
 
-  /**
-   *
-   */
 }

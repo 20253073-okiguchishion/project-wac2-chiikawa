@@ -89,26 +89,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   //starカラー切り替え
-  const starButton = document.querySelector(".star-button");
+  const starFroms = document.querySelectorAll(".log-box-star");
 
-  // クリックイベントを設定
-  starButton.addEventListener("click", function () {
-    // 現在のvalueが 'star' の場合
-    if (starButton.value === "star") {
-      starButton.value = "starDelete";
-      starButton.textContent = "★";
-      starButton.style.color = "gold"
-    }
-    // 現在のvalueが 'starDelete' の場合
-    else {
-      starButton.value = "star";
-      starButton.textContent = "☆";
-      starButton.style.color = "black"
-    }
+  starFroms.forEach((star) => {
+    const starButton = star.querySelector(".star-button");
 
-    // コンソールで現在の値を確認（デバッグ用）
-    console.log("現在のvalue:", starButton.value);
+    // クリックイベントを設定
+    starButton.addEventListener("click", function () {
+      // 現在のvalueが 'star' の場合
+      if (starButton.value === "star") {
+        starButton.value = "starDelete";
+        starButton.textContent = "★";
+        starButton.style.color = "gold"
+      }
+      // 現在のvalueが 'starDelete' の場合
+      else {
+        starButton.value = "star";
+        starButton.textContent = "☆";
+        starButton.style.color = "black"
+      }
+
+      // コンソールで現在の値を確認（デバッグ用）
+      console.log("現在のvalue:", starButton.value);
+    });
   });
+
 
   //starカラー切り替え
   //starForms 変数

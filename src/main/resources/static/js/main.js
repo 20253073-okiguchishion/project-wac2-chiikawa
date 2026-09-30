@@ -46,8 +46,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSendButtonState();
   });
 
-
-
   // メッセージ編集変数
   const logForms = document.querySelectorAll(".log-box-float-button");
 
@@ -72,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const toggleEditMode = () => {
-      if (editForm.style.display === "none" || editForm.style.display === "") {
+      if (editForm.style.display === "none") {
         editForm.style.display = "block";
         if (messageText) messageText.style.display = "none";
       } else {
@@ -91,18 +89,108 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   //starカラー切り替え
-  //starForms 変数
   const starFroms = document.querySelectorAll(".log-box-star");
 
-  starFroms.forEach((starform) => {
-    //star 変数
-    const starSubmit = starform.querySelector(".star-submit");
+  starFroms.forEach((star) => {
+    const starButton = star.querySelector(".star-button");
 
-    const toggleStarMode = () => {
-      
-    }
+    // クリックイベントを設定
+    starButton.addEventListener("click", function () {
+      // 現在のvalueが 'star' の場合
+      if (starButton.value === "star") {
+        starButton.value = "starDelete";
+        starButton.textContent = "★";
+        starButton.style.color = "gold"
+      }
+      // 現在のvalueが 'starDelete' の場合
+      else {
+        starButton.value = "star";
+        starButton.textContent = "☆";
+        starButton.style.color = "black"
+      }
 
-  })
+      // コンソールで現在の値を確認（デバッグ用）
+      console.log("現在のvalue:", starButton.value);
+    });
+  });
+
+
+  //starカラー切り替え
+  //starForms 変数
+  // const falseStarForms = document.querySelectorAll(".log-box-star-false");;
+  // const trueStarForms = document.querySelectorAll(".log-box-star-true");
+
+  // falseStarForms.forEach((starform) => {
+  //   //star 変数
+  //   const falseStarSubmit = starform.querySelector(".false-star-submit");
+  //   const trueStarSubmit = starform.querySelector(".true-star-submit");
+
+  //   const falseToggleStarMode = () => {
+  //     if (falseStarForms.style.display = "inline") {
+  //       falseStarForms.style.display = "none";
+  //       trueStarForms.style.display = "inline";
+  //     }
+  //     // else if (falseStarForm.style.display = "none") {
+  //     //   falseStarForm.style.display = "inline";
+  //     //   trueStarForm.style.display = "none";
+  //     // }
+  //   }
+
+  //   const trueToggleStarMode = () => {
+  //     if ((trueStarForms.style.display = "inline")) {
+  //       trueStarForms.style.display = "none";
+  //       falseStarForms.style.display = "inline";
+  //     }
+  //     // else if ((trueStarForm.style.display = "none")) {
+  //     //   trueStarForm.style.display = "inline";
+  //     //   falseStarForm.style.display = "none";
+  //     // }
+  //   }
+
+  //   //starボタン
+  //   if (falseStarSubmit) {
+  //     falseStarSubmit.addEventListener("click", falseToggleStarMode);
+  //   }
+  //   if (trueStarSubmit) {
+  //     trueStarSubmit.addEventListener("click", trueToggleStarMode);
+  //   }
+  // })
+
+  // trueStarForms.forEach((starform) => {
+  //   //star 変数
+  //   const falseStarSubmit = starform.querySelector(".false-star-submit");
+  //   const trueStarSubmit = starform.querySelector(".true-star-submit");
+
+  //   const falseToggleStarMode = () => {
+  //     if ((falseStarForms.style.display = "inline")) {
+  //       falseStarForms.style.display = "none";
+  //       trueStarForms.style.display = "inline";
+  //     }
+  //     // else if (falseStarForm.style.display = "none") {
+  //     //   falseStarForm.style.display = "inline";
+  //     //   trueStarForm.style.display = "none";
+  //     // }
+  //   };
+
+  //   const trueToggleStarMode = () => {
+  //     if ((trueStarForms.style.display = "inline")) {
+  //       trueStarForms.style.display = "none";
+  //       falseStarForms.style.display = "inline";
+  //     }
+  //     // else if ((trueStarForm.style.display = "none")) {
+  //     //   trueStarForm.style.display = "inline";
+  //     //   falseStarForm.style.display = "none";
+  //     // }
+  //   };
+
+  //   //starボタン
+  //   if (falseStarSubmit) {
+  //     falseStarSubmit.addEventListener("click", falseToggleStarMode);
+  //   }
+  //   if (trueStarSubmit ) {
+  //     trueStarSubmit.addEventListener("click", trueToggleStarMode);
+  //   }
+  // });
 });
 
 // ログアウト処理を行う関数
@@ -113,30 +201,3 @@ function logout() {
   window.localStorage.setItem("keepLogin", false);
   elLogoutForm.submit();
 }
-
-// // 編集ボタンがクリックされたときの処理
-// //ボタン要素取得
-// let editButton = document.getElementById("edit-button");
-// let cancelButton = document.getElementById("cancel-button");
-// //編集フォーム要素取得
-// let editForm = document.getElementById("edit-form");
-
-// //styleのdisplayを変更する関数
-// let changeElement = (el)=> {
-
-//   if(el.style.display==''){
-//     el.style.display='none';
-//   }else{
-//     el.style.display='';
-//   }
-
-// }
-
-// //上記関数をボタンクリック時に実行
-// editButton.addEventListener('click', ()=> {
-//   changeElement(editForm);
-// }, false);
-
-// cancelButton.addEventListener('click', () => {
-//   changeElement(editForm);
-// }, false);

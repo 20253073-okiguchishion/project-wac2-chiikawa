@@ -126,10 +126,10 @@
   justify-content: space-between; /* 子要素を両端に配置 */
 }
 
-/* メインコンテンツ内のログ名のスタイリング */
+/* メインコンテンツ内のログ名のスタイリング
 .contents-main .log-name {
   font-weight: bold; /* フォントを太字に設定 */
-}
+/*} */
 
 /* メインコンテンツ内のログ時間のスタイリング */
 .contents-main .log-time {
@@ -235,6 +235,12 @@
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.30);
 }
 
+
+/*メッセージ編集・削除ボタン*/
+.message-button{
+  display: flex; /* フレックスボックスモデルを使用 */
+  justify-content: space-between; /* 子要素を両端に配置 */
+}
 /*hidden*/
 .hiddenUserId{
   display: none;
@@ -253,8 +259,19 @@
   display: none;
 }
 
-.star {
-  font-size: 20px;
-  color: transparent;
-  -webkit-text-stroke: 1px black; /* 枠線の太さと色を指定 */
+/*スターがついていないとき*/
+.log-box-star{
+  font-weight: bold; /* フォントを太字に設定 */
+  display: inline;
 }
+.star-button{
+  font-size: 20px;
+  border: none;
+  color: black;
+}
+
+/* .true-star-submit {
+  font-size: 20px;
+  color: gold;
+  border: none;
+} */

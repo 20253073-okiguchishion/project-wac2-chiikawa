@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
@@ -17,7 +18,6 @@ import com.swack.hcs.service.ChatService;
 import com.swack.hcs.service.LoginService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  * メインコントローラ.
@@ -59,12 +59,14 @@ public class MainController implements Loggable {
     List<Room> roomList = chatService.getRoomList(user.userId());
     List<Room> directList = chatService.getDirectList(user.userId());
     List<ChatLog> chatLogList = chatService.getChatlogList(user.userId(), roomId);
+    List<ChatUnReaded> chatUnReadedList = chatService.unReadedCount(user.userId());
 
     model.addAttribute("user", user);
     model.addAttribute("room", room);
     model.addAttribute("roomList", roomList);
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
+    model.addAttribute("chatUnReadedList", chatUnReadedList);
     return "main";
   }
 
@@ -94,7 +96,7 @@ public class MainController implements Loggable {
    *
    * @return メイン画面
    */
-  @PostMapping("/star")
+  @PostMapping(value="/main" , params = "action=star")
   public String star(
       @RequestParam(name = "roomId") String roomId,
       @RequestParam(name = "chatLogId") int chatLogId) {
@@ -127,7 +129,7 @@ public class MainController implements Loggable {
    *
    * @return メイン画面
    */
-  @PostMapping("/starDel")
+  @PostMapping(value = "/main" , params = "action=starDelete")
   public String starDel(@RequestParam(name = "chatLogId") String chatLogId,
       @RequestParam (name = "roomId") String roomId, Model model) {
 
@@ -143,6 +145,8 @@ public class MainController implements Loggable {
    * @param chatLogId
    * @param message
    * @param roomId
+   * @param userId
+   * @param isAdmin
    * @param model
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
@@ -154,8 +158,13 @@ public class MainController implements Loggable {
       @RequestParam(name = "message") String message,
       @RequestParam(name = "roomId") String roomId,
       Model model, RedirectAttributes redirectAttributes) {
-    String userId = loginService.getLoginedUserId();
-    boolean updated = chatService.updateMessage(chatLogId, userId, message);
+    UserData user = loginService.getLoginedUserInfo();
+    if (user == null) {
+      return "redirect:/login";
+    }
+    String userId = user.userId();
+    boolean isAdmin = user.isAdmin();
+    boolean updated = chatService.updateMessage(chatLogId, userId, message, isAdmin);
     if (!updated) {
       redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;
@@ -163,11 +172,27 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  /**
+   * メッセージ削除
+   *
+   * @param chatLogId
+   * @param roomId
+   * @param redirectAttributes
+   * @param model
+   * @param userId
+   * @param isAdmin
+   * @return メッセージ削除後のメイン画面
+   */
   @PostMapping(value = "/main", params = "action=delete")
   public String deleteMessage(@RequestParam(name = "chatLogId") int chatLogId,
       @RequestParam(name = "roomId") String roomId, RedirectAttributes redirectAttributes) {
-    String userId = loginService.getLoginedUserId();
-    boolean deleted = chatService.deleteMessage(chatLogId, userId);
+    UserData user = loginService.getLoginedUserInfo();
+    String userId = user.userId();
+    if (userId == null) {
+      return "redirect:/login";
+    }
+    boolean isAdmin = user != null && user.isAdmin();
+    boolean deleted = chatService.deleteMessage(chatLogId, userId, isAdmin);
     if (!deleted) {
       redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの削除に失敗しました。");
       return "redirect:/?roomId=" + roomId;

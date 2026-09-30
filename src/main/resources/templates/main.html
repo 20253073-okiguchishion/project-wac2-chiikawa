@@ -102,33 +102,14 @@
                 <div class="log-box">
                   <div class="log-box-star" >
                     <form class="star-form" th:action="@{/main}" method="post">
-                      <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                      <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                    </form>
-                    <button class="star-button" name="action" value="star" >☆</button><!--value="star" value="starDelete" 入れ替え 色変更-->
-                    <span th:text="${chatLog.userName}">#Name</span>
-                    <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                  </div>
-                  <!-- <div class="log-box-header">
-                    <div class="log-box-star-false" >
-                      <form class="star-form" th:action="@{/main}" method="post">
-                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                      </form>
-                      <button class="false-star-submit" name="action" value="star" >★</button>
+                      <input type="hidden" class="star-roomId" name="roomId" th:value="${chatLog.roomId}" />
+                      <input type="hidden" class="star-chatLogId" name="chatLogId" th:value="${chatLog.chatLogId}"/>
+                      <input type="hidden" class="star-action" name="action" value="star" />
+                      <button type="button" class="star-button" value="star" >☆</button><!--value="star" value="starDelete" 入れ替え 色変更-->
                       <span th:text="${chatLog.userName}">#Name</span>
                       <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                    </div>
-                    <div class="log-box-star-true" >
-                      <form class="star-form" th:action="@{/main}" method="post">
-                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                      </form>
-                      <button class="true-star-submit" name="action" value="starDelete" >★</button>
-                      <span th:text="${chatLog.userName}">#userName</span>
-                      <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                    </div>
-                  </div> -->
+                    </form>
+                  </div>
                   <!-- 編集form  -->
                   <form class="log-box-float-button" th:action="@{/main}" method="post">
                     <div class="message-button">

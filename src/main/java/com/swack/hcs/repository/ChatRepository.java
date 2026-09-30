@@ -541,6 +541,21 @@ public class ChatRepository {
   }
 
   /**
+   * 管理者権限でメッセージを更新する
    *
+   * @param chatLogId チャットログID
+   * @param message   新しいメッセージ内容
+   * @return 更新された行数
    */
+  public int updateMessageAsAdmin(Integer chatLogId, String message) {
+    final String SQL = "UPDATE chatlog SET message = :message WHERE chatlogid = :chatLogId AND deleted = FALSE";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+    params.put("message", message);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
 }

@@ -100,7 +100,16 @@
                   <img src="../static/images/profile.png" onerror="this.src='/images/profile.png';" />
                 </div>
                 <div class="log-box">
-                  <div class="log-box-header">
+                  <div class="log-box-star" >
+                    <form class="star-form" th:action="@{/main}" method="post">
+                      <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                      <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
+                    </form>
+                    <button class="star-button" name="action" value="star" >☆</button><!--value="star" value="starDelete" 入れ替え 色変更-->
+                    <span th:text="${chatLog.userName}">#Name</span>
+                    <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                  </div>
+                  <!-- <div class="log-box-header">
                     <div class="log-box-star-false" >
                       <form class="star-form" th:action="@{/main}" method="post">
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
@@ -119,7 +128,7 @@
                       <span th:text="${chatLog.userName}">#userName</span>
                       <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
                     </div>
-                  </div>
+                  </div> -->
                   <!-- 編集form  -->
                   <form class="log-box-float-button" th:action="@{/main}" method="post">
                     <div class="message-button">

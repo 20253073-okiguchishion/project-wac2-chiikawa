@@ -89,119 +89,30 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   //starカラー切り替え
-  const starFroms = document.querySelectorAll(".log-box-star");
+  const starForms = document.querySelectorAll(".log-box-star");
 
-
-  starFroms.forEach((star) => {
+  starForms.forEach((star) => {
     const starButton = star.querySelector(".star-button");
-    const starForm = star.querySelector(".star-form")
+    const starForm = star.querySelector(".star-form");
     const starAction = star.querySelector(".star-action");
     const starChatLogId = star.querySelector(".star-chatLogId");
     const starRoomId = star.querySelector(".star-roomId");
 
     // クリックイベント
     starButton.addEventListener("click", function () {
-      // valueが 'star' の場合
-      if (starButton.value === "star") {
-        starButton.value = "starDelete";
-        starAction.value = "star";
-        starButton.textContent = "★";
-        starButton.style.color = "gold"
-      }
-      // valueが 'starDelete' の場合
-      else {
-        starButton.value = "star";
-        starAction.value = "starDelete"
-        starButton.textContent = "☆";
-        starButton.style.color = "black"
-      }
-      starForm.submit();
-
-      // コンソールで現在の値を確認（デバッグ用）
-      console.log("現在のvalue:", starAction.value);
+      //test
+      console.log("action", starAction.value);
       console.log("chatlogId", starChatLogId.value);
       console.log("roomId", starRoomId.value);
+
+      // フォーム送信
+      starForm.submit();
     });
   });
 
-
-  //starカラー切り替え
-  //starForms 変数
-  // const falseStarForms = document.querySelectorAll(".log-box-star-false");;
-  // const trueStarForms = document.querySelectorAll(".log-box-star-true");
-
-  // falseStarForms.forEach((starform) => {
-  //   //star 変数
-  //   const falseStarSubmit = starform.querySelector(".false-star-submit");
-  //   const trueStarSubmit = starform.querySelector(".true-star-submit");
-
-  //   const falseToggleStarMode = () => {
-  //     if (falseStarForms.style.display = "inline") {
-  //       falseStarForms.style.display = "none";
-  //       trueStarForms.style.display = "inline";
-  //     }
-  //     // else if (falseStarForm.style.display = "none") {
-  //     //   falseStarForm.style.display = "inline";
-  //     //   trueStarForm.style.display = "none";
-  //     // }
-  //   }
-
-  //   const trueToggleStarMode = () => {
-  //     if ((trueStarForms.style.display = "inline")) {
-  //       trueStarForms.style.display = "none";
-  //       falseStarForms.style.display = "inline";
-  //     }
-  //     // else if ((trueStarForm.style.display = "none")) {
-  //     //   trueStarForm.style.display = "inline";
-  //     //   falseStarForm.style.display = "none";
-  //     // }
-  //   }
-
-  //   //starボタン
-  //   if (falseStarSubmit) {
-  //     falseStarSubmit.addEventListener("click", falseToggleStarMode);
-  //   }
-  //   if (trueStarSubmit) {
-  //     trueStarSubmit.addEventListener("click", trueToggleStarMode);
-  //   }
-  // })
-
-  // trueStarForms.forEach((starform) => {
-  //   //star 変数
-  //   const falseStarSubmit = starform.querySelector(".false-star-submit");
-  //   const trueStarSubmit = starform.querySelector(".true-star-submit");
-
-  //   const falseToggleStarMode = () => {
-  //     if ((falseStarForms.style.display = "inline")) {
-  //       falseStarForms.style.display = "none";
-  //       trueStarForms.style.display = "inline";
-  //     }
-  //     // else if (falseStarForm.style.display = "none") {
-  //     //   falseStarForm.style.display = "inline";
-  //     //   trueStarForm.style.display = "none";
-  //     // }
-  //   };
-
-  //   const trueToggleStarMode = () => {
-  //     if ((trueStarForms.style.display = "inline")) {
-  //       trueStarForms.style.display = "none";
-  //       falseStarForms.style.display = "inline";
-  //     }
-  //     // else if ((trueStarForm.style.display = "none")) {
-  //     //   trueStarForm.style.display = "inline";
-  //     //   falseStarForm.style.display = "none";
-  //     // }
-  //   };
-
-  //   //starボタン
-  //   if (falseStarSubmit) {
-  //     falseStarSubmit.addEventListener("click", falseToggleStarMode);
-  //   }
-  //   if (trueStarSubmit ) {
-  //     trueStarSubmit.addEventListener("click", trueToggleStarMode);
-  //   }
-  // });
 });
+
+
 
 // ログアウト処理を行う関数
 function logout() {

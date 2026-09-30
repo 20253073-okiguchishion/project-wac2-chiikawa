@@ -558,4 +558,22 @@ public class ChatRepository {
 
     return updateRow;
   }
+
+  /**
+   * 管理者権限でメッセージを論理削除する（deletedフラグをTRUEにする）.
+   * 投稿者は問わないが、削除済みのメッセージは対象外.
+   *
+   *
+   * @param chatLogId チャットログID
+   * @return 更新された行数
+   */
+  public int deleteMessageAsAdmin(Integer chatLogId) {
+    final String SQL = "UPDATE chatlog SET deleted = TRUE WHERE chatlogid = :chatLogId AND deleted = FALSE";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
 }

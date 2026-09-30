@@ -141,8 +141,22 @@ public class ChatService {
     return false;
   }
 
-  public boolean deleteMessage(Integer chatLogId, String userId) {
-    int rows = chatRepository.deleteMessage(chatLogId, userId);
+  /**
+   * メッセージの削除
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @param isAdmin   管理者かどうかのフラグ
+   *
+   * @return 削除が成功した場合はtrue、失敗した場合はfalse
+   */
+  public boolean deleteMessage(Integer chatLogId, String userId, boolean isAdmin) {
+    int rows;
+    if (isAdmin) {
+      rows = chatRepository.deleteMessageAsAdmin(chatLogId);
+    } else {
+      rows = chatRepository.deleteMessage(chatLogId, userId);
+    }
     if (rows == 1) {
       return true;
     }

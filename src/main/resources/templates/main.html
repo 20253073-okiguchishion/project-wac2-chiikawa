@@ -100,35 +100,45 @@
                   <img src="../static/images/profile.png" onerror="this.src='/images/profile.png';" />
                 </div>
                 <div class="log-box">
+                  <div class="log-box-header">
+                    <form class="star-form" th:action="@{/main}" method="post"><!-- FIXME:controller を統一する-->
+                      <div class="log-box-star-false"   >
+                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
+                        <span class="false-star-submit" type="submit" name="action" value="star" >★</span>
+                        <span th:text="${chatLog.userName}">#userName</span>
+                        <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                      </div>
+                      <div class="log-box-star-true" >
+                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
+                        <span class="true-star-submit" type="submit" name="action" value="starDelete" >★</span>
+                        <span th:text="${chatLog.userName}">#userName</span>
+                        <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                      </div>
+                    </form>
+                  </div>
+                  <!-- 編集form  -->
                   <form class="log-box-float-button" th:action="@{/main}" method="post">
-                    <div class="log-box-header">
-                      <p class="log-name">
-                        <form class="log-box-star" th:action="@{/star}" method="post">
-                          <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                          <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                          <span class="star-submit" type="submit">★</span>
-                          <span th:text="${chatLog.userName}">#userName</span>
-                          <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                          <p type="hidden" class="log-boxHiddenUserId" th:text="${chatLog.userId}"></p>
-                        </form>
-                      </p>
+                    <div class="message-button">
+                      <span class="message-text" th:text="${chatLog.message}">#message</span>
+                      <div class="edit-form" >
+                        <input type="text" name="message" th:placeholder="${chatLog.message}" />
+                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
+                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                        <p type="hidden" class="log-boxHiddenUserId" th:text="${chatLog.userId}"></p>
+                        <button class="btn btn-outline-primary btn-sm" type="submit" name="action" value="edit">更新</button>
+                        <button class="cancel-button btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
+                      </div>
                       <div>
                         <button class="edit-button btn btn-outline-success btn-sm" type="button" >編集</button>
                         <button class="btn btn-outline-danger btn-sm" type="submit" value="delete" >削除</button>
                       </div>
                     </div>
-                    <p>
-                      <!-- 編集form  -->
-                      <div class="edit-form" >
-                        <input type="text" name="message" th:placeholder="${chatLog.message}" />
-                        <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
-                        <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                        <button class="btn btn-outline-primary btn-sm" type="submit" name="action" value="edit">更新</button>
-                        <button class="cancel-button btn btn-outline-secondary btn-sm" type="button" value="cancel">キャンセル</button>
-                      </div>
-                      <span class="message-text" th:text="${chatLog.message}">#message</span>
-                    </p>
+
+
                   </form>
+
                 </div>
               </div>
             </div>

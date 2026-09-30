@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const toggleEditMode = () => {
-      if (editForm.style.display === "none" || editForm.style.display === "") {
+      if (editForm.style.display === "none") {
         editForm.style.display = "block";
         if (messageText) messageText.style.display = "none";
       } else {
@@ -92,16 +92,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
   //starカラー切り替え
   //starForms 変数
-  const starFroms = document.querySelectorAll(".log-box-star");
+  const starFroms = document.querySelectorAll(".star-form");
 
   starFroms.forEach((starform) => {
     //star 変数
-    const starSubmit = starform.querySelector(".star-submit");
+    const falseStarForm = starform.querySelector(".log-box-star-false");
+    const trueStarForm = starform.querySelector(".log-box-star-true");
+    const falseStarSubmit = starform.querySelector(".false-star-submit");
+    const trueStarSubmit = starform.querySelector(".true-star-submit");
 
-    const toggleStarMode = () => {
-      
+    const falseToggleStarMode = () => {
+      if (falseStarForm.style.display = "inline") {
+        falseStarForm.style.display = "none";
+        trueStarForm.style.display = "inline";
+      }else if (falseStarForm.style.display = "none") {
+        falseStarForm.style.display = "inline";
+        trueStarForm.style.display = "none";
+      }
     }
 
+    const trueToggleStarMode = () => {
+      if ((trueStarForm.style.display = "inline")) {
+        trueStarForm.style.display = "none";
+        falseStarForm.style.display = "inline";
+      } else if ((trueStarForm.style.display = "none")) {
+        trueStarForm.style.display = "inline";
+        falseStarForm.style.display = "none";
+      }
+    }
+
+    //starボタン
+    if (falseStarSubmit && falseStarForm) {
+      falseStarSubmit.addEventListener("click", falseToggleStarMode);
+    }
+    if (trueStarSubmit && trueStarForm) {
+      trueStarSubmit.addEventListener("click", trueToggleStarMode);
+    }
   })
 });
 

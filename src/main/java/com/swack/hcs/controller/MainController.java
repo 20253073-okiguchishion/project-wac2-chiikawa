@@ -94,7 +94,7 @@ public class MainController implements Loggable {
    *
    * @return メイン画面
    */
-  @PostMapping("/star")
+  @PostMapping(value="/main" , params = "action=star")
   public String star(
       @RequestParam(name = "roomId") String roomId,
       @RequestParam(name = "chatLogId") int chatLogId) {
@@ -127,7 +127,7 @@ public class MainController implements Loggable {
    *
    * @return メイン画面
    */
-  @PostMapping("/starDel")
+  @PostMapping(value = "/main" , params = "actioon=starDelete")
   public String starDel(@RequestParam(name = "chatLogId") String chatLogId,
       @RequestParam (name = "roomId") String roomId, Model model) {
 

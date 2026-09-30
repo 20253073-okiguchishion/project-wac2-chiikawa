@@ -457,7 +457,7 @@ public class ChatRepository {
     StringBuilder ids = new StringBuilder();
 
     // 取り出したユーザーＩＤが空白でない場合
-    if (userIds.length() > 1) {
+    if (userIds.isBlank() || userIds.isEmpty()) {
       ids.append(userIds);
       ids.append(",");
       ids.append(userId);
@@ -504,6 +504,10 @@ public class ChatRepository {
     String userIds = ""; // 複数のユーザーが同一のメッセージにスターを付けている可能性があるので複数形
     for (Map<String, Object> map : resultList) {
       userIds = (String) map.get("stareduserid");
+
+      if (userIds == null || userIds.isBlank() || userIds.isEmpty()) {
+        userIds = "";
+      }
     }
 
     return userIds;
@@ -518,7 +522,7 @@ public class ChatRepository {
    */
   public List<StaredChatLog> getStaredMessages(String userId) {
     // だれかがスターを付けたメッセージをすべて取得
-    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
+    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID, C.DELETEED FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
 
     List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
 
@@ -537,6 +541,7 @@ public class ChatRepository {
       String userImgPath = (String) map.get("USERIMGPATH");
       String message = (String) map.get("MESSAGE");
       Object createdAtObj = map.get("CREATED_AT");
+      boolean deleted = (boolean) map.get("DELETED");
 
       // Timestamp型へ変換
       Timestamp createdAt;
@@ -546,13 +551,19 @@ public class ChatRepository {
         createdAt = Timestamp.valueOf((String) createdAtObj);
       }
 
+      // メッセージが削除されている場合、メッセージ内容を置き換える
+      if (deleted) {
+        message = "このメッセージは削除されました。";
+      }
+
       StaredChatLog staredChatLog = new StaredChatLog(
           chatLogId,
           id,
           userName,
           userImgPath,
           message,
-          createdAt);
+          createdAt,
+          deleted);
       staredChatLogList.add(staredChatLog);
     }
 

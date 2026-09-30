@@ -102,17 +102,17 @@
                 <div class="log-box">
                   <div class="log-box-header">
                     <form class="star-form" th:action="@{/main}" method="post"><!-- FIXME:controller を統一する-->
-                      <div class="log-box-star-false"   >
+                      <div class="log-box-star-false" >
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                         <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                        <span class="false-star-submit" type="submit" name="action" value="star" >★</span>
+                        <button class="false-star-submit" type="submit" name="action" value="star" >★</button>
                         <span th:text="${chatLog.userName}">#userName</span>
                         <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
                       </div>
                       <div class="log-box-star-true" >
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                         <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                        <span class="true-star-submit" type="submit" name="action" value="starDelete" >★</span>
+                        <button class="true-star-submit" type="submit" name="action" value="starDelete" >★</button>
                         <span th:text="${chatLog.userName}">#userName</span>
                         <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
                       </div>

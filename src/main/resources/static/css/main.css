@@ -268,14 +268,17 @@
   font-size: 20px;
   color: transparent;
   -webkit-text-stroke: 1px black; /* 枠線の太さと色を指定 */
+  border: none;
 }
 
 /*スターがついているとき*/
 .log-box-star-true{
   font-weight: bold; /* フォントを太字に設定 */
   display: none;
+
 }
 .true-star-submit {
   font-size: 20px;
   color: gold;
+  border: none;
 }

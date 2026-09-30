@@ -91,26 +91,36 @@ document.addEventListener("DOMContentLoaded", () => {
   //starカラー切り替え
   const starFroms = document.querySelectorAll(".log-box-star");
 
+
   starFroms.forEach((star) => {
     const starButton = star.querySelector(".star-button");
+    const starForm = star.querySelector(".star-form")
+    const starAction = star.querySelector(".star-action");
+    const starChatLogId = star.querySelector(".star-chatLogId");
+    const starRoomId = star.querySelector(".star-roomId");
 
-    // クリックイベントを設定
+    // クリックイベント
     starButton.addEventListener("click", function () {
-      // 現在のvalueが 'star' の場合
+      // valueが 'star' の場合
       if (starButton.value === "star") {
         starButton.value = "starDelete";
+        starAction.value = "star";
         starButton.textContent = "★";
         starButton.style.color = "gold"
       }
-      // 現在のvalueが 'starDelete' の場合
+      // valueが 'starDelete' の場合
       else {
         starButton.value = "star";
+        starAction.value = "starDelete"
         starButton.textContent = "☆";
         starButton.style.color = "black"
       }
+      starForm.submit();
 
       // コンソールで現在の値を確認（デバッグ用）
-      console.log("現在のvalue:", starButton.value);
+      console.log("現在のvalue:", starAction.value);
+      console.log("chatlogId", starChatLogId.value);
+      console.log("roomId", starRoomId.value);
     });
   });
 

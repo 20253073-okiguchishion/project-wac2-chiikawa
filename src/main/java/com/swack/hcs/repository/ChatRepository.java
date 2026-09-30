@@ -457,7 +457,7 @@ public class ChatRepository {
     StringBuilder ids = new StringBuilder();
 
     // 取り出したユーザーＩＤが空白でない場合
-    if (userIds.length() > 1) {
+    if (userIds.isBlank() || userIds.isEmpty()) {
       ids.append(userIds);
       ids.append(",");
       ids.append(userId);
@@ -504,6 +504,10 @@ public class ChatRepository {
     String userIds = ""; // 複数のユーザーが同一のメッセージにスターを付けている可能性があるので複数形
     for (Map<String, Object> map : resultList) {
       userIds = (String) map.get("stareduserid");
+
+      if (userIds == null || userIds.isBlank() || userIds.isEmpty()) {
+        userIds = "";
+      }
     }
 
     return userIds;

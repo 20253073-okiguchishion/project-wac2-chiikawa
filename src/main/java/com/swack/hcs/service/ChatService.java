@@ -176,4 +176,18 @@ public class ChatService {
     return chatUnReadedList;
   }
 
+  /**
+   * 未読フラグを削除
+   * ルームにアクセスしたとき、各チャットの未読フラグ（ユーザーＩＤ一覧）に自分が入っていた場合、削除します。
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return 保存結果
+   */
+  public boolean deleteUnReaded(String roomId, String userId) {
+    boolean result = chatRepository.deleteUnReaded(roomId, userId);
+
+    return result;
+  }
 }

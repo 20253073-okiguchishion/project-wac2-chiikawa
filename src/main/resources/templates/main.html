@@ -100,16 +100,29 @@
                   <img src="../static/images/profile.png" onerror="this.src='/images/profile.png';" />
                 </div>
                 <div class="log-box">
-                  <div class="log-box-star" >
+                  <div class="log-box-star">
                     <form class="star-form" th:action="@{/main}" method="post">
                       <input type="hidden" class="star-roomId" name="roomId" th:value="${chatLog.roomId}" />
                       <input type="hidden" class="star-chatLogId" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                      <input type="hidden" class="star-action" name="action" value="star" />
-                      <button type="button" class="star-button" value="star" >☆</button><!--value="star" value="starDelete" 入れ替え 色変更-->
+
+                      <!-- FIXME 今ログインしているユーザーとメッセージにスターを付けた人のユーザーにログインしたユーザーのIDが含まれているか-->
+                      <!-- スターがついていないの場合 --><!-- 含まれている場合 -->
+                      <th:block th:if="${!user.userId == }">
+                        <input type="hidden" class="star-action" name="action" value="star" />
+                        <button type="button" class="star-button star-off">☆</button>
+                      </th:block>
+
+                      <!-- スターがついている場合 ─── --><!-- 含まれていない場合 -->
+                      <th:block th:if="${}">
+                        <input type="hidden" class="star-action" name="action" value="starDelete" />
+                        <button type="button" class="star-button star-on">★</button>
+                      </th:block>
+
                       <span th:text="${chatLog.userName}">#Name</span>
                       <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
                     </form>
                   </div>
+
                   <!-- 編集form  -->
                   <form class="log-box-float-button" th:action="@{/main}" method="post">
                     <div class="message-button">

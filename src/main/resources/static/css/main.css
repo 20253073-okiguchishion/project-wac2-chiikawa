@@ -259,16 +259,21 @@
   display: none;
 }
 
-/*スターがついていないとき*/
-.log-box-star{
-  font-weight: bold; /* フォントを太字に設定 */
-  display: inline;
-}
-.star-button{
-  font-size: 20px;
+.star-button {
+  background: none;
   border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+/* お気に入り未登録（☆）のときの色 */
+.star-button.star-off {
   color: black;
 }
+/* お気に入り登録済（★）のときの色 */
+.star-button.star-on {
+  color: gold;
+}
+
 
 /* .true-star-submit {
   font-size: 20px;

@@ -124,19 +124,39 @@ public class ChatService {
    * @param chatLogId チャットログID
    * @param userId    ユーザーID
    * @param message   新しいメッセージ内容
+   * @param isAdmin   管理者かどうかのフラグ
    *
    * @return 編集が成功した場合はtrue、失敗した場合はfalse
    */
-  public boolean updateMessage(Integer chatLogId, String userId, String message) {
-    int rows = chatRepository.updateMessage(chatLogId, userId, message);
+  public boolean updateMessage(Integer chatLogId, String userId, String message, boolean isAdmin) {
+    int rows;
+    if (isAdmin) {
+      rows = chatRepository.updateMessageAsAdmin(chatLogId, message);
+    } else {
+      rows = chatRepository.updateMessage(chatLogId, userId, message);
+    }
     if (rows == 1) {
       return true;
     }
     return false;
   }
 
-  public boolean deleteMessage(Integer chatLogId, String userId) {
-    int rows = chatRepository.deleteMessage(chatLogId, userId);
+  /**
+   * メッセージの削除
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @param isAdmin   管理者かどうかのフラグ
+   *
+   * @return 削除が成功した場合はtrue、失敗した場合はfalse
+   */
+  public boolean deleteMessage(Integer chatLogId, String userId, boolean isAdmin) {
+    int rows;
+    if (isAdmin) {
+      rows = chatRepository.deleteMessageAsAdmin(chatLogId);
+    } else {
+      rows = chatRepository.deleteMessage(chatLogId, userId);
+    }
     if (rows == 1) {
       return true;
     }

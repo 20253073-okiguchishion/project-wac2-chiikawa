@@ -101,22 +101,24 @@
                 </div>
                 <div class="log-box">
                   <div class="log-box-header">
-                    <form class="star-form" th:action="@{/main}" method="post"><!-- FIXME:controller を統一する-->
-                      <div class="log-box-star-false" >
+                    <div class="log-box-star-false" >
+                      <form class="star-form" th:action="@{/main}" method="post">
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                         <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                        <button class="false-star-submit" type="submit" name="action" value="star" >★</button>
-                        <span th:text="${chatLog.userName}">#userName</span>
-                        <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                      </div>
-                      <div class="log-box-star-true" >
+                      </form>
+                      <button class="false-star-submit" name="action" value="star" >★</button>
+                      <span th:text="${chatLog.userName}">#Name</span>
+                      <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                    </div>
+                    <div class="log-box-star-true" >
+                      <form class="star-form" th:action="@{/main}" method="post">
                         <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                         <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}"/>
-                        <button class="true-star-submit" type="submit" name="action" value="starDelete" >★</button>
-                        <span th:text="${chatLog.userName}">#userName</span>
-                        <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
-                      </div>
-                    </form>
+                      </form>
+                      <button class="true-star-submit" name="action" value="starDelete" >★</button>
+                      <span th:text="${chatLog.userName}">#userName</span>
+                      <span class="log-time">[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span>
+                    </div>
                   </div>
                   <!-- 編集form  -->
                   <form class="log-box-float-button" th:action="@{/main}" method="post">

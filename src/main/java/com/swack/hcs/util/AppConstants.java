@@ -1,5 +1,7 @@
 package com.swack.hcs.util;
 
+import java.util.List;
+
 /**
  * アプリケーション全体の定数定義クラス.
  */
@@ -36,4 +38,7 @@ public class AppConstants {
 
   /** ルーム作成 */
   public static final String MSG_ERR_ROOM_PRIVATED_ONLY_ADMIN = "非公開ルームは管理者のみ作成可能です。";
+
+  /** リアクション */
+  public static final List<String> REACTION_LIST = List.of("smile", "heart", "eyes", "check", "thumbsup", "pray");
 }

@@ -749,4 +749,24 @@ public class ChatRepository {
     return updateRow;
   }
 
+  /**
+   * 指定されたメッセージに対するリアクションを削除する.
+   *
+   * @param chatLogId チャットログID
+   * @param userId    ユーザーID
+   * @param reactiontype  リアクションの種類
+   * @return 更新された行数
+   */
+  public int deleteReaction(Integer chatLogId, String userId, String reactiontype) {
+    final String SQL = "DELETE FROM REACTION WHERE chatlogid = :chatLogId AND userid = :userId AND reactiontype = :reactiontype";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+    params.put("userId", userId);
+    params.put("reactiontype", reactiontype);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
+
 }

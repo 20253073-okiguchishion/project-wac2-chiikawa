@@ -46,27 +46,32 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSendButtonState();
   });
 
-  // メッセージ編集変数
+  //メッセージ編集機能
+  // メッセージ編集・削除
   const logForms = document.querySelectorAll(".log-box-float-button");
 
-  //ユーザーが一致しているとき編集ボタンdisplay切り替え 変数
+  //ユーザーが一致しているとき編集ボタン,削除ボタンdisplay切り替え 変数
   const userId = document.querySelector(".hiddenUserId").textContent;
 
-  //メッセージ編集 表示・非表示切り替え
+  //メッセージ編集・削除ボタン 表示・非表示切り替え
   logForms.forEach((editform) => {
-    //メッセージ編集 変数
+    //メッセージ編集・削除 変数
     const editButton = editform.querySelector(".edit-button");
     const cancelButton = editform.querySelector(".cancel-button");
     const editForm = editform.querySelector(".edit-form");
     const messageText = editform.querySelector(".message-text");
+    const deleteButton = editform.querySelector(".delete-button");
+    const buttonForm = editform.querySelector(".button-form");
 
     const logUserId = editform.querySelector(".log-boxHiddenUserId").textContent;
 
-    //ユーザーが一致しているとき編集ボタンdisplay切り替え display:inline
+    //ユーザーが一致しているとき編集・削除ボタンdisplay切り替え display:inline
     if (userId === logUserId) {
       editButton.style.display = "inline";
+      deleteButton.style.display = "inline";
     } else {
       editButton.style.display = "none";
+      deleteButton.style.display = "none";
     }
 
     const toggleEditMode = () => {
@@ -78,6 +83,19 @@ document.addEventListener("DOMContentLoaded", () => {
         if (messageText) messageText.style.display = "inline"; // キャンセル時は戻す
       }
     };
+
+    const toggleDeleteMode = () => {
+      if (confirm("このメッセージを削除しますか？")) {
+        buttonForm.submit(); // フォームを送信して削除処理を実行
+        editButton.style.display = "none";
+        deleteButton.style.display = "none";
+      }
+    };
+
+    // 削除ボタン
+    if (deleteButton) {
+      deleteButton.addEventListener("click", toggleDeleteMode);
+    }
 
     // 編集・キャンセルボタン
     if (editButton && editForm) {
@@ -100,19 +118,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // クリックイベント
     starButton.addEventListener("click", function () {
+      // フォーム送信
+      starForm.submit();
+      // スターの状態を切り替える
+      if (starAction.value === "star") {
+        starAction.value = "starDelete";
+        starButton.textContent = "★"; // スターをオンにする
+        starButton.style.color = "gold"; // スターの色をゴールドに変更
+      } else if (starAction.value === "starDelete") {
+        starAction.value = "star";
+        starButton.textContent = "☆"; // スターをオフにする
+        starButton.style.color = "black"; // スターの色を黒に変更
+      }
       //test
       console.log("action", starAction.value);
       console.log("chatlogId", starChatLogId.value);
       console.log("roomId", starRoomId.value);
-
-      // フォーム送信
-      starForm.submit();
     });
   });
-
 });
-
-
 
 // ログアウト処理を行う関数
 function logout() {

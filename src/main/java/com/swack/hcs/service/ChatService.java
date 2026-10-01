@@ -3,6 +3,7 @@ package com.swack.hcs.service;
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
+import com.swack.hcs.bean.LookOrReadedButton;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
@@ -204,5 +205,21 @@ public class ChatService {
     boolean result = chatRepository.deleteUnReaded(roomId, userId);
 
     return result;
+  }
+
+  /**
+   * 現在アクセスしているルーム内の各チャットにおいて、現在ログイン中のユーザーのものであるか検証
+   * そのチャットがログイン中のユーザーのものであれば、他のメンバーに絶対見てほしいと知らせる「見れよ」ボタンを自分のチャットに,
+   * そうでなければ（他のメンバーのチャットなら）自分はもう確認したと示す「見たよ」ボタンを自分以外のチャットに表示します。
+   *
+   * @param roomId 部屋ＩＤ
+   * @param userId ユーザーＩＤ
+   *
+   * @return チャットＩＤと検証結果のデータセット（リスト形式）
+   */
+  public List<LookOrReadedButton> isMyChat(String roomId, String userId) {
+    List<LookOrReadedButton> lookOrReadedButtonList = chatRepository.isMyChat(roomId, userId);
+
+    return lookOrReadedButtonList;
   }
 }

@@ -11,6 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
+import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
@@ -60,6 +61,7 @@ public class MainController implements Loggable {
     List<Room> directList = chatService.getDirectList(user.userId());
     List<ChatLog> chatLogList = chatService.getChatlogList(user.userId(), roomId);
     List<ChatUnReaded> chatUnReadedList = chatService.unReadedCount(user.userId());
+    List<IsStared> isStaredList = chatService.staredCheck(roomId, user.userId());
 
     model.addAttribute("user", user);
     model.addAttribute("room", room);
@@ -67,6 +69,7 @@ public class MainController implements Loggable {
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
     model.addAttribute("chatUnReadedList", chatUnReadedList);
+    model.addAttribute("isStaredList", isStaredList);
     return "main";
   }
 

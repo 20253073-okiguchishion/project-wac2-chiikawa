@@ -2,6 +2,7 @@ package com.swack.hcs.service;
 
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
+import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
@@ -116,6 +117,20 @@ public class ChatService {
    */
   public void deleteStar(String userId, int chatLogId) {
     chatRepository.deleteStar(userId, chatLogId);
+  }
+
+  /**
+   * 現在ログイン中のユーザーが、アクセス中のルームの各チャットに対してスターをつけているか検証
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return 検証結果（ユーザーID,チャットID,検証結果のデータセット・リスト形式）
+   */
+  public List<IsStared> staredCheck(String roomId, String userId) {
+    List<IsStared> isStaredList = chatRepository.staredCheck(roomId, userId);
+
+    return isStaredList;
   }
 
   /**

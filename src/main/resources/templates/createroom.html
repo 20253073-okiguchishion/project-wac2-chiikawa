@@ -37,8 +37,8 @@
       </p>
 
       <form method="post" th:action="@{/createroom}">
-        <div class="form-check form-switch mt-4">
-          <input type="checkbox" id="chk" name="privated" class="form-check-input" />
+        <div class="form-check form-switch mt-4" th:if="${isAdmin}">
+          <input type="checkbox" id="chk" name="privated" class="form-check-input"/>
           <label class="fw-bolder fs-5 lh-1 d-block"
             ><span id="check_label">パブリック</span></label
           >

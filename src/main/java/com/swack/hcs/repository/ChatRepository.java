@@ -752,18 +752,18 @@ public class ChatRepository {
   /**
    * 指定されたメッセージに対するリアクションを削除する.
    *
-   * @param chatLogId チャットログID
-   * @param userId    ユーザーID
-   * @param reactiontype  リアクションの種類
+   * @param chatLogId    チャットログID
+   * @param userId       ユーザーID
+   * @param reactionType リアクションの種類
    * @return 更新された行数
    */
-  public int deleteReaction(Integer chatLogId, String userId, String reactiontype) {
-    final String SQL = "DELETE FROM REACTION WHERE chatlogid = :chatLogId AND userid = :userId AND reactiontype = :reactiontype";
+  public int deleteReaction(Integer chatLogId, String userId, String reactionType) {
+    final String SQL = "DELETE FROM REACTION WHERE chatlogid = :chatLogId AND userid = :userId AND reactiontype = :reactionType";
 
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);
     params.put("userId", userId);
-    params.put("reactiontype", reactiontype);
+    params.put("reactionType", reactionType);
 
     int updateRow = jdbc.update(SQL, params);
     return updateRow;
@@ -772,14 +772,14 @@ public class ChatRepository {
   /**
    * 指定されたメッセージに対するリアクションを追加する.
    *
-   * @param chatLogId チャットログID
-   * @param userId    ユーザーID
-   * @param reactiontype  リアクションの種類
+   * @param chatLogId    チャットログID
+   * @param userId       ユーザーID
+   * @param reactionType リアクションの種類
    * @return 更新された行数
    */
-  public int insertReaction(Integer chatLogId, String userId, String reactiontype) {
+  public int insertReaction(Integer chatLogId, String userId, String reactionType) {
     final String SQL = "INSERT INTO reaction (reactionid, chatlogid, userid, reactiontype, created_at) "
-        + "SELECT NEXTVAL('REACTIONID_SEQ'), C.CHATLOGID, :userId, :reactiontype, CURRENT_TIMESTAMP "
+        + "SELECT NEXTVAL('REACTIONID_SEQ'), C.CHATLOGID, :userId, :reactionType, CURRENT_TIMESTAMP "
         + "FROM chatlog C "
         + "WHERE C.CHATLOGID = :chatLogId AND C.DELETED = FALSE "
         + "AND C.ROOMID IN (SELECT ROOMID FROM JOINROOM WHERE USERID = :userId) "
@@ -788,7 +788,7 @@ public class ChatRepository {
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);
     params.put("userId", userId);
-    params.put("reactiontype", reactiontype);
+    params.put("reactionType", reactionType);
 
     int insertRow = jdbc.update(SQL, params);
     return insertRow;

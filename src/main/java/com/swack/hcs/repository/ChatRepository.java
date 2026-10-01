@@ -4,6 +4,7 @@ import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
+import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.util.AppConstants;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -505,7 +506,7 @@ public class ChatRepository {
     for (Map<String, Object> map : resultList) {
       userIds = (String) map.get("stareduserid");
 
-      if (userIds == null || userIds.isBlank() || userIds.isEmpty()) {
+      if (userIds.isBlank() || userIds.isEmpty()) {
         userIds = "";
       }
     }
@@ -626,6 +627,48 @@ public class ChatRepository {
 
     return true;
 
+  }
+
+  /**
+   * 現在ログイン中のユーザーが、アクセス中のルームの各チャットに対してスターをつけているか検証
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return 検証結果（ユーザーID,チャットID,検証結果のデータセット・リスト形式）
+   */
+  public List<IsStared> staredCheck(String roomId, String userId) {
+    final String SQL = "SELECT chatlogid, stareduserid FROM chatlog WHERE roomid = :roomId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    List<IsStared> isStaredList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      // ルームごとに、チャットIDの昇順に、スターを付けたユーザー一覧を取りだす
+      String staredUserId = (String) map.get("stareduserid");
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("chatlogid")));
+      boolean stared = true; // そのユーザーがスターをつけていれば true
+
+      if (staredUserId.isBlank() || staredUserId.isEmpty()) {
+        stared = false;
+      } else {
+
+        // 取り出したユーザー一覧の中に、指定されたユーザーIDはあるか？
+        if (!(staredUserId.contains(userId))) {
+          stared = false;
+        }
+
+      }
+
+      IsStared isStared = new IsStared(userId, chatLogId, stared);
+      isStaredList.add(isStared);
+
+    }
+
+    return isStaredList;
   }
 
   /**

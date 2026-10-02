@@ -184,4 +184,17 @@ public class RoomService {
   public List<UserData> getDirectUsers(String userId) {
     return roomRepository.getDirectUsers(userId);
   }
+
+  /**
+   * 指定されたユーザーがどのルームにも入っていない状態であるか検証
+   *
+   * @param userId ユーザーID
+   *
+   * @return 検証結果
+   */
+  public boolean isAllRoomsUnJoined(String userId) {
+    boolean result = roomRepository.isAllRoomsUnJoined(userId);
+
+    return result;
+  }
 }

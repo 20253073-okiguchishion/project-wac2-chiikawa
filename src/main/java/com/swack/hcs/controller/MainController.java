@@ -18,6 +18,7 @@ import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
 import com.swack.hcs.service.ChatService;
 import com.swack.hcs.service.LoginService;
+import com.swack.hcs.service.RoomService;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
 
@@ -32,6 +33,9 @@ public class MainController implements Loggable {
 
   @Autowired
   private ChatService chatService;
+
+  @Autowired
+  private RoomService roomService;
 
   // Dummy
   // @Autowired
@@ -55,6 +59,12 @@ public class MainController implements Loggable {
     if (roomId == null) {
       // 初期ルームをeveryoneにする
       roomId = "R0000";
+    }
+
+    // 新規ユーザーが初めてメイン画面にアクセスしたとき、どのルームにも入っていないので、初期ルームのeveryoneへ自動的に参加
+    boolean unJoinedCheck = roomService.isAllRoomsUnJoined(user.userId());
+    if (unJoinedCheck) {
+      roomService.joinPublicRoom(roomId, user.userId());
     }
 
     Room room = chatService.getRoom(roomId, user.userId());
@@ -122,7 +132,12 @@ public class MainController implements Loggable {
 
     List<StaredChatLog> staredChatLogList = chatService.getStaredChatLogList(loginService.getLoginedUserId());
 
-    model.addAttribute("staredChatLogList", staredChatLogList);
+    if (staredChatLogList.size() == 0) {
+      model.addAttribute("noStaredMsg", "No stared messages");
+    } else {
+      model.addAttribute("staredChatLogList", staredChatLogList);
+    }
+
     return "staredList";
   }
 

@@ -4,9 +4,14 @@ import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.MustLook;
+import com.swack.hcs.bean.MustLookCount;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
+import com.swack.hcs.repository.UserRepository;
+import com.swack.hcs.util.AppConstants;
+
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,8 +26,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ChatService {
 
+  private final UserRepository userRepository;
   @Autowired
   private ChatRepository chatRepository;
+
+  ChatService(UserRepository userRepository) {
+    this.userRepository = userRepository;
+  }
 
   /**
    * 指定されたルームIDとユーザーIDに基づいたチャットルーム情報取得.
@@ -221,5 +231,130 @@ public class ChatService {
     List<LookOrReadedButton> lookOrReadedButtonList = chatRepository.isMyChat(roomId, userId);
 
     return lookOrReadedButtonList;
+  }
+
+  /**
+   * メッセージの「見れよ」フラグをON
+   *
+   * @param chatLogId チャットログID
+   *
+   * @return 処理の結果
+   */
+  public boolean lookmeFlgOn(int chatLogId) {
+    int rows = chatRepository.lookmeFlgOn(chatLogId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * メッセージを投稿したユーザーが「見れよ」をマークすると自分以外のすべてのメンバーに確認義務が発生します。
+   * そのため、「見たよ」をマークしていないユーザー一覧をDBに格納します。
+   *
+   * @param chatLogId チャットID
+   * @param roomId    部屋ID
+   * @param userId    ユーザーID
+   *
+   * @return 処理の結果
+   */
+  public boolean unLookedInsert(int chatLogId, String roomId, String userId) {
+    int rows = chatRepository.unLookedInsert(chatLogId, roomId, userId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * 指定のユーザーが、アクセス中のルームの各メッセージに対して確認義務があるか確認
+   * 確認義務のあるメッセージには、投稿者によって「見れよ」がマークされています。
+   * （「見たよ」をマークすると義務が消えます。）
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return アクセス中のルームの各メッセージに対する確認義務（リスト形式）
+   */
+  public List<MustLook> mustLookCheck(String roomId, String userId) {
+    List<MustLook> mustLookList = chatRepository.mustLookCheck(roomId, userId);
+
+    return mustLookList;
+  }
+
+  /**
+   * ユーザーごと、ルームごとに、「見れよ」がマークされたメッセージに「見たよ」をマークしていない数をカウント
+   *
+   * @param userId ユーザーＩＤ
+   *
+   * @return ユーザーごと、ルームごとに、「見れよ」がマークされたメッセージに「見たよ」をマークしていない数（リスト形式）
+   */
+  public List<MustLookCount> unLookedCount(String userId) {
+    List<MustLookCount> mustLookCountList = chatRepository.unLookedCount(userId);
+
+    return mustLookCountList;
+  }
+
+  /**
+   * 「見たよ」をマークしていないユーザー一覧から、マークしたユーザーIDを削除
+   *
+   * @param chatLogId チャットID
+   * @param userId    ユーザーID
+   *
+   * @return 処理の結果
+   */
+  public boolean lookedAndDelete(int chatLogId, String userId) {
+    int rows = chatRepository.lookedAndDelete(chatLogId, userId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * メッセージの「見れよ」フラグをOFF (lookme を false に変更)
+   *
+   * @param chatLogId チャットログID
+   *
+   * @return 処理の結果
+   */
+  public boolean lookmeFlgOff(int chatLogId) {
+    int rows = chatRepository.lookmeFlgOff(chatLogId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * 「見れよ」フラグをOFFにすると、自動的にそのフラグがOFFにされたメッセージの、他ユーザーの確認義務もなくなります。
+   * それに伴い、chatlog表のunlooked列の、チャットＩＤに対応する行を空白にします。
+   * （投稿者がメッセージを削除した場合も、確認義務が消えるためこのメソッドが動作し、対応する箇所が空白になります。）
+   *
+   * @param chatLogId チャットＩＤ
+   *
+   * @return 処理の結果
+   */
+  public boolean flgOffAndDelete(int chatLogId) {
+    int rows = chatRepository.flgOffAndDelete(chatLogId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
   }
 }

@@ -6,6 +6,8 @@ import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.MustLook;
+import com.swack.hcs.bean.MustLookCount;
 import com.swack.hcs.util.AppConstants;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -238,7 +240,7 @@ public class ChatRepository {
   }
 
   /**
-   * チャットログ保存にあたり、自分の所属するグループかつ自分以外のメンバーに、自分が投稿したチャットに対して未読フラグを付けるために、自分以外のメンバーのユーザーIDを取得（ダイレクトルームの場合は、相手となるユーザーIDを取得）
+   * 自分以外のすべてのメンバーのユーザーIDを取得（ダイレクトルームの場合は、相手となるユーザーIDを取得）
    *
    * @param roomId 「自分」の所属する部屋ID
    * @param userId 「自分」のユーザーID
@@ -323,6 +325,7 @@ public class ChatRepository {
   public List<ChatUnReaded> unReadedCount(String userId) {
     String roomList = getAllRoomIds();
 
+    // ルームごとの未読のメッセージ数をカウントするために、部屋ID一覧を取得
     // chatlog表において、部屋IDのある数だけ繰り返す
     String[] rooms = roomList.split(",");
     List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
@@ -333,25 +336,25 @@ public class ChatRepository {
       params.put("roomId", roomId);
 
       List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
-
+      int count = 0;
       for (Map<String, Object> map : resultList) {
-        int count = 0;
-        String unReadedUserIds = (String) map.get("unreadeduserid");
 
+        String unReadedUserIds = (String) map.get("unreadeduserid");
         if (unReadedUserIds.contains(userId)) {
           count++;
         }
 
-        ChatUnReaded chatUnReaded = new ChatUnReaded(userId, roomId, count);
-        chatUnReadedList.add(chatUnReaded);
       }
+
+      ChatUnReaded chatUnReaded = new ChatUnReaded(userId, roomId, count);
+      chatUnReadedList.add(chatUnReaded);
     }
 
     return chatUnReadedList;
   }
 
   /**
-   * ルームごとの未読のメッセージ数をカウントするために、部屋ID一覧を取得
+   * 部屋ID一覧を取得
    *
    * @return 部屋ID一覧
    */
@@ -829,7 +832,7 @@ public class ChatRepository {
   }
 
   /**
-   * 「見れよ」フラグをON (lookme を true に変更)
+   * メッセージの「見れよ」フラグをON (lookme を true に変更)
    *
    * @param chatLogId チャットログID
    *
@@ -846,7 +849,171 @@ public class ChatRepository {
   }
 
   /**
-   * 「見れよ」フラグをOFF (lookme を false に変更)
+   * メッセージを投稿したユーザーが「見れよ」をマークすると自分以外のすべてのメンバーに確認義務が発生します。
+   * そのため、「見たよ」をマークしていないユーザー一覧をDBに格納します。
+   *
+   * @param chatLogId チャットID
+   * @param roomId    部屋ID
+   * @param userId    ユーザーID
+   *
+   * @return 更新された行数
+   */
+  public int unLookedInsert(int chatLogId, String roomId, String userId) {
+    // 自分以外のすべてのユーザーを取り出す
+    String otherUserIds = selectOtherUsers(roomId, userId);
+
+    final String SQL = "UPDATE chatlog SET unlooked = :otherUserIds WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("otherUserIds", otherUserIds);
+    params.put("chatLogId", chatLogId);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
+
+  /**
+   * 指定のユーザーが、アクセス中のルームの各メッセージに対して確認義務があるか確認
+   * 確認義務のあるメッセージには、投稿者によって「見れよ」がマークされています。
+   * （「見たよ」をマークすると義務が消えます。）
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return アクセス中のルームの各メッセージに対する確認義務（リスト形式）
+   */
+  public List<MustLook> mustLookCheck(String roomId, String userId) {
+    final String SQL = "SELECT chatlogid, lookme, unlooked FROM chatlog WHERE roomid = :roomId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    List<MustLook> mustLookList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("chatlogid")));
+      boolean lookme = (boolean) map.get("lookme");
+      String unlooked = "";
+      boolean mustFlg = false;
+
+      if (lookme) {
+
+        unlooked = (String) map.get("unlooked");
+        if (unlooked.contains(userId)) {
+          mustFlg = true;
+        }
+
+      }
+
+      MustLook mustLook = new MustLook(userId, chatLogId, mustFlg);
+      mustLookList.add(mustLook);
+    }
+
+    return mustLookList;
+  }
+
+  /**
+   * ユーザーごと、ルームごとに、「見れよ」がマークされたメッセージに「見たよ」をマークしていない数をカウント
+   *
+   * @param userId ユーザーＩＤ
+   *
+   * @return ユーザーごと、ルームごとに、「見れよ」がマークされたメッセージに「見たよ」をマークしていない数（リスト形式）
+   */
+  public List<MustLookCount> unLookedCount(String userId) {
+    // すべての部屋ＩＤを取得
+    String roomIds = getAllRoomIds();
+
+    // 部屋IDの分だけ繰り返す
+    String[] ids = roomIds.split(",");
+    List<MustLookCount> mustLookCountList = new ArrayList<>();
+    for (String roomId : ids) {
+      final String SQL = "SELECT roomid, lookme, unlooked FROM chatlog WHERE roomid = :roomId";
+
+      Map<String, Object> params = new HashMap<>();
+      params.put("roomId", roomId);
+
+      List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+      int count = 0;
+      for (Map<String, Object> map : resultList) {
+        String id = (String) map.get("roomid");
+        boolean lookme = (boolean) map.get("lookme");
+        String unLooked = "";
+
+        if (lookme) {
+
+          unLooked = (String) map.get("unlooked");
+          if (unLooked.contains(userId)) {
+            count++;
+          }
+
+        }
+
+      }
+
+      MustLookCount mustLookCount = new MustLookCount(userId, roomId, count);
+      mustLookCountList.add(mustLookCount);
+    }
+
+    return mustLookCountList;
+  }
+
+  /**
+   * 「見たよ」をマークしていないユーザー一覧から、マークしたユーザーIDを削除
+   *
+   * @param chatLogId チャットID
+   * @param userId ユーザーID
+   *
+   * @return 更新された行数
+   */
+  public int lookedAndDelete(int chatLogId, String userId) {
+    // まず、マークしていないユーザー一覧を取り出す
+    final String SQL_SELECT = "SELECT unlooked FROM chatlog WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params_select = new HashMap<>();
+    params_select.put("chatLogId", chatLogId);
+
+    // ユーザーID一覧から、マークしたIDを取りのぞく
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL_SELECT, params_select);
+    StringBuilder userIds = new StringBuilder();
+    for (Map<String, Object> map : resultList) {
+      String unLooked = (String) map.get("unlooked");
+
+      String[] ids = unLooked.split(",");
+      for (String id : ids) {
+
+        if (id.equals(userId)) {
+          continue;
+        } else {
+
+          if (userIds.isEmpty()) {
+            userIds.append(id);
+          } else {
+            userIds.append(",");
+            userIds.append(id);
+          }
+
+        }
+
+      }
+
+    }
+
+    String newIds = userIds.toString();
+
+    // 取りのぞいたら、DBに再格納
+    final String SQL_UPDATE = "UPDATE chatlog SET unlooked = :newIds WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params_update = new HashMap<>();
+    params_update.put("newIds", newIds);
+    params_update.put("chatLogId", chatLogId);
+
+    int updateRow = jdbc.update(SQL_UPDATE, params_update);
+    return updateRow;
+  }
+
+  /**
+   * メッセージの「見れよ」フラグをOFF (lookme を false に変更)
    *
    * @param chatLogId チャットログID
    *
@@ -861,4 +1028,24 @@ public class ChatRepository {
     int updateRow = jdbc.update(SQL, params);
     return updateRow;
   }
+
+  /**
+   * 「見れよ」フラグをOFFにすると、自動的にそのフラグがOFFにされたメッセージの、他ユーザーの確認義務もなくなります。
+   * それに伴い、chatlog表のunlooked列の、チャットＩＤに対応する行を空白にします。
+   * （投稿者がメッセージを削除した場合も、確認義務が消えるためこのメソッドが動作し、対応する箇所が空白になります。）
+   *
+   * @param chatLogId チャットＩＤ
+   *
+   * @return 更新された行数
+   */
+  public int flgOffAndDelete(int chatLogId) {
+    final String SQL = "UPDATE chatlog SET unlooked = '' WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
+
 }

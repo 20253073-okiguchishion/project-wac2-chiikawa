@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -19,6 +20,10 @@ public class RoomRepository {
 
   @Autowired
   private NamedParameterJdbcTemplate jdbc;
+
+  // パラメータなしでSQLを実行する場合はこちら
+  @Autowired
+  private JdbcTemplate jdbc_without_params;
 
   /**
    * 指定された部屋IDに基づいた部屋情報取得.
@@ -276,5 +281,32 @@ public class RoomRepository {
       userList.add(new UserData(targetUserId, userName));
     }
     return userList;
+  }
+
+  /**
+   * 指定されたユーザーがどのルームにも入っていない状態であるか検証
+   * joinroomからすべてのユーザーIDを取り出し、順番にチェックします。
+   *
+   * @param userId ユーザーID
+   *
+   * @return 検証結果
+   */
+  public boolean isAllRoomsUnJoined(String userId) {
+    final String SQL = "SELECT userid FROM joinroom";
+
+    List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
+
+    for (Map<String, Object> map : resultList) {
+      String id = (String) map.get("userid");
+
+      if (id.equals(userId)) {
+        // どこかのルームに入っている
+        return false;
+      }
+
+    }
+
+    // どこにも入っていない
+    return true;
   }
 }

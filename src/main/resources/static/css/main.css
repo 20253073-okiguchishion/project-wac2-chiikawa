@@ -235,6 +235,36 @@
   /*押したとき*/
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
 }
+.hidden{
+  display: none;
+}
+.loading {
+  display:none;
+  width: 100vw;
+  height: 100vh;
+  transition: all 1s;
+  background-color: rgb(0, 34, 255);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading.is-active {
+  display: flex;
+}
+
+.loadingcontents {
+  text-align: center;
+}
+
+.loadingtext {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
 
 /*メッセージ編集・削除ボタン*/
 .message-button {

@@ -235,11 +235,13 @@
   /*押したとき*/
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
 }
+/* ローディング画面のスタイル */
 .hidden{
   display: none;
 }
+/* ローディング画面のスタイル */
 .loading {
-  display:none;
+  display:flex;
   width: 100vw;
   height: 100vh;
   transition: all 1s;
@@ -247,19 +249,17 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 9999; /* 他の要素より前面に表示 */
   align-items: center;
   justify-content: center;
+  opacity: 0; /* 初期状態では透明に設定 */
+  visibility: hidden; /* 初期状態では非表示に設定 */
 }
-
-.loading.is-active {
-  display: flex;
-}
-
+/* ローディング画面がアクティブな場合のスタイル */
 .loadingcontents {
   text-align: center;
 }
-
+/* ローディング画面がアクティブな場合のスタイル */
 .loadingtext {
   font-size: 32px;
   font-weight: 700;

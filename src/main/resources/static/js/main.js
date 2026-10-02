@@ -127,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ログアウト
 function logout() {
+  sessionStorage.removeItem("firstVisit");
   const elLogoutForm = document.getElementById("logoutForm");
   if (elLogoutForm) {
     window.localStorage.removeItem("mailAddress");
@@ -139,6 +140,14 @@ function logout() {
 //ローディング画面の処理
 window.addEventListener("DOMContentLoaded", function () {
   const loadingElement = document.getElementById("loading");
+  //ローディング画面を表示する関数
+  function showLoading() {
+    loadingElement.style.transition = "opacity .6s ease, visibility .6s ease";
+    loadingElement.style.visibility = "visible";
+    requestAnimationFrame(() => {
+      loadingElement.style.opacity = 1;
+    });
+  }
   // ローディング画面を非表示にする関数
   function hideLoading() {
     loadingElement.style.transition = "opacity .6s ease, visibility .6s ease";
@@ -149,10 +158,25 @@ window.addEventListener("DOMContentLoaded", function () {
   if (!sessionStorage.getItem("firstVisit")) {
     // 初回訪問の場合、セッションストレージにフラグをセット
     sessionStorage.setItem("firstVisit", "true");
-    loadingElement.classList.add("is-active");
-    // ローディング画面を表示し、4秒後に非表示にする
+    //HTMLのクラス"hidden"を削除
+    loadingElement.classList.remove("hidden");
+    //文字ランダム表示
+    const loadingTextElement = loadingElement.querySelector(".loadingtext");
+    if (loadingTextElement) {
+      const loadingMessages = [
+        "ようこそswackへ",
+        "データを読み込んでいます...",
+        "今日も素晴らしい一日を！",
+        "👦ままー😭ブレインロットやりたい‼️",
+        "🫲😁🫱シックス⁉️セブ〜ン✨",
+      ];
+      const randomMessage = Math.floor(Math.random() * loadingMessages.length);
+      loadingTextElement.textContent = loadingMessages[randomMessage];
+    }
+    // ローディング画面を表示し、2秒後に非表示にする
+    showLoading();
     setTimeout(function () {
       hideLoading();
-    }, 4000);
+    }, 2500);
   }
 });

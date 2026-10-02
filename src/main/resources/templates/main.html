@@ -34,7 +34,8 @@
             onerror="this.src = '/images/profile.png'"
             style="width: 25px; height: 25px"
           />
-          <span th:text="${user.userName}">#userName</span>
+          <span th:text="${user.userName}">#userName </span>
+          <span class="userRole" th:text="${user.role}">#userRole</span>
           <p type="hidden" class="hiddenUserId" id="hiddenUserId" th:text="${user.userId}"></p>
         </div>
         <form action="changepassword" id="changepasswordForm" method="get">
@@ -99,10 +100,13 @@
                 <div class="log-icon">
                   <img
                     src="../static/images/profile.png"
+                    th:src="@{/images/profile.png}"
                     onerror="this.src = '/images/profile.png'"
                   />
                 </div>
+
                 <div class="log-box">
+                  <!-- スター機能のフォーム -->
                   <div class="log-box-star">
                     <form class="star-form" th:action="@{/main}" method="post">
                       <input
@@ -118,10 +122,16 @@
                         th:value="${chatLog.chatLogId}"
                       />
 
-                      <!-- FIXME 今ログインしているユーザーとメッセージにスターを付けた人のユーザーにログインしたユーザーのIDが含まれているか-->
-                      <!-- スターがついていないの場合 --><!-- 含まれている場合 -->
-                      <input type="hidden" class="star-action" name="action" value="star" />
-                      <button type="button" class="star-button">☆</button>
+                      <!-- スター状態によるThymeleaf分岐 -->
+                      <!-- <th:block th:if="${chatLog.starred}">
+                        <input type="hidden" class="star-action" name="action" value="starDelete" />
+                        <button type="button" class="star-button" style="color: gold">★</button>
+                      </th:block>
+                      <th:block th:unless="${chatLog.starred}">
+                        <input type="hidden" class="star-action" name="action" value="star" />
+                        <button type="button" class="star-button" style="color: black">☆</button>
+                      </th:block> -->
+
                       <span th:text="${chatLog.userName}">#userName</span>
                       <span class="log-time"
                         >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
@@ -129,55 +139,69 @@
                     </form>
                   </div>
 
-                  <!-- 編集form  -->
+                  <!-- メッセージ-->
                   <div class="log-box-float-button">
-                    <form class="button-form" th:action="@{/main}" method="post">
-                      <div class="message-button">
-                        <span class="message-text" th:text="${chatLog.message}">#message</span>
-                        <div class="edit-form">
-                          <input type="text" name="message" th:placeholder="${chatLog.message}" />
+                    <div class="message-button">
+                      <!-- メッセージテキスト -->
+                      <span class="message-text" th:text="${chatLog.message}">#message</span>
+
+                      <!-- 編集用フォーム（インラインで切り替え） -->
+                      <div class="edit-form" style="display: none">
+                        <form class="edit-main-form" th:action="@{/main}" method="post">
+                          <input
+                            type="text"
+                            class="form-control d-inline-block w-auto"
+                            name="message"
+                            th:value="${chatLog.message}"
+                            th:placeholder="${chatLog.message}"
+                          />
                           <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                           <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                          <p
-                            type="hidden"
-                            class="log-boxHiddenUserId"
-                            th:text="${chatLog.userId}"
-                          ></p>
-                          <button
-                            class="btn btn-outline-primary btn-sm"
-                            type="submit"
-                            name="action"
-                            value="edit"
-                          >
-                            更新
-                          </button>
+                          <input type="hidden" name="action" value="edit" />
+                          <button class="btn btn-outline-primary btn-sm" type="submit">更新</button>
                           <button
                             class="cancel-button btn btn-outline-secondary btn-sm"
                             type="button"
-                            value="cancel"
                           >
                             キャンセル
                           </button>
-                        </div>
-                        <div>
-                          <button
-                            th:unless="${chatLog.deleted}"
-                            class="edit-button btn btn-outline-success btn-sm"
-                            type="button"
-                          >
-                            編集
-                          </button>
+                        </form>
+                      </div>
+
+                      <!-- ボタンエリア（ユーザー一致時のみJSで表示制御。隠しデータは判定用） -->
+                      <div class="action-buttons-wrap">
+                        <p
+                          type="hidden"
+                          class="log-boxHiddenUserId"
+                          th:text="${chatLog.userId}"
+                          style="display: none"
+                        ></p>
+
+                        <button
+                          th:unless="${chatLog.deleted}"
+                          class="edit-button btn btn-outline-success btn-sm"
+                          type="button"
+                          style="display: none"
+                        >
+                          編集
+                        </button>
+
+                        <!-- 削除用フォーム（編集とは独立させる） -->
+                        <form class="delete-form d-inline" th:action="@{/main}" method="post">
+                          <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
+                          <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                           <input type="hidden" name="action" value="delete" />
                           <button
                             th:unless="${chatLog.deleted}"
                             class="delete-button btn btn-outline-danger btn-sm"
                             type="button"
+                            style="display: none"
                           >
                             削除
                           </button>
-                        </div>
+                        </form>
                       </div>
-                    </form>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -151,9 +151,6 @@ public class MainController implements Loggable {
    * @param chatLogId
    * @param message
    * @param roomId
-   * @param userId
-   * @param isAdmin
-   * @param model
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
@@ -193,10 +190,10 @@ public class MainController implements Loggable {
   public String deleteMessage(@RequestParam(name = "chatLogId") int chatLogId,
       @RequestParam(name = "roomId") String roomId, RedirectAttributes redirectAttributes) {
     UserData user = loginService.getLoginedUserInfo();
-    String userId = user.userId();
-    if (userId == null) {
+    if (user == null) {
       return "redirect:/login";
     }
+    String userId = user.userId();
     boolean isAdmin = user != null && user.isAdmin();
     boolean deleted = chatService.deleteMessage(chatLogId, userId, isAdmin);
     if (!deleted) {

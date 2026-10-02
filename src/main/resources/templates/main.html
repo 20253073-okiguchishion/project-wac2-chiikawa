@@ -34,7 +34,8 @@
             onerror="this.src = '/images/profile.png'"
             style="width: 25px; height: 25px"
           />
-          <span th:text="${user.userName}">#userName</span>
+          <span th:text="${user.userName}">#userName </span>
+          <span class="userRole" th:text="${user.role}">#userRole</span>
           <p type="hidden" class="hiddenUserId" id="hiddenUserId" th:text="${user.userId}"></p>
         </div>
         <form action="changepassword" id="changepasswordForm" method="get">

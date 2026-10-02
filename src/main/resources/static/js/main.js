@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const elMessage = document.getElementById("message");
   const elMessageForm = document.getElementById("messageForm");
   const elLogArea = document.getElementById("logArea");
-  const userIdElement = document.querySelector(".hiddenUserId");
+  const elUserId = document.querySelector(".hiddenUserId");
+  const elUserRole = document.querySelector(".userRole");
 
   // ログ表示エリアを最下部にスクロール
   if (elLogArea) {
@@ -36,8 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   //メッセージの編集・削除機能
-  if (userIdElement) {
-    const userId = userIdElement.textContent.trim();
+  if (elUserId) {
+    const userId = elUserId.textContent.trim();
     const logBoxes = document.querySelectorAll(".log-box-float-button");
 
     logBoxes.forEach((box) => {
@@ -53,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const logUserId = logBoxHidden.textContent.trim();
 
       // ログインユーザーとメッセージの送信者が一致する場合のみボタンを表示
-      if (userId === logUserId) {
+      if (userId === logUserId || elUserRole.textContent === "ADMIN") {
         if (editButton) editButton.style.display = "inline-block";
         if (deleteButton) deleteButton.style.display = "inline-block";
       }

@@ -2,6 +2,7 @@ package com.swack.hcs.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,6 +12,7 @@ import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.ReactionSummary;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
@@ -224,4 +226,37 @@ public class ChatService {
 
     return lookOrReadedButtonList;
   }
+
+  /**
+   * メッセージにリアクションを付ける/外す
+   *
+   * @param chatLogId    チャットログID
+   * @param userId       ユーザーID
+   * @param reactiontype リアクションの種類
+   *
+   * @return リアクションの付け外しが成功した場合はtrue、失敗した場合はfalse
+   */
+  public boolean toggleReaction(Integer chatLogId, String userId, String reactiontype) {
+    int result = chatRepository.deleteReaction(chatLogId, userId, reactiontype);
+    if (result == 0) {
+      int res = chatRepository.insertReaction(chatLogId, userId, reactiontype);
+      if (res == 0) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * ルーム内の各チャットに対して、リアクションの集計情報を取得する
+   *
+   * @param roomId ルームID
+   * @param userId ユーザーID
+   *
+   * @return チャットIDとリアクションの集計情報のデータセット（マップ形式）
+   */
+  public Map<Integer, List<ReactionSummary>> getReactionMap(String roomId, String userId) {
+    return chatRepository.getReactionMap(roomId, userId);
+  }
+
 }

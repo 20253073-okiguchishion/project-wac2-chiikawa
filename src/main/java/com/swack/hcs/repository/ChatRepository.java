@@ -6,6 +6,7 @@ import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.ReactionSummary;
 import com.swack.hcs.util.AppConstants;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -793,6 +794,36 @@ public class ChatRepository {
 
     int insertRow = jdbc.update(SQL, params);
     return insertRow;
+  }
+
+  /**
+   * 指定されたルーム内の各チャットに対するリアクションの集計を取得する.
+   * @param roomId ルームID
+   * @param userId ユーザーID
+   * @return リアクションの集計情報
+   */
+  public Map<Integer, List<ReactionSummary>> getReactionMap(String roomId, String userId) {
+    final String SQL = "SELECT R.CHATLOGID, R.REACTIONTYPE, COUNT(*) AS CNT, BOOL_OR(R.USERID = :userId) AS MINE FROM REACTION R JOIN CHATLOG C ON R.CHATLOGID = C.CHATLOGID WHERE C.ROOMID = :roomId AND C.DELETED = FALSE GROUP BY R.CHATLOGID, R.REACTIONTYPE ORDER BY R.CHATLOGID, R.REACTIONTYPE";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+    params.put("userId", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    Map<Integer, List<ReactionSummary>> reactionMap = new HashMap<>();
+    for (Map<String, Object> map : resultList) {
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("CHATLOGID")));
+      String reactionType = (String) map.get("REACTIONTYPE");
+      int reactionCount = Integer.parseInt(String.valueOf(map.get("CNT")));
+      boolean isReactedByUser = (boolean) map.get("MINE");
+
+      ReactionSummary reactionSummary = new ReactionSummary(reactionType, reactionCount, isReactedByUser);
+
+      reactionMap.computeIfAbsent(chatLogId, k -> new ArrayList<>()).add(reactionSummary);
+    }
+
+    return reactionMap;
   }
 
   /**

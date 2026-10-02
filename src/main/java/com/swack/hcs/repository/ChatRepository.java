@@ -5,6 +5,8 @@ import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.IsStared;
+import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.ReactionSummary;
 import com.swack.hcs.util.AppConstants;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -794,4 +796,100 @@ public class ChatRepository {
     return insertRow;
   }
 
+  /**
+   * 指定されたルーム内の各チャットに対するリアクションの集計を取得する.
+   * @param roomId ルームID
+   * @param userId ユーザーID
+   * @return リアクションの集計情報
+   */
+  public Map<Integer, List<ReactionSummary>> getReactionMap(String roomId, String userId) {
+    final String SQL = "SELECT R.CHATLOGID, R.REACTIONTYPE, COUNT(*) AS CNT, BOOL_OR(R.USERID = :userId) AS MINE FROM REACTION R JOIN CHATLOG C ON R.CHATLOGID = C.CHATLOGID WHERE C.ROOMID = :roomId AND C.DELETED = FALSE GROUP BY R.CHATLOGID, R.REACTIONTYPE ORDER BY R.CHATLOGID, R.REACTIONTYPE";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+    params.put("userId", userId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    Map<Integer, List<ReactionSummary>> reactionMap = new HashMap<>();
+    for (Map<String, Object> map : resultList) {
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("CHATLOGID")));
+      String reactionType = (String) map.get("REACTIONTYPE");
+      int reactionCount = Integer.parseInt(String.valueOf(map.get("CNT")));
+      boolean isReactedByUser = (boolean) map.get("MINE");
+
+      ReactionSummary reactionSummary = new ReactionSummary(reactionType, reactionCount, isReactedByUser);
+
+      reactionMap.computeIfAbsent(chatLogId, k -> new ArrayList<>()).add(reactionSummary);
+    }
+
+    return reactionMap;
+  }
+
+  /**
+   * 現在アクセスしているルーム内の各チャットにおいて、現在ログイン中のユーザーのものであるか検証
+   *
+   * @param roomId 部屋ＩＤ
+   * @param userId ユーザーＩＤ
+   *
+   * @return チャットＩＤと検証結果のデータセット（リスト形式）
+   */
+  public List<LookOrReadedButton> isMyChat(String roomId, String userId) {
+    final String SQL = "SELECT chatlogid, userid FROM chatlog WHERE roomId = :roomId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    List<LookOrReadedButton> lookOrReadedButtonList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
+      int chatLogId = Integer.parseInt(String.valueOf(map.get("chatlogid")));
+      String id = (String) map.get("userid");
+
+      boolean myChat = false;
+      if (id.equals(userId)) {
+        myChat = true;
+      }
+
+      LookOrReadedButton lookOrReadedButton = new LookOrReadedButton(chatLogId, myChat);
+      lookOrReadedButtonList.add(lookOrReadedButton);
+    }
+
+    return lookOrReadedButtonList;
+  }
+
+  /**
+   * 「見れよ」フラグをON (lookme を true に変更)
+   *
+   * @param chatLogId チャットログID
+   *
+   * @return 更新された行数
+   */
+  public int lookmeFlgOn(int chatLogId) {
+    final String SQL = "UPDATE chatlog SET lookme = true WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
+
+  /**
+   * 「見れよ」フラグをOFF (lookme を false に変更)
+   *
+   * @param chatLogId チャットログID
+   *
+   * @return 更新された行数
+   */
+  public int lookmeFlgOff(int chatLogId) {
+    final String SQL = "UPDATE chatlog SET lookme = false WHERE chatlogid = :chatLogId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("chatLogId", chatLogId);
+
+    int updateRow = jdbc.update(SQL, params);
+    return updateRow;
+  }
 }

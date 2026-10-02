@@ -1,16 +1,21 @@
 package com.swack.hcs.service;
 
-import com.swack.hcs.bean.ChatLog;
-import com.swack.hcs.bean.ChatUnReaded;
-import com.swack.hcs.bean.IsStared;
-import com.swack.hcs.bean.Room;
-import com.swack.hcs.bean.StaredChatLog;
-import com.swack.hcs.repository.ChatRepository;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.swack.hcs.bean.ChatLog;
+import com.swack.hcs.bean.ChatUnReaded;
+import com.swack.hcs.bean.IsStared;
+import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.ReactionSummary;
+import com.swack.hcs.bean.Room;
+import com.swack.hcs.bean.StaredChatLog;
+import com.swack.hcs.repository.ChatRepository;
 
 /**
  * チャット機能を実行するサービスクラス.
@@ -204,5 +209,53 @@ public class ChatService {
     boolean result = chatRepository.deleteUnReaded(roomId, userId);
 
     return result;
+  }
+
+  /**
+   * 現在アクセスしているルーム内の各チャットにおいて、現在ログイン中のユーザーのものであるか検証
+   * そのチャットがログイン中のユーザーのものであれば、他のメンバーに絶対見てほしいと知らせる「見れよ」ボタンを自分のチャットに,
+   * そうでなければ（他のメンバーのチャットなら）自分はもう確認したと示す「見たよ」ボタンを自分以外のチャットに表示します。
+   *
+   * @param roomId 部屋ＩＤ
+   * @param userId ユーザーＩＤ
+   *
+   * @return チャットＩＤと検証結果のデータセット（リスト形式）
+   */
+  public List<LookOrReadedButton> isMyChat(String roomId, String userId) {
+    List<LookOrReadedButton> lookOrReadedButtonList = chatRepository.isMyChat(roomId, userId);
+
+    return lookOrReadedButtonList;
+  }
+
+  /**
+   * メッセージにリアクションを付ける/外す
+   *
+   * @param chatLogId    チャットログID
+   * @param userId       ユーザーID
+   * @param reactiontype リアクションの種類
+   *
+   * @return リアクションの付け外しが成功した場合はtrue、失敗した場合はfalse
+   */
+  public boolean toggleReaction(Integer chatLogId, String userId, String reactiontype) {
+    int result = chatRepository.deleteReaction(chatLogId, userId, reactiontype);
+    if (result == 0) {
+      int res = chatRepository.insertReaction(chatLogId, userId, reactiontype);
+      if (res == 0) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * ルーム内の各チャットに対して、リアクションの集計情報を取得する
+   *
+   * @param roomId ルームID
+   * @param userId ユーザーID
+   *
+   * @return チャットIDとリアクションの集計情報のデータセット（マップ形式）
+   */
+  public Map<Integer, List<ReactionSummary>> getReactionMap(String roomId, String userId) {
+    return chatRepository.getReactionMap(roomId, userId);
   }
 }

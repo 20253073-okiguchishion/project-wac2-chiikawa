@@ -12,6 +12,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
+import com.swack.hcs.bean.LookOrReadedButton;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
@@ -62,14 +63,17 @@ public class MainController implements Loggable {
     List<ChatLog> chatLogList = chatService.getChatlogList(user.userId(), roomId);
     List<ChatUnReaded> chatUnReadedList = chatService.unReadedCount(user.userId());
     List<IsStared> isStaredList = chatService.staredCheck(roomId, user.userId());
+    List<LookOrReadedButton> lookOrReadedButtonList = chatService.isMyChat(roomId, user.userId());
 
     model.addAttribute("user", user);
     model.addAttribute("room", room);
     model.addAttribute("roomList", roomList);
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
+    model.addAttribute("reactionMap", chatService.getReactionMap(roomId, user.userId()));
     model.addAttribute("chatUnReadedList", chatUnReadedList);
     model.addAttribute("isStaredList", isStaredList);
+    model.addAttribute("lookOrReadedButtonList", lookOrReadedButtonList);
     return "main";
   }
 
@@ -148,9 +152,6 @@ public class MainController implements Loggable {
    * @param chatLogId
    * @param message
    * @param roomId
-   * @param userId
-   * @param isAdmin
-   * @param model
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
@@ -190,10 +191,10 @@ public class MainController implements Loggable {
   public String deleteMessage(@RequestParam(name = "chatLogId") int chatLogId,
       @RequestParam(name = "roomId") String roomId, RedirectAttributes redirectAttributes) {
     UserData user = loginService.getLoginedUserInfo();
-    String userId = user.userId();
-    if (userId == null) {
+    if (user == null) {
       return "redirect:/login";
     }
+    String userId = user.userId();
     boolean isAdmin = user != null && user.isAdmin();
     boolean deleted = chatService.deleteMessage(chatLogId, userId, isAdmin);
     if (!deleted) {

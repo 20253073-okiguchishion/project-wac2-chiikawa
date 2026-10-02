@@ -1,148 +1,182 @@
 "use strict";
 
-// ドキュメントが完全に読み込まれた後に実行されるイベントリスナー
 document.addEventListener("DOMContentLoaded", () => {
-  // HTML要素を変数に代入
+  //  共通要素取得
   const elSendButton = document.getElementById("send");
   const elMessage = document.getElementById("message");
   const elMessageForm = document.getElementById("messageForm");
   const elLogArea = document.getElementById("logArea");
+  const elUserId = document.querySelector(".hiddenUserId");
+  const elUserRole = document.querySelector(".userRole");
 
-  // ログ表示エリアをページの最下部にスクロール
-  elLogArea.scrollTop = elLogArea.scrollHeight + 110;
-
-  // メッセージ入力欄でキーボード操作が行われたときのイベントリスナー
-  elMessage.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && e.key === "Enter" && e.target.value) {
-      // Ctrl + Enterが押された場合、フォームを送信
-      elMessageForm.submit();
-      e.preventDefault(); // デフォルトのイベントをキャンセル
-    } else if (e.key === "Enter") {
-      // Enterキーだけが押された場合は、デフォルトの送信動作をキャンセル
-      e.preventDefault();
-    }
-  });
-
-  // 送信ボタンの状態を更新する関数
-  function updateSendButtonState() {
-    if (elMessage.value.length === 0) {
-      // メッセージ入力欄が空の場合、送信ボタンを無効化
-      elSendButton.style.color = "rgba(44, 45, 48, 0.75)";
-      elSendButton.style.backgroundColor = "#e8e8e8";
-      elSendButton.disabled = true;
-    } else {
-      // メッセージ入力欄にテキストがある場合、送信ボタンを有効化
-      elSendButton.style.color = "#ffffff";
-      elSendButton.style.backgroundColor = "#5865F2";
-      elSendButton.disabled = false;
-    }
+  // ログ表示エリアを最下部にスクロール
+  if (elLogArea) {
+    elLogArea.scrollTop = elLogArea.scrollHeight + 110;
   }
 
-  // ページの初期状態設定
-  updateSendButtonState();
+  // 新規メッセージ入力
+  if (elMessage && elMessageForm) {
+    elMessage.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.key === "Enter" && e.target.value) {
+        elMessageForm.submit();
+        e.preventDefault();
+      } else if (e.key === "Enter") {
+        e.preventDefault(); // Enter単体での誤送信を防ぐ
+      }
+    });
 
-  // メッセージ入力欄の内容が変更されたときのイベントリスナー
-  elMessage.addEventListener("input", () => {
+    const updateSendButtonState = () => {
+      const isEmpty = elMessage.value.length === 0;
+      elSendButton.disabled = isEmpty;
+      elSendButton.style.color = isEmpty ? "rgba(44, 45, 48, 0.75)" : "#ffffff";
+      elSendButton.style.backgroundColor = isEmpty ? "#e8e8e8" : "#5865F2";
+    };
+
     updateSendButtonState();
-  });
+    elMessage.addEventListener("input", updateSendButtonState);
+  }
 
-  //メッセージ編集機能
-  // メッセージ編集・削除
-  const logForms = document.querySelectorAll(".log-box-float-button");
+  //メッセージの編集・削除機能
+  if (elUserId) {
+    const userId = elUserId.textContent.trim();
+    const logBoxes = document.querySelectorAll(".log-box-float-button");
 
-  //ユーザーが一致しているとき編集ボタン,削除ボタンdisplay切り替え 変数
-  const userId = document.querySelector(".hiddenUserId").textContent;
+    logBoxes.forEach((box) => {
+      const editButton = box.querySelector(".edit-button");
+      const deleteButton = box.querySelector(".delete-button");
+      const cancelButton = box.querySelector(".cancel-button");
+      const editFormContainer = box.querySelector(".edit-form");
+      const messageText = box.querySelector(".message-text");
+      const deleteForm = box.querySelector(".delete-form");
+      const logBoxHidden = box.querySelector(".log-boxHiddenUserId");
 
-  //メッセージ編集・削除ボタン 表示・非表示切り替え
-  logForms.forEach((editform) => {
-    //メッセージ編集・削除 変数
-    const editButton = editform.querySelector(".edit-button");
-    const cancelButton = editform.querySelector(".cancel-button");
-    const editForm = editform.querySelector(".edit-form");
-    const messageText = editform.querySelector(".message-text");
-    const deleteButton = editform.querySelector(".delete-button");
-    const buttonForm = editform.querySelector(".button-form");
+      if (!logBoxHidden) return;
+      const logUserId = logBoxHidden.textContent.trim();
 
-    const logUserId = editform.querySelector(".log-boxHiddenUserId").textContent;
+      // ログインユーザーとメッセージの送信者が一致する場合のみボタンを表示
+      if (userId === logUserId || elUserRole.textContent === "ADMIN") {
+        if (editButton) editButton.style.display = "inline-block";
+        if (deleteButton) deleteButton.style.display = "inline-block";
+      }
 
-    //ユーザーが一致しているとき編集・削除ボタンdisplay切り替え display:inline
-    if (userId === logUserId) {
-      editButton.style.display = "inline";
-      deleteButton.style.display = "inline";
-    } else {
-      editButton.style.display = "none";
-      deleteButton.style.display = "none";
-    }
-
-    const toggleEditMode = () => {
-      if (editForm.style.display === "none") {
-        editForm.style.display = "block";
+      // 編集モード切り替え
+      const showEditMode = () => {
+        if (editFormContainer) editFormContainer.style.display = "block";
         if (messageText) messageText.style.display = "none";
-      } else {
-        editForm.style.display = "none";
-        if (messageText) messageText.style.display = "inline"; // キャンセル時は戻す
+      };
+
+      const hideEditMode = () => {
+        if (editFormContainer) editFormContainer.style.display = "none";
+        if (messageText) messageText.style.display = "inline";
+      };
+
+      // 編集ボタン
+      if (editButton) editButton.addEventListener("click", showEditMode);
+      if (cancelButton) cancelButton.addEventListener("click", hideEditMode);
+
+      // 削除ボタン
+      if (deleteButton && deleteForm) {
+        deleteButton.addEventListener("click", () => {
+          if (confirm("このメッセージを削除しますか？")) {
+            deleteForm.submit(); // 独立した削除フォームを安全に送信
+          }
+        });
       }
-    };
+    });
+  }
 
-    const toggleDeleteMode = () => {
-      if (confirm("このメッセージを削除しますか？")) {
-        buttonForm.submit(); // フォームを送信して削除処理を実行
-        editButton.style.display = "none";
-        deleteButton.style.display = "none";
-      }
-    };
-
-    // 削除ボタン
-    if (deleteButton) {
-      deleteButton.addEventListener("click", toggleDeleteMode);
-    }
-
-    // 編集・キャンセルボタン
-    if (editButton && editForm) {
-      editButton.addEventListener("click", toggleEditMode);
-    }
-    if (cancelButton && editForm) {
-      cancelButton.addEventListener("click", toggleEditMode);
-    }
-  });
-
-  //starカラー切り替え
+  // --- スター機能（Fetch APIによるページ遷移なしの非同期通信） ---
   const starForms = document.querySelectorAll(".log-box-star");
 
   starForms.forEach((star) => {
     const starButton = star.querySelector(".star-button");
     const starForm = star.querySelector(".star-form");
     const starAction = star.querySelector(".star-action");
-    const starChatLogId = star.querySelector(".star-chatLogId");
-    const starRoomId = star.querySelector(".star-roomId");
 
-    // クリックイベント
-    starButton.addEventListener("click", function () {
-      // フォーム送信
-      starForm.submit();
-      // スターの状態を切り替える
-      if (starAction.value === "star") {
-        starAction.value = "starDelete";
-        starButton.textContent = "★"; // スターをオンにする
-        starButton.style.color = "gold"; // スターの色をゴールドに変更
-      } else if (starAction.value === "starDelete") {
-        starAction.value = "star";
-        starButton.textContent = "☆"; // スターをオフにする
-        starButton.style.color = "black"; // スターの色を黒に変更
+    if (!starButton || !starForm || !starAction) return;
+
+    starButton.addEventListener("click", async () => {
+      const formData = new FormData(starForm);
+
+      try {
+        // 非同期でリクエストを送信
+        const response = await fetch(starForm.action, {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) throw new Error("通信に失敗しました。");
+
+        // サーバー側の処理完了後、画面の表示を反転させる
+        if (starAction.value === "star") {
+          starAction.value = "starDelete";
+          starButton.textContent = "★";
+          starButton.style.color = "gold";
+        } else {
+          starAction.value = "star";
+          starButton.textContent = "☆";
+          starButton.style.color = "black";
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        alert("スターの状態更新に失敗しました。");
       }
-      //test
-      console.log("action", starAction.value);
-      console.log("chatlogId", starChatLogId.value);
-      console.log("roomId", starRoomId.value);
     });
   });
 });
 
-// ログアウト処理を行う関数
+// ログアウト
 function logout() {
+  sessionStorage.removeItem("firstVisit");
   const elLogoutForm = document.getElementById("logoutForm");
-  window.localStorage.removeItem("mailAddress");
-  window.localStorage.removeItem("password");
-  window.localStorage.setItem("keepLogin", false);
-  elLogoutForm.submit();
+  if (elLogoutForm) {
+    window.localStorage.removeItem("mailAddress");
+    window.localStorage.removeItem("password");
+    window.localStorage.setItem("keepLogin", "false");
+    elLogoutForm.submit();
+  }
 }
+
+//ローディング画面の処理
+window.addEventListener("DOMContentLoaded", function () {
+  const loadingElement = document.getElementById("loading");
+  //ローディング画面を表示する関数
+  function showLoading() {
+    loadingElement.style.transition = "opacity .6s ease, visibility .6s ease";
+    loadingElement.style.visibility = "visible";
+    requestAnimationFrame(() => {
+      loadingElement.style.opacity = 1;
+    });
+  }
+  // ローディング画面を非表示にする関数
+  function hideLoading() {
+    loadingElement.style.transition = "opacity .6s ease, visibility .6s ease";
+    loadingElement.style.opacity = 0;
+    loadingElement.style.visibility = "hidden";
+  }
+  // ページが初回訪問かどうかをセッションストレージで確認
+  if (!sessionStorage.getItem("firstVisit")) {
+    // 初回訪問の場合、セッションストレージにフラグをセット
+    sessionStorage.setItem("firstVisit", "true");
+    //HTMLのクラス"hidden"を削除
+    loadingElement.classList.remove("hidden");
+    //文字ランダム表示
+    const loadingTextElement = loadingElement.querySelector(".loadingtext");
+    if (loadingTextElement) {
+      const loadingMessages = [
+        "ようこそswackへ",
+        "データを読み込んでいます...",
+        "今日も素晴らしい一日を！",
+        "👦ままー😭ブレインロットやりたい‼️",
+        "🫲😁🫱シックス⁉️セブ〜ン✨",
+      ];
+      const randomMessage = Math.floor(Math.random() * loadingMessages.length);
+      loadingTextElement.textContent = loadingMessages[randomMessage];
+    }
+    // ローディング画面を表示し、2秒後に非表示にする
+    showLoading();
+    setTimeout(function () {
+      hideLoading();
+    }, 2500);
+  }
+});

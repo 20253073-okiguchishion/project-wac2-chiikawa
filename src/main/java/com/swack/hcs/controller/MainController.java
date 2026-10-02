@@ -19,6 +19,7 @@ import com.swack.hcs.bean.UserData;
 import com.swack.hcs.service.ChatService;
 import com.swack.hcs.service.LoginService;
 import com.swack.hcs.service.RoomService;
+import com.swack.hcs.util.AppConstants;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
 
@@ -80,6 +81,7 @@ public class MainController implements Loggable {
     model.addAttribute("roomList", roomList);
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
+    model.addAttribute("reactionMap", chatService.getReactionMap(roomId, user.userId()));
     model.addAttribute("chatUnReadedList", chatUnReadedList);
     model.addAttribute("isStaredList", isStaredList);
     model.addAttribute("lookOrReadedButtonList", lookOrReadedButtonList);
@@ -166,9 +168,6 @@ public class MainController implements Loggable {
    * @param chatLogId
    * @param message
    * @param roomId
-   * @param userId
-   * @param isAdmin
-   * @param model
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
@@ -208,14 +207,33 @@ public class MainController implements Loggable {
   public String deleteMessage(@RequestParam(name = "chatLogId") int chatLogId,
       @RequestParam(name = "roomId") String roomId, RedirectAttributes redirectAttributes) {
     UserData user = loginService.getLoginedUserInfo();
-    String userId = user.userId();
-    if (userId == null) {
+    if (user == null) {
       return "redirect:/login";
     }
+    String userId = user.userId();
     boolean isAdmin = user != null && user.isAdmin();
     boolean deleted = chatService.deleteMessage(chatLogId, userId, isAdmin);
     if (!deleted) {
       redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの削除に失敗しました。");
+      return "redirect:/?roomId=" + roomId;
+    }
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  @PostMapping(value = "/main", params = "action=react")
+  public String react(@RequestParam(name = "chatLogId") Integer chatLogId,
+      @RequestParam(name = "roomId") String roomId,
+      @RequestParam(name = "reactionType") String reactionType,
+      RedirectAttributes redirectAttributes) {
+    if (!AppConstants.REACTION_LIST.contains(reactionType)) {
+      return "redirect:/?roomId=" + roomId;
+    }
+    UserData user = loginService.getLoginedUserInfo();
+    if (user == null) {
+      return "redirect:/login";
+    }
+    if (!chatService.toggleReaction(chatLogId, user.userId(), reactionType)) {
+      redirectAttributes.addFlashAttribute("errorMessage", "リアクションの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;
     }
     return "redirect:/?roomId=" + roomId;

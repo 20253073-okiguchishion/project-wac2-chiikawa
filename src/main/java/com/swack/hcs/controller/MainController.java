@@ -70,6 +70,7 @@ public class MainController implements Loggable {
     model.addAttribute("roomList", roomList);
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
+    model.addAttribute("reactionMap", chatService.getReactionMap(roomId, user.userId()));
     model.addAttribute("chatUnReadedList", chatUnReadedList);
     model.addAttribute("isStaredList", isStaredList);
     model.addAttribute("lookOrReadedButtonList", lookOrReadedButtonList);

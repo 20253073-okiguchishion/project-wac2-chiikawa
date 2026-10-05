@@ -173,7 +173,7 @@ window.addEventListener("DOMContentLoaded", function () {
       const randomMessage = Math.floor(Math.random() * loadingMessages.length);
       loadingTextElement.textContent = loadingMessages[randomMessage];
     }
-    // ローディング画面を表示し、2秒後に非表示にする
+    // ローディング画面を表示し、2.5秒後に非表示にする
     showLoading();
     setTimeout(function () {
       hideLoading();

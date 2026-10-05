@@ -320,3 +320,9 @@
   color: gold;
   border: none;
 } */
+
+/* パスワード変更フォームを右側に配置 */
+#changepasswordForm {
+  margin-left: auto;
+  margin-right: 5px; /* ログアウトボタンとの間の隙間 */
+}

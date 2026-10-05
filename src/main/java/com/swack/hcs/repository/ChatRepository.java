@@ -324,32 +324,21 @@ public class ChatRepository {
    * @return ユーザーごと、ルームごとの未読のメッセージ数（リスト形式）
    */
   public List<ChatUnReaded> unReadedCount(String userId) {
-    String roomList = getAllRoomIds();
-
-    // ルームごとの未読のメッセージ数をカウントするために、部屋ID一覧を取得
-    // chatlog表において、部屋IDのある数だけ繰り返す
-    String[] rooms = roomList.split(",");
-    List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
-    for (String roomId : rooms) {
-      final String SQL = "SELECT unreadeduserid FROM chatlog WHERE roomid = :roomId";
+    final String SQL = "SELECT J.ROOMID, COUNT(C.CHATLOGID) AS CNT FROM JOINROOM J LEFT JOIN CHATLOG C ON C.ROOMID = J.ROOMID AND C.DELETED = FALSE AND :userId = ANY(string_to_array(COALESCE(C.UNREADEDUSERID, ''), ',')) WHERE J.USERID = :userId GROUP BY J.ROOMID";
 
       Map<String, Object> params = new HashMap<>();
-      params.put("roomId", roomId);
+      params.put("userId", userId);
 
       List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
-      int count = 0;
+
+      List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
       for (Map<String, Object> map : resultList) {
 
-        String unReadedUserIds = (String) map.get("unreadeduserid");
-        if (unReadedUserIds.contains(userId)) {
-          count++;
-        }
+        String roomId = (String) map.get("ROOMID");
+        int count = Integer.parseInt(String.valueOf(map.get("CNT")));
 
+        chatUnReadedList.add(new ChatUnReaded(userId, roomId, count));
       }
-
-      ChatUnReaded chatUnReaded = new ChatUnReaded(userId, roomId, count);
-      chatUnReadedList.add(chatUnReaded);
-    }
 
     return chatUnReadedList;
   }
@@ -430,7 +419,7 @@ public class ChatRepository {
       int chatLogId = Integer.parseInt(String.valueOf(map.get("chatlogid")));
 
       // 未読フラグのあるユーザー一覧を更新
-      final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = :newIds WHERE chatlogid = :chatLogId";
+      final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = array_to_string( array_remove(string_to_array(COALESCE(unreadeduserid, ''), ','), :userId), ',') WHERE roomid = :roomId AND :userId = ANY(string_to_array(COALESCE(unreadeduserid, ''), ','))";
 
       Map<String, Object> params_update = new HashMap<>();
       params_update.put("newIds", newIds);
@@ -528,7 +517,7 @@ public class ChatRepository {
    */
   public List<StaredChatLog> getStaredMessages(String userId) {
     // だれかがスターを付けたメッセージをすべて取得
-    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID, C.DELETEED FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
+    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID, C.DELETED FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
 
     List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
 

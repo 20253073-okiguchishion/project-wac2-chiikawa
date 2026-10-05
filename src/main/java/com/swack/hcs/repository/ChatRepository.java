@@ -27,6 +27,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ChatRepository {
 
+  private final RoomRepository roomRepository;
+
   private final UserRepository userRepository;
 
   @Autowired
@@ -36,8 +38,9 @@ public class ChatRepository {
   @Autowired
   private JdbcTemplate jdbc_without_params;
 
-  ChatRepository(UserRepository userRepository) {
+  ChatRepository(UserRepository userRepository, RoomRepository roomRepository) {
     this.userRepository = userRepository;
+    this.roomRepository = roomRepository;
   }
 
   /**
@@ -140,10 +143,23 @@ public class ChatRepository {
 
     List<Map<String, Object>> resultGetDirectRoom = jdbc.queryForList(sql, params);
 
-    String roomName = "";
+    // ダイレクトの場合、ルーム名は相手のユーザー名（例：情報花子）
+    // 複数人とのダイレクトチャットの場合は、自分以外のすべてのメンバーのユーザー名（例：情報花子,情報三郎）
+    StringBuilder name = new StringBuilder();
+    int memberCount = 1;
     for (Map<String, Object> map : resultGetDirectRoom) {
-      roomName = (String) map.get("ROOMNAME");
+      String userName = (String) map.get("ROOMNAME");
+      if (name.isEmpty()) {
+        name.append(userName);
+      } else {
+        name.append(",");
+        name.append(userName);
+      }
+
+      memberCount++;
     }
+
+    String roomName = name.toString();
 
     Room direct = new Room(
         room.roomId(),
@@ -151,7 +167,7 @@ public class ChatRepository {
         room.createdUserId(),
         true,
         true,
-        2);
+        memberCount);
 
     return direct;
   }
@@ -201,8 +217,28 @@ public class ChatRepository {
     ArrayList<Room> roomlist = new ArrayList<Room>();
     for (Map<String, Object> map : resultList) {
       String roomId = (String) map.get("ROOMID");
-      String roomName = (String) map.get("ROOMNAME");
+      String roomIdSave = "";
+
+      // （余分な処理防止）取り出したルームIDの１つ前のIDと一致していたら、ループを抜ける
+      if (roomId.equals(roomIdSave)) {
+        break;
+      }
+
+      StringBuilder name = new StringBuilder();
+      for (int i = 0; i < resultList.size(); i++) {
+        String userName = (String) map.get("ROOMNAME");
+        if (name.isEmpty()) {
+          name.append(userName);
+        } else {
+          name.append(",");
+          name.append(userName);
+        }
+
+      }
+
+      String roomName = name.toString();
       roomlist.add(new Room(roomId, roomName));
+      roomIdSave = roomId;
     }
 
     return roomlist;
@@ -285,11 +321,19 @@ public class ChatRepository {
       params.put("userId", userId);
 
       List<Map<String, Object>> resultList = jdbc.queryForList(SQL_DIRECT, params);
-      String pair_id = "";
+      StringBuilder ids = new StringBuilder();
       for (Map<String, Object> map : resultList) {
-        pair_id = (String) map.get("userid");
+        String id = (String) map.get("userid");
+        if (ids.isEmpty()) {
+          ids.append(id);
+        } else {
+          ids.append(",");
+          ids.append(id);
+        }
+
       }
 
+      String pair_id = ids.toString();
       return pair_id;
     }
   }
@@ -452,7 +496,7 @@ public class ChatRepository {
     StringBuilder ids = new StringBuilder();
 
     // 取り出したユーザーＩＤが空白でない場合
-    if (userIds.isBlank() || userIds.isEmpty()) {
+    if (!(userIds.isBlank() || userIds.isEmpty())) {
       ids.append(userIds);
       ids.append(",");
       ids.append(userId);

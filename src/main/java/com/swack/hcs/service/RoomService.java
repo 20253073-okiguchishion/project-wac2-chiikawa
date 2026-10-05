@@ -167,14 +167,29 @@ public class RoomService {
 
   /**
    * ダイレクトメッセージ用のルームを作成する.
+   *
    * @param createdUserId 作成者のユーザーID
-   * @param targetUserId 招待するユーザーのID
+   * @param targetUserId  招待するユーザーのID（複数ある場合はカンマ区切り）
    * @return 作成されたルーム情報
    */
   public Room createDirectRoom(String createdUserId, String targetUserId) {
     String roomId = generateRoomId();
-    String roomName = userService.getUserName(targetUserId); // ルーム名を相手のユーザー名に設定
-    Room room = new Room(roomId, roomName, createdUserId, true, true, 2);
+
+    // ルーム名を、「P(作成者のユーザーID),(招待するユーザーのID1),(招待するユーザーのID2)...」に設定
+    // 招待した分繰り返す
+    String[] targets = targetUserId.split(",");
+    StringBuilder names = new StringBuilder();
+    names.append("P");
+    names.append(createdUserId);
+    int memberCount = 1;
+    for (String target : targets) {
+      names.append(",");
+      names.append(target);
+      memberCount++;
+    }
+
+    String roomName = names.toString();
+    Room room = new Room(roomId, roomName, createdUserId, true, true, memberCount);
     roomRepository.insertRoom(room);
     roomRepository.insertJoinRoom(roomId, createdUserId);
     roomRepository.insertJoinRoom(roomId, targetUserId);

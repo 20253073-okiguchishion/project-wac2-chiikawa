@@ -236,12 +236,12 @@
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
 }
 /* ローディング画面のスタイル */
-.hidden{
+.hidden {
   display: none;
 }
 /* ローディング画面のスタイル */
 .loading {
-  display:flex;
+  display: flex;
   width: 100vw;
   height: 100vh;
   transition: all 1s;
@@ -301,6 +301,18 @@
   font-weight: bold;
   color: black;
   display: inline;
+}
+
+.reaction-buttonList {
+  display: flex;
+  padding-left: 50px;
+}
+
+.reaction-button button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding-left: 20px;
 }
 
 /* .true-star-submit {

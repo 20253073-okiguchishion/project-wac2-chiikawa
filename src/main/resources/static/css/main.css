@@ -326,3 +326,9 @@
   margin-left: auto;
   margin-right: 5px; /* ログアウトボタンとの間の隙間 */
 }
+
+/* 自分がリアクション済みのボタンのスタイル */
+.reaction-btn.active {
+  background-color: #3943ffab;
+  font-weight: bold;
+}

@@ -127,13 +127,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ログアウト
 function logout() {
-  sessionStorage.removeItem("firstVisit");
-  const elLogoutForm = document.getElementById("logoutForm");
-  if (elLogoutForm) {
+  if (confirm("ログアウトしますか？")) {
+    // OKを押した場合のみ、ストレージを削除
+    sessionStorage.removeItem("firstVisit");
     window.localStorage.removeItem("mailAddress");
     window.localStorage.removeItem("password");
     window.localStorage.setItem("keepLogin", "false");
-    elLogoutForm.submit();
+    const elLogoutForm = document.getElementById("logoutForm");
+    if (elLogoutForm) {
+      elLogoutForm.submit();
+    }
   }
 }
 

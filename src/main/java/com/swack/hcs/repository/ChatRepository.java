@@ -420,64 +420,15 @@ public class ChatRepository {
    * @return 保存結果
    */
   public boolean deleteUnReaded(String roomId, String userId) {
-    final String SQL_SELECT = "SELECT chatlogid, unreadeduserid FROM chatlog WHERE roomid = :roomId";
-
-    Map<String, Object> params_select = new HashMap<>();
-    params_select.put("roomId", roomId);
-
-    List<Map<String, Object>> resultList = jdbc.queryForList(SQL_SELECT, params_select);
-
-    // 未読フラグのあるユーザー一覧から、見たユーザーのIDを除いて再編成
-    StringBuilder userIds = new StringBuilder();
-    for (Map<String, Object> map : resultList) {
-      String unReadedUsers = (String) map.get("unreadeduserid");
-
-      if (unReadedUsers == null || unReadedUsers.isBlank() || unReadedUsers.isEmpty()) {
-        continue;
-      }
-
-      if (!(unReadedUsers.contains(userId))) {
-        continue;
-      }
-
-      String[] ids = unReadedUsers.split(",");
-      for (String id : ids) {
-
-        if (id.equals(userId)) {
-          continue;
-        } else {
-
-          if (userIds.isEmpty()) {
-            userIds.append(id);
-          } else {
-            userIds.append(",");
-            userIds.append(id);
-          }
-
-        }
-
-      }
-      String newIds = userIds.toString();
-
-      // 未読フラグのあるユーザー一覧が変わった行
-      int chatLogId = Integer.parseInt(String.valueOf(map.get("chatlogid")));
-
       // 未読フラグのあるユーザー一覧を更新
       final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = array_to_string( array_remove(string_to_array(COALESCE(unreadeduserid, ''), ','), :userId), ',') WHERE roomid = :roomId AND :userId = ANY(string_to_array(COALESCE(unreadeduserid, ''), ','))";
 
       Map<String, Object> params_update = new HashMap<>();
-      params_update.put("newIds", newIds);
-      params_update.put("chatLogId", chatLogId);
-
-      int updateRow = jdbc.update(SQL_UPDATE, params_update);
-
-      if (updateRow != AppConstants.EXPECTED_UPDATE_COUNT) {
-        return false;
-      }
+      params_update.put("roomId", roomId);
+      params_update.put("userId", userId);
+      jdbc.update(SQL_UPDATE, params_update);
+      return true;
     }
-
-    return true;
-  }
 
   /**
    * メッセージにスターを付ける
@@ -543,8 +494,8 @@ public class ChatRepository {
     String userIds = ""; // 複数のユーザーが同一のメッセージにスターを付けている可能性があるので複数形
     for (Map<String, Object> map : resultList) {
       userIds = (String) map.get("stareduserid");
-
-      if (userIds.isBlank() || userIds.isEmpty()) {
+      System.out.println("len=" + userIds.length());
+      if (!userIds.isBlank() && !userIds.isEmpty()) {
         userIds = "";
       }
     }

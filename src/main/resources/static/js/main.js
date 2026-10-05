@@ -127,13 +127,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ログアウト
 function logout() {
-  sessionStorage.removeItem("firstVisit");
-  const elLogoutForm = document.getElementById("logoutForm");
-  if (elLogoutForm) {
+  if (confirm("ログアウトしますか？")) {
+    // OKを押した場合のみ、ストレージを削除
+    sessionStorage.removeItem("firstVisit");
     window.localStorage.removeItem("mailAddress");
     window.localStorage.removeItem("password");
     window.localStorage.setItem("keepLogin", "false");
-    elLogoutForm.submit();
+    const elLogoutForm = document.getElementById("logoutForm");
+    if (elLogoutForm) {
+      elLogoutForm.submit();
+    }
   }
 }
 
@@ -173,10 +176,40 @@ window.addEventListener("DOMContentLoaded", function () {
       const randomMessage = Math.floor(Math.random() * loadingMessages.length);
       loadingTextElement.textContent = loadingMessages[randomMessage];
     }
-    // ローディング画面を表示し、2秒後に非表示にする
+    // ローディング画面を表示し、2.5秒後に非表示にする
     showLoading();
     setTimeout(function () {
       hideLoading();
     }, 2500);
   }
+});
+
+document.querySelectorAll(".reaction-btn").forEach((button) => {
+  button.addEventListener("click", function () {
+    const btn = this;
+    const form = btn.closest("form");
+    const span = btn.querySelector("span");
+    // 現在のカウント数を取得
+    let currentCount = parseInt(span.textContent, 10) || 0;
+    // 現在自分が押している状態かどうかを判定
+    const isReacted = btn.getAttribute("reacted") === "true";
+    if (isReacted) {
+      // 既に押していたなら：カウントをマイナスし、未選択状態にする
+      currentCount = Math.max(0, currentCount - 1);
+      btn.setAttribute("reacted", "false");
+      btn.classList.remove("active");
+    } else {
+      // まだ押していなかったなら：カウントをプラスし、選択状態にする
+      currentCount += 1;
+      btn.setAttribute("reacted", "true");
+      btn.classList.add("active");
+    }
+    span.textContent = currentCount;
+    const formData = new FormData(form);
+    formData.append("reactionType", btn.value);
+    fetch(form.action, {
+      method: "POST",
+      body: formData,
+    });
+  });
 });

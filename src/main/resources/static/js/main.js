@@ -127,13 +127,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ログアウト
 function logout() {
-  sessionStorage.removeItem("firstVisit");
-  const elLogoutForm = document.getElementById("logoutForm");
-  if (elLogoutForm) {
+  if (confirm("ログアウトしますか？")) {
+    // OKを押した場合のみ、ストレージを削除
+    sessionStorage.removeItem("firstVisit");
     window.localStorage.removeItem("mailAddress");
     window.localStorage.removeItem("password");
     window.localStorage.setItem("keepLogin", "false");
-    elLogoutForm.submit();
+    const elLogoutForm = document.getElementById("logoutForm");
+    if (elLogoutForm) {
+      elLogoutForm.submit();
+    }
   }
 }
 
@@ -173,7 +176,7 @@ window.addEventListener("DOMContentLoaded", function () {
       const randomMessage = Math.floor(Math.random() * loadingMessages.length);
       loadingTextElement.textContent = loadingMessages[randomMessage];
     }
-    // ローディング画面を表示し、2秒後に非表示にする
+    // ローディング画面を表示し、2.5秒後に非表示にする
     showLoading();
     setTimeout(function () {
       hideLoading();

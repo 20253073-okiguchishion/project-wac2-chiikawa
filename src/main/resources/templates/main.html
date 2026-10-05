@@ -42,7 +42,7 @@
           <button type="submit" class="btn btn-primary btn-sm btn-pop">パスワード変更</button>
         </form>
         <form action="logout" id="logoutForm" method="get">
-          <button type="submit" class="btn btn-danger btn-sm btn-pop" onclick="logout()">
+          <button type="button" class="btn btn-danger btn-sm btn-pop" onclick="logout()">
             ログアウト
           </button>
         </form>
@@ -205,6 +205,16 @@
                   </div>
                 </div>
               </div>
+              <form class="reaction-buttonList" th:action="@{/main}" method="post">
+                <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
+                <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+                <input type="hidden" name="action" value="react" />
+                <div class="reaction-button">
+                  <button type="button" name="reactionType" value="👍">👍<span>1</span></button>
+                  <button type="button" name="reactionType" value="❤️">❤️<span>2</span></button>
+                  <button type="button" name="reactionType" value="😂">😂<span>3</span></button>
+                </div>
+              </form>
             </div>
           </div>
 

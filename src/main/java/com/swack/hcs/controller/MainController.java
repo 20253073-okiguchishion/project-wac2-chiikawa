@@ -170,13 +170,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ編集
    *
-   * @param chatLogId
-   * @param message
-   * @param roomId
+   * @param chatLogId チャットID
+   * @param message メッセージ
+   * @param roomId 部屋ID
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
-
   @PostMapping(value = "/main", params = "action=edit")
   public String editMessage(
       @RequestParam(name = "chatLogId") int chatLogId,
@@ -200,12 +199,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ削除
    *
-   * @param chatLogId
-   * @param roomId
+   * @param chatLogId チャットID
+   * @param roomId 部屋ID
    * @param redirectAttributes
-   * @param model
-   * @param userId
-   * @param isAdmin
+   * @param model モデル
+   * @param userId ユーザーID
+   * @param isAdmin 管理者かどうかのフラグ
    * @return メッセージ削除後のメイン画面
    */
   @PostMapping(value = "/main", params = "action=delete")
@@ -225,6 +224,16 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  /**
+   * リアクション更新
+   *
+   * @param chatLogId チャットID
+   * @param roomId 部屋ID
+   * @param reactionType リアクションの種類
+   * @param redirectAttributes
+   *
+   * @return リアクション更新後のメイン画面
+   */
   @PostMapping(value = "/main", params = "action=react")
   public String react(@RequestParam(name = "chatLogId") Integer chatLogId,
       @RequestParam(name = "roomId") String roomId,

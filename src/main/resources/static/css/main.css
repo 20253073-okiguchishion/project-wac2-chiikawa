@@ -293,7 +293,7 @@
   display: none;
 }
 
-.star-button {
+/* .star-button {
   background: none;
   border: none;
   font-size: 1.2rem;
@@ -301,7 +301,7 @@
   font-weight: bold;
   color: black;
   display: inline;
-}
+} */
 
 .reaction-buttonList {
   display: flex;

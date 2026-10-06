@@ -326,19 +326,19 @@ public class ChatRepository {
   public List<ChatUnReaded> unReadedCount(String userId) {
     final String SQL = "SELECT J.ROOMID, COUNT(C.CHATLOGID) AS CNT FROM JOINROOM J LEFT JOIN CHATLOG C ON C.ROOMID = J.ROOMID AND C.DELETED = FALSE AND :userId = ANY(string_to_array(COALESCE(C.UNREADEDUSERID, ''), ',')) WHERE J.USERID = :userId GROUP BY J.ROOMID";
 
-      Map<String, Object> params = new HashMap<>();
-      params.put("userId", userId);
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
 
-      List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
 
-      List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
-      for (Map<String, Object> map : resultList) {
+    List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
 
-        String roomId = (String) map.get("ROOMID");
-        int count = Integer.parseInt(String.valueOf(map.get("CNT")));
+      String roomId = (String) map.get("ROOMID");
+      int count = Integer.parseInt(String.valueOf(map.get("CNT")));
 
-        chatUnReadedList.add(new ChatUnReaded(userId, roomId, count));
-      }
+      chatUnReadedList.add(new ChatUnReaded(userId, roomId, count));
+    }
 
     return chatUnReadedList;
   }
@@ -376,15 +376,15 @@ public class ChatRepository {
    * @return 保存結果
    */
   public boolean deleteUnReaded(String roomId, String userId) {
-      // 未読フラグのあるユーザー一覧を更新
-      final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = array_to_string( array_remove(string_to_array(COALESCE(unreadeduserid, ''), ','), :userId), ',') WHERE roomid = :roomId AND :userId = ANY(string_to_array(COALESCE(unreadeduserid, ''), ','))";
+    // 未読フラグのあるユーザー一覧を更新
+    final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = array_to_string( array_remove(string_to_array(COALESCE(unreadeduserid, ''), ','), :userId), ',') WHERE roomid = :roomId AND :userId = ANY(string_to_array(COALESCE(unreadeduserid, ''), ','))";
 
-      Map<String, Object> params_update = new HashMap<>();
-      params_update.put("roomId", roomId);
-      params_update.put("userId", userId);
-      jdbc.update(SQL_UPDATE, params_update);
-      return true;
-    }
+    Map<String, Object> params_update = new HashMap<>();
+    params_update.put("roomId", roomId);
+    params_update.put("userId", userId);
+    jdbc.update(SQL_UPDATE, params_update);
+    return true;
+  }
 
   /**
    * メッセージにスターを付ける
@@ -583,7 +583,7 @@ public class ChatRepository {
    * @return 検証結果（ユーザーID,チャットID,検証結果のデータセット・リスト形式）
    */
   public List<IsStared> staredCheck(String roomId, String userId) {
-    final String SQL = "SELECT chatlogid, stareduserid FROM chatlog WHERE roomid = :roomId";
+    final String SQL = "SELECT chatlogid, stareduserid FROM chatlog WHERE roomid = :roomId ORDER BY CREATED_AT ASC";
 
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
@@ -741,6 +741,7 @@ public class ChatRepository {
 
   /**
    * 指定されたルーム内の各チャットに対するリアクションの集計を取得する.
+   * 
    * @param roomId ルームID
    * @param userId ユーザーID
    * @return リアクションの集計情報
@@ -933,7 +934,7 @@ public class ChatRepository {
    * 「見たよ」をマークしていないユーザー一覧から、マークしたユーザーIDを削除
    *
    * @param chatLogId チャットID
-   * @param userId ユーザーID
+   * @param userId    ユーザーID
    *
    * @return 更新された行数
    */

@@ -305,7 +305,7 @@
 
 /* 自分がリアクション済みのボタンのスタイル */
 .reaction-btn.active {
-  background-color: #ABE1FA;
+  background-color: #abe1fa;
   font-weight: bold;
 }
 
@@ -321,19 +321,30 @@ a.btn--orange:hover {
   text-align: center;
   color: #fff;
   background: #f5f100;
+}
+
 /* 🌟 ボタンを押した瞬間（アクティブ状態）に、ほんの少し小さくする */
 .reaction-btn:active {
   transform: scale(0.95);
   animation: rainbow 1s infinite alternate;
-
 }
 
 /* 虹ボタン */
-.btn-rainbow{animation: rainbow 1s infinite alternate;}
+.btn-rainbow {
+  animation: rainbow 1s infinite alternate;
+}
 
-@keyframes rainbow{
-  0%{background: #ff08de;}
-  33%{background: #eeff00;}
-  66%{background: #00f3fb;}
-  100%{background: #1404bd;}
+@keyframes rainbow {
+  0% {
+    background: #ff08de;
+  }
+  33% {
+    background: #eeff00;
+  }
+  66% {
+    background: #00f3fb;
+  }
+  100% {
+    background: #1404bd;
+  }
 }

@@ -228,9 +228,6 @@
   <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
   <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
 
-  <!-- 現在ログインしているユーザーIDをJavaScriptに渡すための隠しフィールド -->
-  <input type="hidden" name="currentUserId" th:value="${#authentication != null ? #authentication.name : 'guest'}" />
-
   <div class="reaction-button">
     <!-- value をサーバー仕様の英語キー文字列に変更します -->
     <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="thumbsup">👍<span>0</span></button>

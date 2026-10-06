@@ -309,24 +309,32 @@
   font-weight: bold;
 }
 
-.btn--yellow,
-a.btn--yellow {
+.starbox{
   text-align: center;
-  color: #fff;
+}
+.btn-yellow {
+  margin-top : 10px;
+  text-align: center;
+  color: #000000;
   background-color: #ebe700;
 }
 
-.btn--ora:hover,
-a.btn--orange:hover {
+.btn-yellow:hover {
+  margin-top : 10px;
   text-align: center;
-  color: #fff;
-  background: #f5f100;
+  color: #000000;
+  background-color: #e0dc00;
 }
 
-/* 🌟 ボタンを押した瞬間（アクティブ状態）に、ほんの少し小さくする */
+
+/* ボタンアニメーション*/
 .reaction-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.92) !important;
   animation: rainbow 1s infinite alternate;
+}
+.reaction-btn:hover{
+  transform: scale(1.1);
+  background-color: #abe1fa50;
 }
 
 /* 虹ボタン */

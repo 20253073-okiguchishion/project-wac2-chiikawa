@@ -512,8 +512,7 @@ public class ChatRepository {
     String userIds = ""; // 複数のユーザーが同一のメッセージにスターを付けている可能性があるので複数形
     for (Map<String, Object> map : resultList) {
       userIds = (String) map.get("stareduserid");
-      System.out.println("len=" + userIds.length());
-      if (!userIds.isBlank() && !userIds.isEmpty()) {
+      if (userIds.isBlank() || userIds.isEmpty()) {
         userIds = "";
       }
     }

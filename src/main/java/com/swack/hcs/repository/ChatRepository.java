@@ -27,6 +27,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ChatRepository {
 
+  private final RoomRepository roomRepository;
+
   private final UserRepository userRepository;
 
   @Autowired
@@ -36,8 +38,9 @@ public class ChatRepository {
   @Autowired
   private JdbcTemplate jdbc_without_params;
 
-  ChatRepository(UserRepository userRepository) {
+  ChatRepository(UserRepository userRepository, RoomRepository roomRepository) {
     this.userRepository = userRepository;
+    this.roomRepository = roomRepository;
   }
 
   /**
@@ -140,10 +143,23 @@ public class ChatRepository {
 
     List<Map<String, Object>> resultGetDirectRoom = jdbc.queryForList(sql, params);
 
-    String roomName = "";
+    // ダイレクトの場合、ルーム名は相手のユーザー名（例：情報花子）
+    // 複数人とのダイレクトチャットの場合は、自分以外のすべてのメンバーのユーザー名（例：情報花子,情報三郎）
+    StringBuilder name = new StringBuilder();
+    int memberCount = 1;
     for (Map<String, Object> map : resultGetDirectRoom) {
-      roomName = (String) map.get("ROOMNAME");
+      String userName = (String) map.get("ROOMNAME");
+      if (name.isEmpty()) {
+        name.append(userName);
+      } else {
+        name.append(",");
+        name.append(userName);
+      }
+
+      memberCount++;
     }
+
+    String roomName = name.toString();
 
     Room direct = new Room(
         room.roomId(),
@@ -151,7 +167,7 @@ public class ChatRepository {
         room.createdUserId(),
         true,
         true,
-        2);
+        memberCount);
 
     return direct;
   }
@@ -199,11 +215,49 @@ public class ChatRepository {
     List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
 
     ArrayList<Room> roomlist = new ArrayList<Room>();
+    StringBuilder name = new StringBuilder();
+    String roomId = "";
+    String roomIdSave = ""; // 取り出した部屋IDの１つ前のIDを保持
     for (Map<String, Object> map : resultList) {
-      String roomId = (String) map.get("ROOMID");
-      String roomName = (String) map.get("ROOMNAME");
-      roomlist.add(new Room(roomId, roomName));
+      roomId = (String) map.get("ROOMID");
+
+      // 取り出した部屋IDの１つ前のIDと一致するか、初めてこの処理を行うとき
+      if (roomId.equals(roomIdSave) || roomIdSave.isBlank()) {
+        String userName = (String) map.get("ROOMNAME");
+
+        // ダイレクトルームのルーム名
+        // 「（相手のユーザー名１）,（相手のユーザー名２）...」
+        if (name.isEmpty()) {
+          name.append(userName);
+        } else {
+          name.append(",");
+          name.append(userName);
+        }
+
+      } else {
+        // 取り出した部屋IDの１つ前のIDが異なる場合は、一度データを保存
+        String roomName = name.toString();
+        roomlist.add(new Room(roomIdSave, roomName));
+        name = new StringBuilder();
+
+        // 保存した上で、改めてルーム名を作成
+        String userName = (String) map.get("ROOMNAME");
+
+        if (name.isEmpty()) {
+          name.append(userName);
+        } else {
+          name.append(",");
+          name.append(userName);
+        }
+      }
+
+      roomIdSave = roomId;
+
     }
+
+    // ルーム名保存処理のあるelse句の処理を行わなかったため、またはelse句でルーム名を保存していない状態になるので、保存してからリストをリターン
+    String roomName = name.toString();
+    roomlist.add(new Room(roomIdSave, roomName));
 
     return roomlist;
   }
@@ -285,11 +339,19 @@ public class ChatRepository {
       params.put("userId", userId);
 
       List<Map<String, Object>> resultList = jdbc.queryForList(SQL_DIRECT, params);
-      String pair_id = "";
+      StringBuilder ids = new StringBuilder();
       for (Map<String, Object> map : resultList) {
-        pair_id = (String) map.get("userid");
+        String id = (String) map.get("userid");
+        if (ids.isEmpty()) {
+          ids.append(id);
+        } else {
+          ids.append(",");
+          ids.append(id);
+        }
+
       }
 
+      String pair_id = ids.toString();
       return pair_id;
     }
   }
@@ -326,19 +388,19 @@ public class ChatRepository {
   public List<ChatUnReaded> unReadedCount(String userId) {
     final String SQL = "SELECT J.ROOMID, COUNT(C.CHATLOGID) AS CNT FROM JOINROOM J LEFT JOIN CHATLOG C ON C.ROOMID = J.ROOMID AND C.DELETED = FALSE AND :userId = ANY(string_to_array(COALESCE(C.UNREADEDUSERID, ''), ',')) WHERE J.USERID = :userId GROUP BY J.ROOMID";
 
-      Map<String, Object> params = new HashMap<>();
-      params.put("userId", userId);
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
 
-      List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
 
-      List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
-      for (Map<String, Object> map : resultList) {
+    List<ChatUnReaded> chatUnReadedList = new ArrayList<>();
+    for (Map<String, Object> map : resultList) {
 
-        String roomId = (String) map.get("ROOMID");
-        int count = Integer.parseInt(String.valueOf(map.get("CNT")));
+      String roomId = (String) map.get("ROOMID");
+      int count = Integer.parseInt(String.valueOf(map.get("CNT")));
 
-        chatUnReadedList.add(new ChatUnReaded(userId, roomId, count));
-      }
+      chatUnReadedList.add(new ChatUnReaded(userId, roomId, count));
+    }
 
     return chatUnReadedList;
   }
@@ -376,15 +438,15 @@ public class ChatRepository {
    * @return 保存結果
    */
   public boolean deleteUnReaded(String roomId, String userId) {
-      // 未読フラグのあるユーザー一覧を更新
-      final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = array_to_string( array_remove(string_to_array(COALESCE(unreadeduserid, ''), ','), :userId), ',') WHERE roomid = :roomId AND :userId = ANY(string_to_array(COALESCE(unreadeduserid, ''), ','))";
+    // 未読フラグのあるユーザー一覧を更新
+    final String SQL_UPDATE = "UPDATE chatlog SET unreadeduserid = array_to_string( array_remove(string_to_array(COALESCE(unreadeduserid, ''), ','), :userId), ',') WHERE roomid = :roomId AND :userId = ANY(string_to_array(COALESCE(unreadeduserid, ''), ','))";
 
-      Map<String, Object> params_update = new HashMap<>();
-      params_update.put("roomId", roomId);
-      params_update.put("userId", userId);
-      jdbc.update(SQL_UPDATE, params_update);
-      return true;
-    }
+    Map<String, Object> params_update = new HashMap<>();
+    params_update.put("roomId", roomId);
+    params_update.put("userId", userId);
+    jdbc.update(SQL_UPDATE, params_update);
+    return true;
+  }
 
   /**
    * メッセージにスターを付ける
@@ -403,7 +465,7 @@ public class ChatRepository {
     StringBuilder ids = new StringBuilder();
 
     // 取り出したユーザーＩＤが空白でない場合
-    if (!userIds.isBlank() && !userIds.isEmpty()) {
+    if (!(userIds.isBlank() || userIds.isEmpty())) {
       ids.append(userIds);
       ids.append(",");
       ids.append(userId);
@@ -583,7 +645,7 @@ public class ChatRepository {
    * @return 検証結果（ユーザーID,チャットID,検証結果のデータセット・リスト形式）
    */
   public List<IsStared> staredCheck(String roomId, String userId) {
-    final String SQL = "SELECT chatlogid, stareduserid FROM chatlog WHERE roomid = :roomId";
+    final String SQL = "SELECT chatlogid, stareduserid FROM chatlog WHERE roomid = :roomId ORDER BY CREATED_AT ASC";
 
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
@@ -666,7 +728,7 @@ public class ChatRepository {
    * @return 更新された行数
    */
   public int deleteMessage(Integer chatLogId, String userId) {
-    final String SQL = "UPDATE chatlog SET deleted = TRUE WHERE chatlogid = :chatLogId AND userid = :userId AND deleted = FALSE";
+    final String SQL = "UPDATE chatlog SET deleted = TRUE, message = '' WHERE chatlogid = :chatLogId AND userid = :userId AND deleted = FALSE";
 
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);
@@ -685,7 +747,7 @@ public class ChatRepository {
    * @return 更新された行数
    */
   public int deleteMessageAsAdmin(Integer chatLogId) {
-    final String SQL = "UPDATE chatlog SET deleted = TRUE WHERE chatlogid = :chatLogId AND deleted = FALSE";
+    final String SQL = "UPDATE chatlog SET deleted = TRUE, message = '' WHERE chatlogid = :chatLogId AND deleted = FALSE";
 
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);
@@ -741,6 +803,7 @@ public class ChatRepository {
 
   /**
    * 指定されたルーム内の各チャットに対するリアクションの集計を取得する.
+   * 
    * @param roomId ルームID
    * @param userId ユーザーID
    * @return リアクションの集計情報
@@ -933,7 +996,7 @@ public class ChatRepository {
    * 「見たよ」をマークしていないユーザー一覧から、マークしたユーザーIDを削除
    *
    * @param chatLogId チャットID
-   * @param userId ユーザーID
+   * @param userId    ユーザーID
    *
    * @return 更新された行数
    */

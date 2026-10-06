@@ -106,9 +106,15 @@
                 </div>
 
                 <div class="log-box">
-                  <!-- スター機能のフォーム -->
+                  <!-- スター機能 -->
                   <div class="log-box-star">
-                    <form class="star-form" th:action="@{/main}" method="post">
+                    <!-- 1. スター送信専用のフォーム（星ボタンとパラメータだけを囲む） -->
+                    <form
+                      class="star-form"
+                      th:action="@{/main}"
+                      method="post"
+                      style="display: inline"
+                    >
                       <input
                         type="hidden"
                         class="star-roomId"
@@ -122,21 +128,34 @@
                         th:value="${chatLog.chatLogId}"
                       />
 
-                      <!-- スター状態によるThymeleaf分岐 -->
-                      <!-- <th:block th:if="${chatLog.starred}">
+                      <!-- スターの変化 -->
+                      <th:block th:if="${isStaredList[status.index].isStared}">
                         <input type="hidden" class="star-action" name="action" value="starDelete" />
-                        <button type="button" class="star-button" style="color: gold">★</button>
+                        <button
+                          type="submit"
+                          class="star-button"
+                          style="color: gold; background: none; border: none; cursor: pointer"
+                        >
+                          ★
+                        </button>
                       </th:block>
-                      <th:block th:unless="${chatLog.starred}">
+                      <th:block th:unless="${isStaredList[status.index].isStared}">
                         <input type="hidden" class="star-action" name="action" value="star" />
-                        <button type="button" class="star-button" style="color: black">☆</button>
-                      </th:block> -->
-
-                      <span th:text="${chatLog.userName}">#userName</span>
-                      <span class="log-time"
-                        >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
-                      >
+                        <button
+                          type="submit"
+                          class="star-button"
+                          style="color: black; background: none; border: none; cursor: pointer"
+                        >
+                          ☆
+                        </button>
+                      </th:block>
                     </form>
+
+                    <!-- 2. ユーザー名や日時はフォームの外側に配置（横並びにするため、formに inline スタイルを当てています） -->
+                    <span th:text="${chatLog.userName}">#userName</span>
+                    <span class="log-time"
+                      >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
+                    >
                   </div>
 
                   <!-- メッセージ-->

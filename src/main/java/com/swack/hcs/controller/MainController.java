@@ -1,6 +1,8 @@
 package com.swack.hcs.controller;
 
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.swack.hcs.bean.ChatLog;
-import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
 import com.swack.hcs.bean.Room;
@@ -22,6 +23,7 @@ import com.swack.hcs.service.RoomService;
 import com.swack.hcs.util.AppConstants;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
+
 
 /**
  * メインコントローラ.
@@ -65,6 +67,7 @@ public class MainController implements Loggable {
     // 新規ユーザーが初めてメイン画面にアクセスしたとき、どのルームにも入っていないので、初期ルームのeveryoneへ自動的に参加
     boolean unJoinedCheck = roomService.isAllRoomsUnJoined(user.userId());
     if (unJoinedCheck) {
+      roomId = "R0000";
       roomService.joinPublicRoom(roomId, user.userId());
     }
 
@@ -72,7 +75,7 @@ public class MainController implements Loggable {
     List<Room> roomList = chatService.getRoomList(user.userId());
     List<Room> directList = chatService.getDirectList(user.userId());
     List<ChatLog> chatLogList = chatService.getChatlogList(user.userId(), roomId);
-    List<ChatUnReaded> chatUnReadedList = chatService.unReadedCount(user.userId());
+    Map<String, Integer> unReadedMap = chatService.getUnReadedMap(user.userId());
     List<IsStared> isStaredList = chatService.staredCheck(roomId, user.userId());
     List<LookOrReadedButton> lookOrReadedButtonList = chatService.isMyChat(roomId, user.userId());
 
@@ -82,7 +85,7 @@ public class MainController implements Loggable {
     model.addAttribute("directList", directList);
     model.addAttribute("chatLogList", chatLogList);
     model.addAttribute("reactionMap", chatService.getReactionMap(roomId, user.userId()));
-    model.addAttribute("chatUnReadedList", chatUnReadedList);
+    model.addAttribute("unReadedMap", unReadedMap);
     model.addAttribute("isStaredList", isStaredList);
     model.addAttribute("lookOrReadedButtonList", lookOrReadedButtonList);
     return "main";
@@ -165,13 +168,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ編集
    *
-   * @param chatLogId
-   * @param message
-   * @param roomId
+   * @param chatLogId チャットID
+   * @param message メッセージ
+   * @param roomId 部屋ID
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
-
   @PostMapping(value = "/main", params = "action=edit")
   public String editMessage(
       @RequestParam(name = "chatLogId") int chatLogId,
@@ -195,12 +197,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ削除
    *
-   * @param chatLogId
-   * @param roomId
+   * @param chatLogId チャットID
+   * @param roomId 部屋ID
    * @param redirectAttributes
-   * @param model
-   * @param userId
-   * @param isAdmin
+   * @param model モデル
+   * @param userId ユーザーID
+   * @param isAdmin 管理者かどうかのフラグ
    * @return メッセージ削除後のメイン画面
    */
   @PostMapping(value = "/main", params = "action=delete")
@@ -220,6 +222,16 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  /**
+   * リアクション更新
+   *
+   * @param chatLogId チャットId
+   * @param roomId 部屋ID
+   * @param reactionType リアクションの種類
+   * @param redirectAttributes
+   *
+   * @return リアクション更新後のメイン画面
+   */
   @PostMapping(value = "/main", params = "action=react")
   public String react(@RequestParam(name = "chatLogId") Integer chatLogId,
       @RequestParam(name = "roomId") String roomId,
@@ -236,6 +248,19 @@ public class MainController implements Loggable {
       redirectAttributes.addFlashAttribute("errorMessage", "リアクションの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;
     }
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  /**
+   * メッセージを既読にする
+   *
+   * @param roomId 部屋ID
+   * @return メイン画面
+   */
+  @PostMapping("/read")
+  public String postRead (@RequestParam(name = "roomId") String roomId) {
+    String userId = loginService.getLoginedUserId();
+    chatService.deleteUnReaded(roomId, userId);
     return "redirect:/?roomId=" + roomId;
   }
 

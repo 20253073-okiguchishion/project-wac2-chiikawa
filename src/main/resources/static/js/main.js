@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- スター機能（Fetch APIによるページ遷移なしの非同期通信） ---
+  //スター機能
   const starForms = document.querySelectorAll(".log-box-star");
 
   starForms.forEach((star) => {
@@ -93,34 +93,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const starForm = star.querySelector(".star-form");
     const starAction = star.querySelector(".star-action");
 
-    if (!starButton || !starForm || !starAction) return;
-
-    starButton.addEventListener("click", async () => {
-      const formData = new FormData(starForm);
-
-      try {
-        // 非同期でリクエストを送信
-        const response = await fetch(starForm.action, {
-          method: "POST",
-          body: formData,
-        });
-
-        if (!response.ok) throw new Error("通信に失敗しました。");
-
-        // サーバー側の処理完了後、画面の表示を反転させる
-        if (starAction.value === "star") {
-          starAction.value = "starDelete";
-          starButton.textContent = "★";
-          starButton.style.color = "gold";
-        } else {
-          starAction.value = "star";
-          starButton.textContent = "☆";
-          starButton.style.color = "black";
-        }
-      } catch (error) {
-        console.error("Error:", error);
-        alert("スターの状態更新に失敗しました。");
-      }
+    starButton.addEventListener("click", () => {
+      // if (starAction.value === "star") {
+      //   starButton.textContent = "★";
+      //   starButton.style.color = "gold";
+      //   starForm.submit();
+      //   starAction.value = "starDelete";
+      // } else {
+      //   starButton.textContent = "☆";
+      //   starButton.style.color = "black";
+      //   starForm.submit();
+      //   starAction.value = "star";
+      // }
+      //starForm.submit(); // フォームを送信してサーバー側で処理
     });
   });
 });

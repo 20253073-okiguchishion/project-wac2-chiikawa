@@ -258,4 +258,20 @@ public class ChatService {
   public Map<Integer, List<ReactionSummary>> getReactionMap(String roomId, String userId) {
     return chatRepository.getReactionMap(roomId, userId);
   }
+
+  /**
+   * ユーザーごと、ルームごとの未読のメッセージ数をカウントし、マップ形式で返す
+   *
+   * @param userId ユーザーID
+   *
+   * @return ルームIDをキー、未読メッセージ数を値とするマップ
+   */
+  public Map<String, Integer> getUnReadedMap(String userId) {
+    List<ChatUnReaded> chatUnReadedList = chatRepository.unReadedCount(userId);
+    Map<String, Integer> unReadedMap = new java.util.HashMap<>();
+    for (ChatUnReaded chatUnReaded : chatUnReadedList) {
+      unReadedMap.put(chatUnReaded.roomId(), chatUnReaded.unReadCount());
+    }
+    return unReadedMap;
+  }
 }

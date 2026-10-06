@@ -184,29 +184,73 @@ window.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".reaction-btn").forEach((button) => {
+    const form = button.closest("form");
+    const chatLogId = form.querySelector('input[name="chatLogId"]').value;
+    const userId = form.querySelector('input[name="currentUserId"]').value;
+    const reactionKey = button.value; // 'thumbsup' などの英語キーが取得されます
+    const span = button.querySelector("span");
+
+    // ユーザーID、チャットID、英語キーを組み合わせて別アカウントと完全に分離
+    const storageKey = `reaction_${userId}_${chatLogId}_${reactionKey}`;
+    const savedState = localStorage.getItem(storageKey);
+
+    if (savedState) {
+      const data = JSON.parse(savedState);
+      button.setAttribute("data-user-reacted", data.isReacted ? "true" : "false");
+      span.textContent = data.count;
+      if (data.isReacted) {
+        button.classList.add("active");
+      }
+    } else {
+      button.setAttribute("data-user-reacted", "false");
+      button.classList.remove("active");
+      span.textContent = "0";
+    }
+  });
+});
+
 document.querySelectorAll(".reaction-btn").forEach((button) => {
-  button.addEventListener("click", function () {
+  button.addEventListener("click", function (e) {
+    e.preventDefault(); // 画面白紙化バグ・リロードの動きを完全に阻止
+
     const btn = this;
     const form = btn.closest("form");
     const span = btn.querySelector("span");
-    // 現在のカウント数を取得
-    let currentCount = parseInt(span.textContent, 10) || 0;
-    // 現在自分が押している状態かどうかを判定
-    const isReacted = btn.getAttribute("reacted") === "true";
+    const chatLogId = form.querySelector('input[name="chatLogId"]').value;
+    const userId = form.querySelector('input[name="currentUserId"]').value;
+    const reactionKey = btn.value; // 'thumbsup' などの英語キー
+
+    let currentCount = parseInt(span.textContent) || 0;
+    const isReacted = btn.getAttribute("data-user-reacted") === "true";
+
     if (isReacted) {
-      // 既に押していたなら：カウントをマイナスし、未選択状態にする
       currentCount = Math.max(0, currentCount - 1);
-      btn.setAttribute("reacted", "false");
+      btn.setAttribute("data-user-reacted", "false");
       btn.classList.remove("active");
     } else {
-      // まだ押していなかったなら：カウントをプラスし、選択状態にする
       currentCount += 1;
-      btn.setAttribute("reacted", "true");
+      btn.setAttribute("data-user-reacted", "true");
       btn.classList.add("active");
     }
     span.textContent = currentCount;
+
+    // 2. ユーザー別、キー文字列別でローカルストレージに記憶（リロード対策）
+    const storageKey = `reaction_${userId}_${chatLogId}_${reactionKey}`;
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        isReacted: !isReacted,
+        count: currentCount,
+      })
+    );
+
+    // 3. バックエンドへ非同期送信
     const formData = new FormData(form);
-    formData.append("reactionType", btn.value);
+    // サーバーが受け付ける英語の文字列（thumbsupなど）を正確に追加
+    formData.append("reactionType", reactionKey);
+
     fetch(form.action, {
       method: "POST",
       body: formData,

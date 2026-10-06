@@ -205,15 +205,25 @@
                   </div>
                 </div>
               </div>
-              <form class="reaction-buttonList" th:action="@{/main(action='react')}" method="post">
-                <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
-                <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
-                <div class="reaction-button">
-                  <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="👍">👍<span>1</span></button>
-                  <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="❤️">❤️<span>2</span></button>
-                  <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="😂">😂<span>3</span></button>
-                </div>
-              </form>
+<form class="reaction-buttonList" th:action="@{/main(action='react')}" method="post">
+  <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
+  <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+
+  <!-- 現在ログインしているユーザーIDをJavaScriptに渡すための隠しフィールド -->
+  <input type="hidden" name="currentUserId" th:value="${#authentication != null ? #authentication.name : 'guest'}" />
+
+  <div class="reaction-button">
+    <!-- value をサーバー仕様の英語キー文字列に変更します -->
+    <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="thumbsup">👍<span>0</span></button>
+    <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="heart">❤️<span>0</span></button>
+    <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="pray">🙏<span>0</span></button>
+    <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="check">🎉<span>0</span></button> <!-- 🎉の指定キーに調整してください -->
+    <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="smile">😂<span>0</span></button>
+    <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="eyes">😱<span>0</span></button>
+  </div>
+</form>
+
+
             </div>
           </div>
           <!--contents-main -->

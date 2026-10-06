@@ -138,7 +138,7 @@ public class MainController implements Loggable {
     List<Room> directList = chatService.getDirectList(user.userId());
 
     if (staredChatLogList.size() == 0) {
-      model.addAttribute("errorMessage", "スターがついたメッセージがありません。");
+      model.addAttribute("errorMessage", "スター付きメッセージがありません。");
     } else {
       model.addAttribute("staredChatLogList", staredChatLogList);
     }

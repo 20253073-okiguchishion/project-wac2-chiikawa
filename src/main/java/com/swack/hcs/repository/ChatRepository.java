@@ -215,18 +215,18 @@ public class ChatRepository {
     List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
 
     ArrayList<Room> roomlist = new ArrayList<Room>();
+    StringBuilder name = new StringBuilder();
+    String roomId = "";
+    String roomIdSave = ""; // 取り出した部屋IDの１つ前のIDを保持
     for (Map<String, Object> map : resultList) {
-      String roomId = (String) map.get("ROOMID");
-      String roomIdSave = "";
+      roomId = (String) map.get("ROOMID");
 
-      // （余分な処理防止）取り出したルームIDの１つ前のIDと一致していたら、ループを抜ける
-      if (roomId.equals(roomIdSave)) {
-        break;
-      }
-
-      StringBuilder name = new StringBuilder();
-      for (int i = 0; i < resultList.size(); i++) {
+      // 取り出した部屋IDの１つ前のIDと一致するか、初めてこの処理を行うとき
+      if (roomId.equals(roomIdSave) || roomIdSave.isBlank()) {
         String userName = (String) map.get("ROOMNAME");
+
+        // ダイレクトルームのルーム名
+        // 「（相手のユーザー名１）,（相手のユーザー名２）...」
         if (name.isEmpty()) {
           name.append(userName);
         } else {
@@ -234,12 +234,30 @@ public class ChatRepository {
           name.append(userName);
         }
 
+      } else {
+        // 取り出した部屋IDの１つ前のIDが異なる場合は、一度データを保存
+        String roomName = name.toString();
+        roomlist.add(new Room(roomIdSave, roomName));
+        name = new StringBuilder();
+
+        // 保存した上で、改めてルーム名を作成
+        String userName = (String) map.get("ROOMNAME");
+
+        if (name.isEmpty()) {
+          name.append(userName);
+        } else {
+          name.append(",");
+          name.append(userName);
+        }
       }
 
-      String roomName = name.toString();
-      roomlist.add(new Room(roomId, roomName));
       roomIdSave = roomId;
+
     }
+
+    // ルーム名保存処理のあるelse句の処理を行わなかったため、またはelse句でルーム名を保存していない状態になるので、保存してからリストをリターン
+    String roomName = name.toString();
+    roomlist.add(new Room(roomIdSave, roomName));
 
     return roomlist;
   }

@@ -710,7 +710,7 @@ public class ChatRepository {
    * @return 更新された行数
    */
   public int deleteMessage(Integer chatLogId, String userId) {
-    final String SQL = "UPDATE chatlog SET deleted = TRUE WHERE chatlogid = :chatLogId AND userid = :userId AND deleted = FALSE";
+    final String SQL = "UPDATE chatlog SET deleted = TRUE, message = '' WHERE chatlogid = :chatLogId AND userid = :userId AND deleted = FALSE";
 
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);
@@ -729,7 +729,7 @@ public class ChatRepository {
    * @return 更新された行数
    */
   public int deleteMessageAsAdmin(Integer chatLogId) {
-    final String SQL = "UPDATE chatlog SET deleted = TRUE WHERE chatlogid = :chatLogId AND deleted = FALSE";
+    final String SQL = "UPDATE chatlog SET deleted = TRUE, message = '' WHERE chatlogid = :chatLogId AND deleted = FALSE";
 
     Map<String, Object> params = new HashMap<>();
     params.put("chatLogId", chatLogId);

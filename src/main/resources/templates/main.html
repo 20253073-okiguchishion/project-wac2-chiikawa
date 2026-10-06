@@ -225,47 +225,41 @@
                   </div>
                 </div>
               </div>
-              <form class="reaction-buttonList" th:action="@{/main(action='react')}" method="post">
+              <form class="reaction-buttonList" th:action="@{/main(action='react')}" method="post"
+                    th:with="reactions=${reactionMap[chatLog.chatLogId]}">
                 <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                 <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                 <div class="reaction-button">
-                  <!-- value をサーバー仕様の英語キー文字列に変更します -->
-                  <!-- 1. thumbsup (👍) -->
                   <button type="button" class="reaction-btn" name="reactionType" value="thumbsup"
                           th:with="r=${reactions?.?[reactionType == 'thumbsup']}"
                           th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                           th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
                     👍<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <!-- 2. heart (❤️) -->
                   <button type="button" class="reaction-btn" name="reactionType" value="heart"
                           th:with="r=${reactions?.?[reactionType == 'heart']}"
                           th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                           th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
                     ❤️<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <!-- 3. pray (🙏) -->
                   <button type="button" class="reaction-btn" name="reactionType" value="pray"
                           th:with="r=${reactions?.?[reactionType == 'pray']}"
                           th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                           th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
                     🙏<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <!-- 4. check (🎉) -->
                   <button type="button" class="reaction-btn" name="reactionType" value="check"
                           th:with="r=${reactions?.?[reactionType == 'check']}"
                           th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                           th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
                     🎉<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <!-- 5. smile (😂) -->
                   <button type="button" class="reaction-btn" name="reactionType" value="smile"
                           th:with="r=${reactions?.?[reactionType == 'smile']}"
                           th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                           th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
                     😂<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <!-- 6. eyes (😱) -->
                   <button type="button" class="reaction-btn" name="reactionType" value="eyes"
                           th:with="r=${reactions?.?[reactionType == 'eyes']}"
                           th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"

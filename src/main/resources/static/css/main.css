@@ -293,16 +293,6 @@
   display: none;
 }
 
-/* .star-button {
-  background: none;
-  border: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-weight: bold;
-  color: black;
-  display: inline;
-} */
-
 .reaction-buttonList {
   display: flex;
   padding-left: 50px;
@@ -331,4 +321,18 @@
 .reaction-btn.active {
   background-color: #3943ffab;
   font-weight: bold;
+}
+
+.btn--yellow,
+a.btn--yellow {
+  text-align: center;
+  color: #fff;
+  background-color: #ebe700;
+}
+
+.btn--ora:hover,
+a.btn--orange:hover {
+  text-align: center;
+  color: #fff;
+  background: #f5f100;
 }

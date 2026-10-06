@@ -78,6 +78,7 @@
               <br />
             </div>
           </details>
+          <a href="staredShow" class="staredList btn btn--yellow">スターメッセージ一覧</a>
         </div>
         <!--left -->
         <div class="contents">
@@ -228,9 +229,33 @@
                 <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                 <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                 <div class="reaction-button">
-                  <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="👍">👍<span>1</span></button>
-                  <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="❤️">❤️<span>2</span></button>
-                  <button type="button" class="reaction-btn" data-user-reacted="false" name="reactionType" value="😂">😂<span>3</span></button>
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    data-user-reacted="false"
+                    name="reactionType"
+                    value="👍"
+                  >
+                    👍<span>1</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    data-user-reacted="false"
+                    name="reactionType"
+                    value="❤️"
+                  >
+                    ❤️<span>2</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    data-user-reacted="false"
+                    name="reactionType"
+                    value="😂"
+                  >
+                    😂<span>3</span>
+                  </button>
                 </div>
               </form>
             </div>

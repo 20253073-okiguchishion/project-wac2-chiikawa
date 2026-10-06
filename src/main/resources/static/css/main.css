@@ -329,9 +329,13 @@
 /* 虹ボタン */
 .btn-rainbow{animation: rainbow 1s infinite alternate;}
 
-@keyframes rainbow{
-  0%{background: #ff08de;}
-  33%{background: #eeff00;}
-  66%{background: #00f3fb;}
-  100%{background: #1404bd;}
+@keyframes rainbow {
+  0%   { background-color: #FF0000; } /* 赤 */
+  14%  { background-color: #FF7F00; } /* 橙 */
+  28%  { background-color: #FFFF00; } /* 黄 */
+  42%  { background-color: #00FF00; } /* 緑 */
+  56%  { background-color: #0000FF; } /* 青 */
+  70%  { background-color: #4B0082; } /* 藍 */
+  84%  { background-color: #9400D3; } /* 紫 */
+  100% { background-color: #FF0000; } /* 赤 */
 }

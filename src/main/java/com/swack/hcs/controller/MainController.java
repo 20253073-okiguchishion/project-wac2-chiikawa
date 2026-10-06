@@ -67,6 +67,7 @@ public class MainController implements Loggable {
     // 新規ユーザーが初めてメイン画面にアクセスしたとき、どのルームにも入っていないので、初期ルームのeveryoneへ自動的に参加
     boolean unJoinedCheck = roomService.isAllRoomsUnJoined(user.userId());
     if (unJoinedCheck) {
+      roomId = "R0000";
       roomService.joinPublicRoom(roomId, user.userId());
     }
 

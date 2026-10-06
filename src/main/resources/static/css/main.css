@@ -269,16 +269,6 @@
   display: none;
 }
 
-/* .star-button {
-  background: none;
-  border: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-weight: bold;
-  color: black;
-  display: inline;
-} */
-
 .reaction-buttonList {
   display: flex;
   padding-left: 50px;
@@ -315,15 +305,28 @@
 
 /* 自分がリアクション済みのボタンのスタイル */
 .reaction-btn.active {
-  background-color: #ABE1FA;
+  background-color: #abe1fa;
   font-weight: bold;
+}
+
+.btn--yellow,
+a.btn--yellow {
+  text-align: center;
+  color: #fff;
+  background-color: #ebe700;
+}
+
+.btn--ora:hover,
+a.btn--orange:hover {
+  text-align: center;
+  color: #fff;
+  background: #f5f100;
 }
 
 /* 🌟 ボタンを押した瞬間（アクティブ状態）に、ほんの少し小さくする */
 .reaction-btn:active {
   transform: scale(0.95);
   animation: rainbow 1s infinite alternate;
-
 }
 
 /* 虹ボタン */

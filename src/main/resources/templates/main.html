@@ -228,33 +228,63 @@
               <form class="reaction-buttonList" th:action="@{/main(action='react')}" method="post">
                 <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                 <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
+
                 <div class="reaction-button">
+                  <!-- value をサーバー仕様の英語キー文字列に変更します -->
                   <button
                     type="button"
                     class="reaction-btn"
                     data-user-reacted="false"
                     name="reactionType"
-                    value="👍"
+                    value="thumbsup"
                   >
-                    👍<span>1</span>
+                    👍<span>0</span>
                   </button>
                   <button
                     type="button"
                     class="reaction-btn"
                     data-user-reacted="false"
                     name="reactionType"
-                    value="❤️"
+                    value="heart"
                   >
-                    ❤️<span>2</span>
+                    ❤️<span>0</span>
                   </button>
                   <button
                     type="button"
                     class="reaction-btn"
                     data-user-reacted="false"
                     name="reactionType"
-                    value="😂"
+                    value="pray"
                   >
-                    😂<span>3</span>
+                    🙏<span>0</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    data-user-reacted="false"
+                    name="reactionType"
+                    value="check"
+                  >
+                    🎉<span>0</span>
+                  </button>
+                  <!-- 🎉の指定キーに調整してください -->
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    data-user-reacted="false"
+                    name="reactionType"
+                    value="smile"
+                  >
+                    😂<span>0</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    data-user-reacted="false"
+                    name="reactionType"
+                    value="eyes"
+                  >
+                    😱<span>0</span>
                   </button>
                 </div>
               </form>

@@ -196,30 +196,6 @@
   width: 56px; /* 送信ボタンの幅を50pxに設定 */
 }
 
-/* 紫ボタン　*/
-.btn-purple {
-  color: #fff;
-  background-color: #6f42c1;
-  border-color: #5123a4;
-}
-.btn-purple:hover {
-  color: #fff;
-  background-color: #5123a4;
-  border-color: #5123a4;
-}
-.btn-purple:not(:disabled):not(.disabled):active,
-.btn-purple:focus {
-  color: #fff;
-  background-color: #5123a4;
-  border-color: #5123a4;
-}
-.btn:focus-visible {
-  color: #fff;
-  background-color: #5123a4;
-  border-color: #5123a4;
-  outline: 0;
-  box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.5);
-}
 /* ボタンデザイン */
 .btn-pop {
   position: relative;
@@ -317,9 +293,19 @@
   margin-right: 5px; /* ログアウトボタンとの間の隙間 */
 }
 
+.reaction-btn {
+  position: relative; /* 相対位置に設定 */
+  border-radius: 100px; /*角の丸み*/
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px !important;
+  border: solid 1px #7d7d7d !important;
+}
+
 /* 自分がリアクション済みのボタンのスタイル */
 .reaction-btn.active {
-  background-color: #3943ffab;
+  background-color: #ABE1FA;
   font-weight: bold;
 }
 
@@ -335,4 +321,19 @@ a.btn--orange:hover {
   text-align: center;
   color: #fff;
   background: #f5f100;
+/* 🌟 ボタンを押した瞬間（アクティブ状態）に、ほんの少し小さくする */
+.reaction-btn:active {
+  transform: scale(0.95);
+  animation: rainbow 1s infinite alternate;
+
+}
+
+/* 虹ボタン */
+.btn-rainbow{animation: rainbow 1s infinite alternate;}
+
+@keyframes rainbow{
+  0%{background: #ff08de;}
+  33%{background: #eeff00;}
+  66%{background: #00f3fb;}
+  100%{background: #1404bd;}
 }

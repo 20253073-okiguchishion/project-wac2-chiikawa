@@ -530,7 +530,7 @@ public class ChatRepository {
    */
   public List<StaredChatLog> getStaredMessages(String userId) {
     // だれかがスターを付けたメッセージをすべて取得
-    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID, C.DELETED FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
+    final String SQL = "SELECT CHATLOGID, U.USERID AS USERID, U.USERNAME AS USERNAME, U.USERIMGPATH AS USERIMGPATH, MESSAGE, CREATED_AT, C.STAREDUSERID AS STAREDUSERID, C.DELETED AS DELETED FROM CHATLOG C JOIN USERS U ON C.USERID = U.USERID WHERE C.STAREDUSERID <> '' ORDER BY CREATED_AT ASC";
 
     List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
 
@@ -803,7 +803,7 @@ public class ChatRepository {
 
   /**
    * 指定されたルーム内の各チャットに対するリアクションの集計を取得する.
-   * 
+   *
    * @param roomId ルームID
    * @param userId ユーザーID
    * @return リアクションの集計情報

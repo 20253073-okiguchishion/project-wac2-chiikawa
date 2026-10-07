@@ -95,7 +95,7 @@
               <button id="deleteSend" class="btn btn-primary" name="action" value="delete" >ユーザーを強制退会する</button>
             </div>
           </form>
-          <form>
+          <form method="post" th:action="@{/admin}">
             <h4>ユーザーロック解除</h4>
               <label class="fw-bolder">ユーザーロックを解除するユーザー</label>
               <br />

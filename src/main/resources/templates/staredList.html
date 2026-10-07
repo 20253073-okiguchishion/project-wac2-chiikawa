@@ -78,13 +78,17 @@
               <br />
             </div>
           </details>
-          <div class="btn-center">
-            <a href="staredShow" class="btn-pop btn-yellow" disabled>スターメッセージ一覧</a>
+            <div class="btn-center">
+              <button type="button" class="btn-star" onclick="location.href='staredShow'" disabled>
+                スターメッセージ一覧
+              </button>
+            </div>
+            <div class="btn-center" th:if="${user.role == 'ADMIN'}">
+              <button type="button" class="btn-star" onclick="location.href='admin'">
+                管理者画面
+              </button>
+            </div>
           </div>
-          <div class="btn-center">
-            <a href="admin" class="btn-pop btn-danger" th:if="${user.role == 'ADMIN' }">管理者画面</a>
-          </div>
-        </div>
         <!--left -->
         <div class="contents">
           <h2>

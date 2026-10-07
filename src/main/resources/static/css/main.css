@@ -215,16 +215,15 @@
   font-weight: 500;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-
-  &:hover {
+}
+.btn-pop:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
   }
 
-  &:active {
+.btn-pop:active {
     transform: translateY(-1px);
   }
-}
 .btn-pop-important {
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #ffd876 100%);
   color: white;
@@ -243,6 +242,42 @@
 .btn-pop-important:active {
   transform: translateY(-1px);
 }
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-star {
+  background: linear-gradient(270deg, #A78BFA, #EC4899, #A78BFA);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  padding: 0.25em 0.5em;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.btn-star:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+  animation: gradientMove 4s ease infinite;
+}
+
+.btn-star:active {
+  transform: translateY(-1px);
+}
+
 /* ローディング画面のスタイル */
 .hidden {
   display: none;
@@ -351,6 +386,7 @@
 .btn-center {
   text-align: center;
   padding-bottom: 10px;
+  padding-top: 10px;
 }
 .btn-yellow {
   margin-top: 10px;
@@ -369,7 +405,7 @@
 /* ボタンアニメーション*/
 .reaction-btn:active {
   transform: scale(0.92) !important;
-  animation: rainbow 1s infinite alternate;
+  animation: rainbow-ult 1s infinite alternate;
 }
 .reaction-btn:hover {
   transform: scale(1.1);
@@ -408,6 +444,102 @@
   } /* 赤 */
 }
 
+/*超虹*/
+@keyframes rainbow-neon {
+  0% { /* 赤 */
+    box-shadow:
+      0 0 20px #ff0000, 0 0 40px #ff7f00, 0 0 60px #ffff00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  14% { /* 橙 */
+    box-shadow:
+      0 0 20px #ff7f00, 0 0 40px #ffff00, 0 0 60px #00ff00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  28% { /* 黄 */
+    box-shadow:
+      0 0 20px #ffff00, 0 0 40px #00ff00, 0 0 60px #0000ff,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  42% { /* 緑 */
+    box-shadow:
+      0 0 20px #00ff00, 0 0 40px #0000ff, 0 0 60px #4b0082,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  56% { /* 青 */
+    box-shadow:
+      0 0 20px #0000ff, 0 0 40px #4b0082, 0 0 60px#9400d3,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  70% { /* 藍 */
+    box-shadow:
+      0 0 20px #4b0082, 0 0 40px #9400d3, 0 0 60px #4b0082,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  84% {/* 紫 */
+    box-shadow:
+      0 0 20px #9400d3, 0 0 40px #ff0000, 0 0 60px #ff7f00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  100% { /* 赤 */
+    box-shadow:
+      0 0 20px #ff0000, 0 0 40px #ff7f00, 0 0 60px #ffff00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+}
+/*極虹*/
+@keyframes rainbow-ult {
+  0% { /* 赤 */
+    background-color: #ff0000;
+    box-shadow:
+      0 0 20px #ff0000, 0 0 40px #ff7f00, 0 0 60px #ffff00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  14% { /* 橙 */
+    background-color: #ff7f00;
+    box-shadow:
+      0 0 20px #ff7f00, 0 0 40px #ffff00, 0 0 60px #00ff00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  28% { /* 黄 */
+    background-color: #ffff00;
+    box-shadow:
+      0 0 20px #ffff00, 0 0 40px #00ff00, 0 0 60px #0000ff,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  42% { /* 緑 */
+    background-color: #00ff00;
+    box-shadow:
+      0 0 20px #00ff00, 0 0 40px #0000ff, 0 0 60px #4b0082,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  56% { /* 青 */
+    background-color: #0000ff;
+    box-shadow:
+      0 0 20px #0000ff, 0 0 40px #4b0082, 0 0 60px #9400d3,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  70% { /* 藍 */
+    background-color: #4b0082;
+    box-shadow:
+      0 0 20px #4b0082, 0 0 40px #9400d3, 0 0 60px #4b0082,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  84% {/* 紫 */
+    background-color: #9400d3;
+    box-shadow:
+      0 0 20px #9400d3, 0 0 40px #ff0000, 0 0 60px #ff7f00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  100% { /* 赤 */
+    background-color: #ff0000;
+    box-shadow:
+      0 0 20px #ff0000, 0 0 40px #ff7f00, 0 0 60px #ffff00,
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+}
+
+
 .list-name.active {
   background-color: #ffffffa9;
   color: #5b73e6;
@@ -419,4 +551,5 @@
 
 .list-name {
   margin-top: 5px;
+  margin-bottom: 5px;
 }

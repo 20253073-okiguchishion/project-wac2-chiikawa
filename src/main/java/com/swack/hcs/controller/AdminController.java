@@ -107,9 +107,9 @@ public class AdminController {
     boolean result = userService.admin_user_delete(userIds);
 
     if (!result) {
-      model.addAttribute("errorMsg", "delete failed");
+      model.addAttribute("errorMsg", "ユーザーを強制退会できませんでした。");
     } else {
-      model.addAttribute("message", "deleted");
+      model.addAttribute("message", "正常に削除されました。");
     }
 
     return "admin";
@@ -148,9 +148,9 @@ public class AdminController {
     boolean result = userService.accountUnlock(userIds);
 
     if (!result) {
-      model.addAttribute("errorMsg", "unlock failed");
+      model.addAttribute("errorMsg", "ユーザーのロックを解除できませんでした。");
     } else {
-      model.addAttribute("message", "unlocked");
+      model.addAttribute("message", "正常にロックが解除されました。");
     }
 
     return "admin";

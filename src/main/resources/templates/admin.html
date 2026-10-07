@@ -27,7 +27,7 @@
     />
 
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}" />
-    <link rel="stylesheet" href="../static/css/createroom.css" th:href="@{/css/createroom.css}" />
+    <link rel="stylesheet" href="../static/css/admin.css" th:href="@{/css/admin.css}" />
   </head>
 
   <body>
@@ -35,13 +35,15 @@
       <div class="card">
         <h2 id="pageTitle" class="fw-bold">管理者画面</h2>
         <p>管理者機能を使用して、システムの設定やユーザー管理を行うことができます。</p>
+        <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
+        <p class="bg-success text-light" th:text="${message}">#message</p>
         <form method="post" th:action="@{/admin}">
           <!-- ユーザー強制退会 -->
             <div class="form-group">
               <h4>ユーザー強制退会</h4>
               <label class="fw-bolder">強制退会するユーザー</label>
               <br />
-              <select id="list" name="userIds" multiple="multiple">
+              <select id="deleteUserList" name="userIds" multiple="multiple">
                 <option
                   th:each="user : ${users}"
                   th:text="${user.userName}"
@@ -88,14 +90,14 @@
                   </div>
                 </div>
               </div>
-              <button id="send" class="btn btn-secondary" name="action" value="delete">ユーザーを強制退会する</button>
+              <button id="deleteSend" class="btn btn-primary" name="action" value="delete" >ユーザーを強制退会する</button>
             </div>
           </form>
           <form>
             <h4>ユーザーロック解除</h4>
               <label class="fw-bolder">ユーザーロックを解除するユーザー</label>
               <br />
-              <select id="list" name="unlockUserIds" multiple="multiple">
+              <select id="lockUserList" name="unlockUserIds" multiple="multiple">
                 <option
                   th:each="lockedUser : ${nowLockedUsers}"
                   th:text="${lockedUser.userName}"
@@ -141,7 +143,7 @@
                   </div>
                 </div>
               </div>
-              <button id="send" class="btn btn-secondary" name="action" value="unlock">ユーザーのロックを解除する</button>
+              <button id="unlockSend" class="btn btn-primary" name="action" value="unlock" >ユーザーのロックを解除する</button>
             </div>
           </form>
         </div>
@@ -156,6 +158,6 @@
       crossorigin="anonymous"
     ></script>
 
-    <script src="../static/js/createroom.js" th:src="@{/js/createroom.js}"></script>
+    <script src="../static/js/admin.js" th:src="@{/js/admin.js}"></script>
   </body>
 </html>

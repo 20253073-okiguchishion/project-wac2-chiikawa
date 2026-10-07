@@ -1,7 +1,7 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  //  共通要素取得
+  //  要素取得
   const elSendButton = document.getElementById("send");
   const elMessage = document.getElementById("message");
   const elMessageForm = document.getElementById("messageForm");

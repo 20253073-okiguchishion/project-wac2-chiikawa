@@ -22,6 +22,8 @@ import com.swack.hcs.service.RoomService;
 import com.swack.hcs.util.AppConstants;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 /**
  * メインコントローラ.
@@ -170,13 +172,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ編集
    *
-   * @param chatLogId
-   * @param message
-   * @param roomId
+   * @param chatLogId チャットID
+   * @param message メッセージ
+   * @param roomId 部屋ID
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
-
   @PostMapping(value = "/main", params = "action=edit")
   public String editMessage(
       @RequestParam(name = "chatLogId") int chatLogId,
@@ -200,12 +201,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ削除
    *
-   * @param chatLogId
-   * @param roomId
+   * @param chatLogId チャットID
+   * @param roomId 部屋ID
    * @param redirectAttributes
-   * @param model
-   * @param userId
-   * @param isAdmin
+   * @param model モデル
+   * @param userId ユーザーID
+   * @param isAdmin 管理者かどうかのフラグ
    * @return メッセージ削除後のメイン画面
    */
   @PostMapping(value = "/main", params = "action=delete")
@@ -225,6 +226,16 @@ public class MainController implements Loggable {
     return "redirect:/?roomId=" + roomId;
   }
 
+  /**
+   * リアクション更新
+   *
+   * @param chatLogId チャットID
+   * @param roomId 部屋ID
+   * @param reactionType リアクションの種類
+   * @param redirectAttributes
+   *
+   * @return リアクション更新後のメイン画面
+   */
   @PostMapping(value = "/main", params = "action=react")
   public String react(@RequestParam(name = "chatLogId") Integer chatLogId,
       @RequestParam(name = "roomId") String roomId,
@@ -241,6 +252,24 @@ public class MainController implements Loggable {
       redirectAttributes.addFlashAttribute("errorMessage", "リアクションの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;
     }
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  /**
+   * 指定されたメッセージの「見れよ」フラグをON (lookme を true に変更)
+   * このとき、同一ルーム内で「見れよ」したユーザー以外のすべてのメンバーにメッセージの確認義務が発生します。
+   *
+   * @param roomId 部屋ID
+   * @param chatLogId チャットログID
+   *
+   * @return 「見れよ」フラグがONになった後のメイン画面
+   */
+  @PostMapping("/lookmeFlgOn")
+  public String lookmeFlgOn(@RequestParam(name = "chatLogId") int chatLogId, @RequestParam (name = "roomId") String roomId) {
+
+    chatService.lookmeFlgOn(chatLogId); // 「見れよ」をマーク
+    chatService.unLookedInsert(chatLogId, roomId, loginService.getLoginedUserId()); // 「見たよ」をマークしていないユーザー一覧をDBに格納
+
     return "redirect:/?roomId=" + roomId;
   }
 

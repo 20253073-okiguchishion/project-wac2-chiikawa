@@ -279,7 +279,7 @@
                     th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                     th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
                   >
-                    🎉<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
+                    ✅<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
                   <button
                     type="button"
@@ -301,7 +301,7 @@
                     th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
                     th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
                   >
-                    😱<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
+                    👀<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
                 </div>
               </form>

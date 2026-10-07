@@ -96,6 +96,7 @@ public class UserRepository {
   /**
    * ユーザーの登録
    *
+   * @param userId ユーザーID
    * @param userName    氏名
    * @param mailAddress メールアドレス
    * @param password    パスワード
@@ -111,6 +112,27 @@ public class UserRepository {
     params.put("mailAddress", mailAddress);
     String passwordHash = passwordEncoder.encode(password);
     params.put("password", passwordHash);
+
+    int updateRow = jdbc.update(SQL_INSERT_ONE, params);
+
+    return updateRow;
+  }
+
+  /**
+   * （ログイン試行回数カウント用）
+   * ユーザー新規登録時、ログイン試行回数を保持するDBにも行を追加します。
+   *
+   * @param userId      ユーザーID
+   * @param mailAddress メールアドレス
+   *
+   * @return 更新された行数
+   */
+  public int loginTrySave(String userId, String mailAddress) {
+    final String SQL_INSERT_ONE = "INSERT INTO LOGINTRY VALUES (:userId, :mailAddress)";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+    params.put("mailAddress", mailAddress);
 
     int updateRow = jdbc.update(SQL_INSERT_ONE, params);
 

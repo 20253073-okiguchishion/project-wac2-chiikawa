@@ -63,10 +63,10 @@
 
 /* メインコンテンツエリアのスタイリング */
 .contents {
-  flex: 1; /* フレックスアイテムとして残りのスペースを占有 */
-  position: relative; /* 位置指定の基準点を設定 */
-  background-color: white; /* 背景色を白に設定 */
-  color: black; /* テキストの色を黒に設定 */
+  flex: 1;
+  position: relative;
+  background-color: #f8f9fa;
+  color: black;
 }
 
 /* メインコンテンツ内のメンバー追加ボタンのスタイリング */
@@ -83,13 +83,13 @@
 
 /* メインコンテンツ内のメインエリアのスタイリング */
 .contents-main {
-  overflow: auto; /* 内容がオーバーフローしたらスクロールバー表示 */
-  height: calc(100% - 110px); /* 高さをヘッダーとフッターを除いた残りに設定 */
+  overflow: auto;
+  height: calc(100% - 110px);
 }
 
 /* メインコンテンツ内のログエリアのスタイリング */
 .contents-main .log-area {
-  display: flex; /* フレックスボックスモデルを使用 */
+  display: flex;
 }
 
 /* メインコンテンツ内のログエリアのp要素のスタイリング */
@@ -109,14 +109,17 @@
   border-radius: 25px; /* 角を丸める（円形に） */
 }
 
-/* メインコンテンツ内のログボックスのスタイリング */
 .contents-main .log-box {
   position: relative;
-  flex: 1; /* フレックスアイテムとして残りのスペースを占有 */
+  flex: 1;
   margin: 5px; /* すべての側のマージンを5pxに設定 */
   padding: 5px; /* すべての側の内側の余白を5pxに設定 */
-  border-radius: 5px; /* 角を丸める */
-  background-color: #efefef; /* 背景色を設定 */
+  gap: 16px;                     /* アイコンとメッセージ本文の間の隙間 */
+  background-color: #ffffff;     /* メッセージを白いカード型にする */
+  border: 1px solid #e2e8f0;     /* 薄い境界線 */
+  border-radius: 12px;           /* 角丸 */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02); /* 影 */
+  align-items: flex-start;       /* アイコンと1行目の高さを揃える */
 }
 
 /* メインコンテンツ内のログボックスヘッダーのスタイリング */
@@ -294,6 +297,7 @@
 }
 
 .reaction-btn {
+  margin-bottom: 10px; /* 下側のマージンを5pxに設定 */
   position: relative; /* 相対位置に設定 */
   border-radius: 100px; /*角の丸み*/
   display: inline-flex;

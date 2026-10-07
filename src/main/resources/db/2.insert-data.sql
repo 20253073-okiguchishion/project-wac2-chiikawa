@@ -1,4 +1,6 @@
 -- delete
+DELETE FROM LOGINTRY;
+
 DELETE FROM REACTION;
 
 DELETE FROM CHATLOG;
@@ -234,4 +236,37 @@ VALUES
     'U0001',
     '連絡用の部屋です。',
     CURRENT_TIMESTAMP
+  );
+
+INSERT INTO
+  LOGINTRY
+VALUES
+  (
+    'U0001',
+    'taro@swack.com',
+    'ADMIN'
+  );
+
+INSERT INTO
+  LOGINTRY
+VALUES
+  (
+    'U0002',
+    'hanako@swack.com'
+  );
+
+INSERT INTO
+  LOGINTRY
+VALUES
+  (
+    'U0003',
+    'saburo@swack.com'
+  );
+
+INSERT INTO
+  LOGINTRY
+VALUES
+  (
+    'U0004',
+    'shiro@swack.com'
   );

@@ -127,6 +127,7 @@ public class LoginController implements Loggable {
 
     // ログインユーザ情報を破棄
     loginService.logout();
+    loginCount = 0;
 
     return "redirect:/login";
   }

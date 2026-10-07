@@ -22,6 +22,8 @@ import com.swack.hcs.service.RoomService;
 import com.swack.hcs.util.AppConstants;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 /**
  * メインコントローラ.
@@ -250,6 +252,24 @@ public class MainController implements Loggable {
       redirectAttributes.addFlashAttribute("errorMessage", "リアクションの更新に失敗しました。");
       return "redirect:/?roomId=" + roomId;
     }
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  /**
+   * 指定されたメッセージの「見れよ」フラグをON (lookme を true に変更)
+   * このとき、同一ルーム内で「見れよ」したユーザー以外のすべてのメンバーにメッセージの確認義務が発生します。
+   *
+   * @param roomId 部屋ID
+   * @param chatLogId チャットログID
+   *
+   * @return 「見れよ」フラグがONになった後のメイン画面
+   */
+  @PostMapping("/lookmeFlgOn")
+  public String lookmeFlgOn(@RequestParam(name = "chatLogId") int chatLogId, @RequestParam (name = "roomId") String roomId) {
+
+    chatService.lookmeFlgOn(chatLogId); // 「見れよ」をマーク
+    chatService.unLookedInsert(chatLogId, roomId, loginService.getLoginedUserId()); // 「見たよ」をマークしていないユーザー一覧をDBに格納
+
     return "redirect:/?roomId=" + roomId;
   }
 

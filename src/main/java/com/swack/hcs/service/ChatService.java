@@ -16,6 +16,7 @@ import com.swack.hcs.bean.ReactionSummary;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.repository.ChatRepository;
+import com.swack.hcs.util.AppConstants;
 
 /**
  * チャット機能を実行するサービスクラス.
@@ -225,6 +226,45 @@ public class ChatService {
     List<LookOrReadedButton> lookOrReadedButtonList = chatRepository.isMyChat(roomId, userId);
 
     return lookOrReadedButtonList;
+  }
+
+  /**
+   * メッセージの「見れよ」フラグをON (lookme を true に変更)
+   *
+   * @param chatLogId チャットログID
+   *
+   * @return 処理の結果
+   */
+  public boolean lookmeFlgOn(int chatLogId) {
+    int rows = chatRepository.lookmeFlgOn(chatLogId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * メッセージを投稿したユーザーが「見れよ」をマークすると自分以外のすべてのメンバーに確認義務が発生します。
+   * そのため、「見たよ」をマークしていないユーザー一覧をDBに格納します。
+   *
+   * @param chatLogId チャットID
+   * @param roomId    部屋ID
+   * @param userId    ユーザーID
+   *
+   * @return 処理の結果
+   */
+  public boolean unLookedInsert(int chatLogId, String roomId, String userId) {
+    int rows = chatRepository.unLookedInsert(chatLogId, roomId, userId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
   }
 
   /**

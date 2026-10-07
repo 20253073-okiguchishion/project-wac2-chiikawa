@@ -84,30 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
-  //スター機能
-  const starForms = document.querySelectorAll(".log-box-star");
-
-  starForms.forEach((star) => {
-    const starButton = star.querySelector(".star-button");
-    const starForm = star.querySelector(".star-form");
-    const starAction = star.querySelector(".star-action");
-
-    starButton.addEventListener("click", () => {
-      // if (starAction.value === "star") {
-      //   starButton.textContent = "★";
-      //   starButton.style.color = "gold";
-      //   starForm.submit();
-      //   starAction.value = "starDelete";
-      // } else {
-      //   starButton.textContent = "☆";
-      //   starButton.style.color = "black";
-      //   starForm.submit();
-      //   starAction.value = "star";
-      // }
-      //starForm.submit(); // フォームを送信してサーバー側で処理
-    });
-  });
 });
 
 // ログアウト
@@ -168,7 +144,6 @@ window.addEventListener("DOMContentLoaded", function () {
     }, 2500);
   }
 });
-
 
 document.querySelectorAll(".reaction-btn").forEach((button) => {
   button.addEventListener("click", function (e) {

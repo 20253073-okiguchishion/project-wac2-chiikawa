@@ -77,7 +77,7 @@ public class AdminController {
       model.addAttribute("nowLockedUsers", nowLockedUsers);
     }
 
-    return "redirect:/admin";
+    return "admin";
   }
 
   // /**

@@ -201,9 +201,7 @@
 }
 
 .action-buttons-wrap {
-  top:0;
-  right:0;
-  flex-shrink: 0;                /* メッセージがどれだけ長くなってもボタンの横幅を固定 */
+  flex-shrink: 0;
 }
 
 /* ボタンデザイン */
@@ -320,7 +318,7 @@
   font-weight: bold;
 }
 
-.starbox{
+.btn-center{
   text-align: center;
 }
 .btn-yellow {

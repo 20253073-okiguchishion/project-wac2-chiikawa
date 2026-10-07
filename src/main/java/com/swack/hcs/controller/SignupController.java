@@ -37,19 +37,19 @@ public class SignupController implements Loggable {
   /**
    * 新規登録
    *
-   * @param name          氏名
-   * @param mailAddress   メールアドレス
-   * @param password      パスワード
+   * @param name         氏名
+   * @param mailAddress  メールアドレス
+   * @param password     パスワード
    * @param isLoginStore 「ログイン状態保持」のチェックが入っていた場合はlogin、そうでなければnull
-   * @param model         モデル
+   * @param model        モデル
    *
    * @return チェックが入っていた場合はチャット画面、入っていない場合はログイン画面、内容の不備や不具合等でユーザーを追加できない場合は新規登録画面
    */
   @PostMapping("/signup")
-  public String signup(@RequestParam (name = "name") String name,
-      @RequestParam (name = "mailAddress") String mailAddress,
-      @RequestParam (name = "password") String password,
-      @RequestParam (name = "isLoginStore", required = false) String isLoginStore ,Model model) {
+  public String signup(@RequestParam(name = "name") String name,
+      @RequestParam(name = "mailAddress") String mailAddress,
+      @RequestParam(name = "password") String password,
+      @RequestParam(name = "isLoginStore", required = false) String isLoginStore, Model model) {
 
     // 入力チェック
     boolean validate = isValidate(name, mailAddress, password);
@@ -72,7 +72,7 @@ public class SignupController implements Loggable {
       model.addAttribute("errorMsg", "登録できませんでした。再度登録し直してください。");
       return "signup";
     } else {
-
+      //
       // 「ログイン状態保持」のチェックが入っているか？
       if (isLoginStore == null) {
         // 入っていない場合は、ログイン画面へ
@@ -92,7 +92,7 @@ public class SignupController implements Loggable {
    * ユーザーの重複チェック
    *
    * @param mailAddress メールアドレス
-   * @param model モデル
+   * @param model       モデル
    *
    * @return すでに登録済のユーザーならtrue、そうでなければfalse
    */
@@ -105,9 +105,9 @@ public class SignupController implements Loggable {
   /**
    * 入力チェック
    *
-   * @param name 氏名
+   * @param name        氏名
    * @param mailAddress メールアドレス
-   * @param password パスワード
+   * @param password    パスワード
    *
    * @return 問題なければtrue、そうでなければfalse
    */
@@ -138,7 +138,7 @@ public class SignupController implements Loggable {
    * ユーザー作成時に、「ログイン情報保持」のチェックが入っていた場合、ここから直接ログイン
    *
    * @param mailAddress メールアドレス
-   * @param password パスワード
+   * @param password    パスワード
    * @return チャット画面
    */
   public void signupToLogin(String mailAddress, String password) {

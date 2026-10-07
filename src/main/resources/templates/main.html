@@ -42,45 +42,46 @@
           <button type="submit" class="btn btn-primary btn-sm btn-pop">パスワード変更</button>
         </form>
         <form action="logout" id="logoutForm" method="get">
-          <button type="button" class="btn btn-danger btn-sm btn-pop" onclick="logout()">
+          <button type="button" class="btn btn-sm btn-pop" onclick="logout()">
             ログアウト
           </button>
         </form>
       </header>
       <section class="main">
         <div class="left">
-          <h2>Swack</h2>
+          <h2><strong>Swack</strong></h2>
           <hr />
           <details open>
             <summary>
               ルーム
-              <a href="createroom"><button class="btn btn-light btn-sm btn-pop">作成</button></a>
-              <a href="joinroom"><button class="btn btn-primary btn-sm btn-pop">参加</button></a>
+              <a href="createroom"><button class="btn btn-sm btn-pop">作成</button></a>
+              <a href="joinroom"><button class="btn btn-sm btn-pop">参加</button></a>
             </summary>
             <div th:each="room : ${roomList}">
-              <a class="list-name" th:href="@{/(roomId=${room.roomId})}">
+              <a class="list-name" th:href="@{/(roomId=${room.roomId})}" th:classappend="${room.roomId == #strings.toString(param.roomId)} ? 'active' : ''">
                 <span th:if="${room.privated}">🔒</span>
                 <span th:if="${!room.privated}">🌐</span>
                 <span th:text="${room.roomName}">#roomName</span>
               </a>
-              <br />
             </div>
           </details>
           <details open>
             <summary>
               ダイレクト
-              <a href="joindirect"><button class="btn btn-primary btn-sm btn-pop">追加</button></a>
+              <a href="joindirect"><button class="btn btn-sm btn-pop">追加</button></a>
             </summary>
             <div th:each="direct : ${directList}">
-              <a class="list-name" th:href="@{/(roomId=${direct.roomId})}"
+              <a class="list-name" th:href="@{/(roomId=${direct.roomId})}" th:classappend="${direct.roomId == #strings.toString(param.roomId)} ? 'active' : ''"
                 >🙂 <span th:text="${direct.roomName}">#roomName</span></a
               >
               <br />
             </div>
           </details>
-          <div class="starbox">
-            <a href="staredShow" class="btn-pop btn-yellow">スターメッセージ一覧</a>
-            <a href="admin" th:if="${user.role == 'ADMIN' }">管理者画面</a>
+          <div class="btn-center">
+            <a href="staredShow" class="btn-pop">スターメッセージ一覧</a>
+          </div>
+          <div class="btn-center">
+            <a href="admin" class="btn-pop" th:if="${user.role == 'ADMIN' }">管理者画面</a>
           </div>
         </div>
         <!--left -->
@@ -92,7 +93,7 @@
           <div th:if="${!room.directed}">
             <div class="join-member-button">
               <a th:href="@{/joinmember(roomId=${room.roomId})}"
-                ><button class="btn btn-primary btn-sm btn-pop">メンバー追加</button></a
+                ><button class="btn btn-sm btn-pop">メンバー追加</button></a
               >
             </div>
           </div>

@@ -339,15 +339,15 @@ public class UserRepository {
   /**
    * アカウントロック
    *
-   * @param mailAddress メールアドレス
+   * @param userId ユーザーID
    *
    * @return 更新された行数
    */
-  public int accountLock(String mailAddress) {
-    final String SQL = "UPDATE users SET enabled = 'N' WHERE mailaddress = :mailAddress";
+  public int accountLock(String userId) {
+    final String SQL = "UPDATE users SET enabled = 'N' WHERE userid = :userId";
 
     Map<String, Object> params = new HashMap<>();
-    params.put("mailAddress", mailAddress);
+    params.put("userId", userId);
 
     int updateRow = jdbc.update(SQL, params);
 

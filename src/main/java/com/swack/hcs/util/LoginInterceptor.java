@@ -48,17 +48,16 @@ public class LoginInterceptor implements HandlerInterceptor {
       response.sendRedirect("/login");
       return false;
     }
-
-    // if (userService.accountLock(String.valueOf(loginService.getLoginedUserInfo().getUserId()))) {
-    //   // アカウントロック中の場合はログイン画面にリダイレクト
-    //   response.sendRedirect("/login?locked=true");
-    //   return false;
-    // }
-    // if (!loginService.isUserEnabled()) {
-    //   // ユーザーが無効化されている場合はログイン画面にリダイレクト
-    //   response.sendRedirect("/login?disabled=true");
-    //   return false;
-    // }
+    if (userService.accountLock(loginService.getLoginedUserId())) {
+      // アカウントロック中の場合はログイン画面にリダイレクト
+      response.sendRedirect("/login?locked=true");
+      return false;
+    }
+    if (!loginService.isUserEnabled()) {
+      // ユーザーが無効化されている場合はログイン画面にリダイレクト
+      response.sendRedirect("/login?disabled=true");
+      return false;
+    }
     return true;
   }
 }

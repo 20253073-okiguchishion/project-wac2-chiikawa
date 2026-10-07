@@ -435,7 +435,7 @@ public class UserRepository {
    * @return 管理者以外で登録されているユーザー一覧（リスト形式）
    */
   public List<AdminUserData> getNotAdminUsers() {
-    final String SQL = "SELECT userid, username FROM users WHERE role <> 'ADMIN'";
+    final String SQL = "SELECT userid, username FROM users WHERE role <> 'ADMIN' AND enabled = 'Y'";
 
     List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
 
@@ -460,7 +460,7 @@ public class UserRepository {
    * @return 更新された行数
    */
   public int adminUserDelete(String userId) {
-    final String SQL = "UPDATE users SET enabled = 'N' WHERE userid = :userId";
+    final String SQL = "UPDATE users SET enabled = 'N' WHERE userid = :userId AND role <> 'ADMIN'";
 
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);

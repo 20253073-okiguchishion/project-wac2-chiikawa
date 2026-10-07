@@ -35,8 +35,10 @@
       <div class="card">
         <h2 id="pageTitle" class="fw-bold">管理者画面</h2>
         <p>管理者機能を使用して、システムの設定やユーザー管理を行うことができます。</p>
-        <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
-        <p class="bg-success text-light" th:text="${message}">#message</p>
+        <p class="bg-danger text-light" th:if="${errorMsg}" th:text="${errorMsg}">#errorMessage</p>
+        <p class="bg-warning text-light" th:if="${noAdminUsersMsg}" th:text="${noAdminUsersMsg}">#noAdminUsersMsg</p>
+        <p class="bg-warning text-light" th:if="${noLockedUsersMsg}" th:text="${noLockedUsersMsg}">#noLockedUsersMsg</p>
+        <p class="bg-success text-light" th:if="${message}" th:text="${message}">#message</p>
         <form method="post" th:action="@{/admin}">
           <!-- ユーザー強制退会 -->
             <div class="form-group">

@@ -21,8 +21,8 @@ public class JoinMemberController implements Loggable {
   private RoomService roomService;
   /**
    * 部屋参加画面表示.
-   * @param roomId
-   * @param model
+   * @param roomId 部屋ＩＤ
+   * @param model モデル
    * @return
    */
   @GetMapping("/joinmember")
@@ -35,9 +35,10 @@ public class JoinMemberController implements Loggable {
 
   /**
    * 部屋参加処理.
-   * @param roomId
-   * @param userIds
-   * @param model
+   *
+   * @param roomId  部屋ＩＤ
+   * @param userIds 招待するユーザのＩＤ（複数ある場合はカンマ区切り）
+   * @param model   モデル
    * @return
    */
   @PostMapping("/joinmember")

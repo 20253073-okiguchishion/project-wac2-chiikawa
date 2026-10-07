@@ -22,8 +22,6 @@ import com.swack.hcs.service.RoomService;
 import com.swack.hcs.util.AppConstants;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 /**
  * メインコントローラ.

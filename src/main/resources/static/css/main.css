@@ -85,6 +85,7 @@
 .contents-main {
   overflow: auto;
   height: calc(100% - 110px);
+  padding: 20px;
 }
 
 /* メインコンテンツ内のログエリアのスタイリング */
@@ -197,6 +198,12 @@
 /* 送信ボタンのスタイル */
 .contents-footer .form-wrap input[type="submit"] {
   width: 56px; /* 送信ボタンの幅を50pxに設定 */
+}
+
+.action-buttons-wrap {
+  top:0;
+  right:0;
+  flex-shrink: 0;                /* メッセージがどれだけ長くなってもボタンの横幅を固定 */
 }
 
 /* ボタンデザイン */

@@ -15,7 +15,6 @@ import com.swack.hcs.service.UserService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
 /**
  * 管理者用コントローラ
  * 登録済のすべてのユーザーに対して、管理者のみが実行できる機能を提供します。
@@ -31,42 +30,69 @@ public class AdminController {
 
   /**
    * 管理者用画面表示
+   *
+   * （強制退会用）登録されている管理者以外のユーザーを一覧表示
+   *
+   * @param model モデル
+   *
+   * @return 強制退会・ユーザー選択画面（管理者以外のユーザーがいない場合は管理者用画面）
+   *
+   *         （アカウントロック解除用）現在アカウントロックがかかっているユーザーを取得
+   *
+   * @param model モデル
+   *
+   * @return アカウントロック解除・ユーザー選択画面（ロック中のユーザーがいない場合は管理者用画面）
    */
   @GetMapping("/admin")
-  public String get() {
+  public String get(Model model) {
     // 管理者ログインチェック
     boolean check = isAdmin();
+    List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
+    List<AdminUserData> users = userService.getNotAdminUsers();
 
     // 管理者ではない場合はアクセス拒否
     if (!(check)) {
       return "redirect:/?roomId=R0000";
     }
 
-    return "admin";
-  }
-
-  /**
-   * （強制退会用）登録されている管理者以外のユーザーを一覧表示
-   *
-   * @param model モデル
-   *
-   * @return 強制退会・ユーザー選択画面（管理者以外のユーザーがいない場合は管理者用画面）
-   */
-  @GetMapping("/admin_user_del")
-  public String getNotAdminUsers(Model model) {
-    List<AdminUserData> users = userService.getNotAdminUsers();
-
     // 管理者以外のユーザーがいない場合
     if (users.size() == 0) {
-      model.addAttribute("noUsersMsg", "No users.");
-      return "admin";
+      model.addAttribute("noAdminUsersMsg", "管理者でないユーザーが存在しません。");
     } else {
       model.addAttribute("users", users);
     }
 
-    return "userDel";
+    // アカウントロック解除
+    if (nowLockedUsers.size() == 0) {
+      model.addAttribute("noLockedUsersMsg", "ロック中のユーザーが存在しません。");
+    } else {
+      model.addAttribute("nowLockedUsers", nowLockedUsers);
+    }
+
+    return "admin";
   }
 
+  // /**
+  // * （強制退会用）登録されている管理者以外のユーザーを一覧表示
+  // *
+  // * @param model モデル
+  // *
+  // * @return 強制退会・ユーザー選択画面（管理者以外のユーザーがいない場合は管理者用画面）
+  // */
+  // @GetMapping("/admin_user_del")
+  // public String getNotAdminUsers(Model model) {
+  // List<AdminUserData> users = userService.getNotAdminUsers();
+
+  // // 管理者以外のユーザーがいない場合
+  // if (users.size() == 0) {
+  // model.addAttribute("noUsersMsg", "No users.");
+  // return "admin";
+  // } else {
+  // model.addAttribute("users", users);
+  // }
+
+  // return "userDel";
+  // }
 
   /**
    * 指定したユーザーを強制退会
@@ -76,7 +102,7 @@ public class AdminController {
    *
    * @return 管理者用画面
    */
-  @PostMapping("/admin_user_del")
+  @PostMapping(value = "/admin", params = "action=delete")
   public String admin_user_delete(@RequestParam(name = "userIds") String userIds, Model model) {
     boolean result = userService.admin_user_delete(userIds);
 
@@ -89,26 +115,26 @@ public class AdminController {
     return "admin";
   }
 
-  /**
-   * （アカウントロック解除用）現在アカウントロックがかかっているユーザーを取得
-   *
-   * @param model モデル
-   *
-   * @return アカウントロック解除・ユーザー選択画面（ロック中のユーザーがいない場合は管理者用画面）
-   */
-  @GetMapping("/admin_account_unlock")
-  public String getNowLockedUsers(Model model) {
-    List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
+  // /**
+  // * （アカウントロック解除用）現在アカウントロックがかかっているユーザーを取得
+  // *
+  // * @param model モデル
+  // *
+  // * @return アカウントロック解除・ユーザー選択画面（ロック中のユーザーがいない場合は管理者用画面）
+  // */
+  // @GetMapping("/admin_account_unlock")
+  // public String getNowLockedUsers(Model model) {
+  // List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
 
-    if (nowLockedUsers.size() == 0) {
-      model.addAttribute("noUsersMsg", "No users");
-      return "admin";
-    } else {
-      model.addAttribute("nowLockedUsers", nowLockedUsers);
-    }
+  // if (nowLockedUsers.size() == 0) {
+  // model.addAttribute("noUsersMsg", "No users");
+  // return "admin";
+  // } else {
+  // model.addAttribute("nowLockedUsers", nowLockedUsers);
+  // }
 
-    return "accountUnlock";
-  }
+  // return "accountUnlock";
+  // }
 
   /**
    * アカウントロック解除
@@ -117,8 +143,8 @@ public class AdminController {
    * @param model   モデル
    *
    */
-  @PostMapping("/admin_account_unlock")
-  public String accountUnlock(@RequestParam(name = "userIds") String userIds, Model model) {
+  @PostMapping(value = "/admin", params = "action=unlock")
+  public String accountUnlock(@RequestParam(name = "unlockUserIds") String userIds, Model model) {
     boolean result = userService.accountUnlock(userIds);
 
     if (!result) {
@@ -130,9 +156,9 @@ public class AdminController {
     return "admin";
   }
 
-
   /**
    * 管理者かどうかを判定する.
+   *
    * @return 管理者の場合はtrue、それ以外はfalse
    */
   private boolean isAdmin() {

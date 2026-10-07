@@ -42,7 +42,9 @@
           <button type="submit" class="btn btn-sm btn-pop">パスワード変更</button>
         </form>
         <form action="logout" id="logoutForm" method="get">
-          <button type="button" class="btn btn-sm btn-pop-important" onclick="logout()">ログアウト</button>
+          <button type="button" class="btn btn-sm btn-pop-important" onclick="logout()">
+            ログアウト
+          </button>
         </form>
       </header>
       <section class="main">
@@ -83,7 +85,7 @@
             </div>
           </details>
           <div class="btn-center">
-            <a href="staredShow" class="btn-pop">スターメッセージ一覧</a>
+            <a href="staredShow" class="btn-pop">☆スターメッセージ一覧</a>
           </div>
           <div class="btn-center">
             <a href="admin" class="btn-pop" th:if="${user.role == 'ADMIN' }">管理者画面</a>

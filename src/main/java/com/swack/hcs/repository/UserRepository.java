@@ -358,13 +358,14 @@ public class UserRepository {
 
   /**
    * （管理者専用）指定したユーザーを強制退会
+   * 論理削除
    *
    * @param userId ユーザーＩＤ
    *
    * @return 更新された行数
    */
-  public int admin_user_delete(String userId) {
-    final String SQL = "DELETE FROM users WHERE userid = :userId";
+  public int adminUserDelete(String userId) {
+    final String SQL = "UPDATE users SET enabled = 'N' WHERE userid = :userId";
 
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);

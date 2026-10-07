@@ -249,12 +249,9 @@ public class UserService {
    *
    * @return 成功可否
    */
-  public boolean admin_user_delete(String userIds) {
-    String[] ids = userIds.split(",");
-
-    // 複数ある可能性もあるので、拡張for文で処理
-    for (String id : ids) {
-      int rows = userRepository.admin_user_delete(id);
+  public boolean adminUserDelete(List<String> userIds) {
+    for (String userId : userIds) {
+      int rows = userRepository.adminUserDelete(userId);
 
       if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
         return false;

@@ -105,13 +105,14 @@ public class AdminController {
   /**
    * 指定したユーザーを強制退会
    *
-   * @param userIds ユーザーＩＤのリスト
+   * @param userIds            ユーザーＩＤのリスト
    * @param redirectAttributes リダイレクト属性
    *
    * @return 管理者画面へリダイレクト
    */
   @PostMapping(value = "/admin", params = "action=delete")
-  public String adminUserDelete(@RequestParam(name = "userIds", required = false) List<String> userIds, RedirectAttributes redirectAttributes) {
+  public String adminUserDelete(@RequestParam(name = "userIds", required = false) List<String> userIds,
+      RedirectAttributes redirectAttributes) {
     UserData userData = loginService.getLoginedUserInfo();
     if (userData == null || !userData.isAdmin()) {
       return "redirect:/?roomId=R0000";
@@ -166,9 +167,9 @@ public class AdminController {
     boolean result = userService.accountUnlock(userIds);
 
     if (!result) {
-      model.addAttribute("errorMsg", "unlock failed");
+      model.addAttribute("errorMsg", "ユーザーのロックを解除できませんでした。");
     } else {
-      model.addAttribute("message", "unlocked");
+      model.addAttribute("message", "正常にロックが解除されました。");
     }
 
     return "redirect:/admin";

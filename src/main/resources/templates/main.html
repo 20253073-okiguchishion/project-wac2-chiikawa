@@ -79,8 +79,10 @@
                 class="list-name"
                 th:href="@{/(roomId=${direct.roomId})}"
                 th:classappend="${direct.roomId == #strings.toString(param.roomId)} ? 'active' : ''"
-                >🙂 <span th:text="${direct.roomName}">#roomName</span></a
               >
+                <span th:unless="${direct.roomId==''}">🙂</span>
+                <span th:text="${direct.roomName}">#roomName</span>
+              </a>
               <br />
             </div>
           </details>

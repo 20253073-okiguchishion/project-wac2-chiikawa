@@ -107,4 +107,18 @@ public class LoginService {
     return true;
   }
 
+  /**
+   * 指定されたユーザーが有効な状態であるか検証する.
+   *
+   * @param userId
+   * @return 有効な状態であればtrue、無効な状態であればfalse
+   */
+  public boolean isUserEnabled() {
+    UserData userData = getLoginedUserInfo();
+    if (userData == null) {
+      return false;
+    }
+    boolean isEnabled = userRepository.isUserEnabled(userData.userId());
+    return isEnabled;
+  }
 }

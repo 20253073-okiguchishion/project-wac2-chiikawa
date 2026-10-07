@@ -255,8 +255,9 @@ public class UserService {
    *
    * @param mailAddress メールアドレス
    */
-  public void accountLock(String mailAddress) {
+  public boolean accountLock(String mailAddress) {
     userRepository.accountLock(mailAddress);
+    return true;
   }
 
   /**

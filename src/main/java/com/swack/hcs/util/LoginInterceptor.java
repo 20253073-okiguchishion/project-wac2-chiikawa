@@ -1,14 +1,15 @@
 package com.swack.hcs.util;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import com.swack.hcs.service.LoginService;
+import com.swack.hcs.service.UserService;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * ログイン認証を行うためのインターセプタークラス.
@@ -21,6 +22,10 @@ public class LoginInterceptor implements HandlerInterceptor {
   @Autowired
   @Lazy
   private LoginService loginService;
+
+  @Autowired
+  @Lazy
+  private UserService userService;
 
   /**
    * ログイン認証を行うためのメソッド.
@@ -44,7 +49,16 @@ public class LoginInterceptor implements HandlerInterceptor {
       return false;
     }
 
-    // ログイン情報が存在する場合はそのまま処理を続行
+    // if (userService.accountLock(String.valueOf(loginService.getLoginedUserInfo().getUserId()))) {
+    //   // アカウントロック中の場合はログイン画面にリダイレクト
+    //   response.sendRedirect("/login?locked=true");
+    //   return false;
+    // }
+    // if (!loginService.isUserEnabled()) {
+    //   // ユーザーが無効化されている場合はログイン画面にリダイレクト
+    //   response.sendRedirect("/login?disabled=true");
+    //   return false;
+    // }
     return true;
   }
 }

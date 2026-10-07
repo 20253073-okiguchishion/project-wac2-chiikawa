@@ -540,4 +540,18 @@ public class UserRepository {
     int updateRow = jdbc.update(SQL, params);
     return updateRow;
   }
+
+  /**
+   * 指定されたユーザーが有効な状態であるか検証する.
+   *
+   * @param userId
+   * @return 有効な状態であればtrue、無効な状態であればfalse
+   */
+  public boolean isUserEnabled(String userId) {
+    final String SQL = "SELECT ENABLED FROM USERS WHERE USERID = :userId";
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+    String enabled = jdbc.queryForObject(SQL, params, String.class);
+    return "Y".equals(enabled);
+  }
 }

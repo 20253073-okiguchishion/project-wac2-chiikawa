@@ -1048,7 +1048,7 @@ public class ChatRepository {
   /**
    * メッセージの「見れよ」フラグをOFF (lookme を false に変更)
    *
-   * @param chatLogId チャットログID
+   * @param chatLogId チャットID
    *
    * @return 更新された行数
    */
@@ -1063,7 +1063,7 @@ public class ChatRepository {
   }
 
   /**
-   * 「見れよ」フラグをOFFにすると、自動的にそのフラグがOFFにされたメッセージの、他ユーザーの確認義務もなくなります。
+   * 「見れよ」フラグをOFFにすると、自動的にフラグがOFFにされたメッセージに対する、他ユーザーの確認義務もなくなります。
    * それに伴い、chatlog表のunlooked列の、チャットＩＤに対応する行を空白にします。
    * （投稿者がメッセージを削除した場合も、確認義務が消えるためこのメソッドが動作し、対応する箇所が空白になります。）
    *

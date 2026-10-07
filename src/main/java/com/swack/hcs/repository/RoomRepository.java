@@ -26,32 +26,6 @@ public class RoomRepository {
   private JdbcTemplate jdbc_without_params;
 
   /**
-   * 指定された部屋IDに基づいた部屋情報取得.
-   *
-   * @param roomId 部屋ID
-   * @return 部屋情報
-   */
-  public Room getRoom(String roomId) {
-    final String sql = "SELECT ROOMNAME, CREATEDUSERID, DIRECTED, PRIVATED FROM ROOMS WHERE ROOMID = :roomId";
-
-    Map<String, Object> params = new HashMap<>();
-    params.put("roomId", roomId);
-
-    List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
-
-    Room room = null;
-    for (Map<String, Object> map : resultList) {
-      String roomName = (String) map.get("ROOMNAME");
-      String createdUserId = (String) map.get("CREATEDUSERID");
-      boolean directed = (boolean) map.get("DIRECTED");
-      boolean privated = (boolean) map.get("PRIVATED");
-      room = new Room(roomId, roomName, createdUserId, directed, privated, 0);
-    }
-
-    return room;
-  }
-
-  /**
    * ルームを新規登録する.
    *
    * @param room 登録する部屋情報

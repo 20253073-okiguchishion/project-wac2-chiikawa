@@ -78,8 +78,9 @@
               <br />
             </div>
           </details>
-          <div class = "starbox">
+          <div class="starbox">
             <a href="staredShow" class="btn-pop btn-yellow">スターメッセージ一覧</a>
+            <a href="admin" th:if="${user.role == 'ADMIN' }">管理者画面</a>
           </div>
         </div>
         <!--left -->
@@ -226,76 +227,110 @@
                   </div>
                 </div>
               </div>
-              <form class="reaction-buttonList" th:action="@{/main(action='react')}" method="post"
-                    th:with="reactions=${reactionMap[chatLog.chatLogId]}">
+              <form
+                class="reaction-buttonList"
+                th:action="@{/main(action='react')}"
+                method="post"
+                th:with="reactions=${reactionMap[chatLog.chatLogId]}"
+              >
                 <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                 <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                 <div class="reaction-button">
-                  <button type="button" class="reaction-btn" name="reactionType" value="thumbsup"
-                          th:with="r=${reactions?.?[reactionType == 'thumbsup']}"
-                          th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
-                          th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    name="reactionType"
+                    value="thumbsup"
+                    th:with="r=${reactions?.?[reactionType == 'thumbsup']}"
+                    th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
+                    th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
+                  >
                     👍<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <button type="button" class="reaction-btn" name="reactionType" value="heart"
-                          th:with="r=${reactions?.?[reactionType == 'heart']}"
-                          th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
-                          th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    name="reactionType"
+                    value="heart"
+                    th:with="r=${reactions?.?[reactionType == 'heart']}"
+                    th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
+                    th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
+                  >
                     ❤️<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <button type="button" class="reaction-btn" name="reactionType" value="pray"
-                          th:with="r=${reactions?.?[reactionType == 'pray']}"
-                          th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
-                          th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    name="reactionType"
+                    value="pray"
+                    th:with="r=${reactions?.?[reactionType == 'pray']}"
+                    th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
+                    th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
+                  >
                     🙏<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <button type="button" class="reaction-btn" name="reactionType" value="check"
-                          th:with="r=${reactions?.?[reactionType == 'check']}"
-                          th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
-                          th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    name="reactionType"
+                    value="check"
+                    th:with="r=${reactions?.?[reactionType == 'check']}"
+                    th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
+                    th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
+                  >
                     ✅<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <button type="button" class="reaction-btn" name="reactionType" value="smile"
-                          th:with="r=${reactions?.?[reactionType == 'smile']}"
-                          th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
-                          th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    name="reactionType"
+                    value="smile"
+                    th:with="r=${reactions?.?[reactionType == 'smile']}"
+                    th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
+                    th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
+                  >
                     😂<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
-                  <button type="button" class="reaction-btn" name="reactionType" value="eyes"
-                          th:with="r=${reactions?.?[reactionType == 'eyes']}"
-                          th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
-                          th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''">
+                  <button
+                    type="button"
+                    class="reaction-btn"
+                    name="reactionType"
+                    value="eyes"
+                    th:with="r=${reactions?.?[reactionType == 'eyes']}"
+                    th:data-user-reacted="${r != null and !r.isEmpty() and r[0].own} ? 'true' : 'false'"
+                    th:classappend="${r != null and !r.isEmpty() and r[0].own} ? 'active' : ''"
+                  >
                     👀<span th:text="${r != null and !r.isEmpty() ? r[0].count : 0}">0</span>
                   </button>
                 </div>
               </form>
             </div>
           </div>
-            <!--contents-main -->
-            <div class="contents-footer">
-              <form id="messageForm" th:action="@{/main}" method="post">
-                <input type="hidden" name="roomId" th:value="${room.roomId}" />
-                <div class="form-wrap input-group">
-                  <input
-                    type="text"
-                    class="form-control"
-                    placeholder="メッセージを入力"
-                    id="message"
-                    name="message"
-                    autocomplete="off"
-                  />
-                  <button
-                    type="submit"
-                    class="btn btn-secondary"
-                    id="send"
-                    name="action"
-                    value="send"
-                  >
-                    <img th:src="@{/images/send.png}" alt="送信" style="width: 30px; height: auto" />
-                  </button>
-                </div>
-              </form>
-            </div>
+          <!--contents-main -->
+          <div class="contents-footer">
+            <form id="messageForm" th:action="@{/main}" method="post">
+              <input type="hidden" name="roomId" th:value="${room.roomId}" />
+              <div class="form-wrap input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="メッセージを入力"
+                  id="message"
+                  name="message"
+                  autocomplete="off"
+                />
+                <button
+                  type="submit"
+                  class="btn btn-secondary"
+                  id="send"
+                  name="action"
+                  value="send"
+                >
+                  <img th:src="@{/images/send.png}" alt="送信" style="width: 30px; height: auto" />
+                </button>
+              </div>
+            </form>
+          </div>
           <!--contents-footer -->
         </div>
         <!--contents -->

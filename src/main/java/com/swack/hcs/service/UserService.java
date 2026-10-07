@@ -60,6 +60,26 @@ public class UserService {
   }
 
   /**
+   * （ログイン試行回数カウント用）
+   * ユーザー新規登録時、ログイン試行回数を保持するDBにも行を追加します。
+   *
+   * @param userId      ユーザーID
+   * @param mailAddress メールアドレス
+   *
+   * @return 処理の結果
+   */
+  public boolean loginTrySave(String userId, String mailAddress) {
+    int rows = userRepository.loginTrySave(userId, mailAddress);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
    * ユーザーの重複チェック
    * メールアドレスがDBに存在する場合、登録済ユーザーと判断します。
    *

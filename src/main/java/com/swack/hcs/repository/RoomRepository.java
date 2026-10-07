@@ -196,7 +196,7 @@ public class RoomRepository {
    * @return
    */
   public List<UserData> getUsers(String userId) {
-    final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId";
+    final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND ENABLED = 'Y'";
 
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);
@@ -219,7 +219,7 @@ public class RoomRepository {
    * @return
    */
   public List<UserData> getJoinableUsers(String roomId) {
-    final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID NOT IN (SELECT USERID FROM JOINROOM WHERE ROOMID = :roomId)";
+    final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID NOT IN (SELECT USERID FROM JOINROOM WHERE ROOMID = :roomId) AND ENABLED = 'Y'";
 
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
@@ -242,7 +242,7 @@ public class RoomRepository {
    * @return まだダイレクトルームに参加していないユーザーの一覧
    */
   public List<UserData> getDirectUsers(String userId) {
-    final String SQL = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND USERID NOT IN (SELECT USERID FROM JOINROOM J1 WHERE J1.ROOMID IN (SELECT J2.ROOMID FROM JOINROOM J2 JOIN ROOMS R ON J2.ROOMID = R.ROOMID WHERE J2.USERID = :userId AND R.DIRECTED = TRUE) AND J1.USERID <> :userId)";
+    final String SQL = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND ENABLED = 'Y' AND USERID NOT IN (SELECT USERID FROM JOINROOM J1 WHERE J1.ROOMID IN (SELECT J2.ROOMID FROM JOINROOM J2 JOIN ROOMS R ON J2.ROOMID = R.ROOMID WHERE J2.USERID = :userId AND R.DIRECTED = TRUE) AND J1.USERID <> :userId)";
 
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);

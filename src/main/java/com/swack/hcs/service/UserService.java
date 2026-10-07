@@ -369,9 +369,9 @@ public class UserService {
   /**
    * パスワードの妥当性を検証する.
    *
-   * @param userId
-   * @param currentPassword
-   * @param newPassword
+   * @param userId ユーザーＩＤ
+   * @param currentPassword 現在のパスワード
+   * @param newPassword 新しいパスワード
    * @return パスワード変更が成功した場合はtrue、失敗した場合はfalse
    */
   public boolean changePassword(String userId, String currentPassword, String newPassword) {

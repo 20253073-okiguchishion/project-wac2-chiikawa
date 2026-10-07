@@ -115,12 +115,12 @@
   flex: 1;
   margin: 5px; /* すべての側のマージンを5pxに設定 */
   padding: 5px; /* すべての側の内側の余白を5pxに設定 */
-  gap: 16px;                     /* アイコンとメッセージ本文の間の隙間 */
-  background-color: #ffffff;     /* メッセージを白いカード型にする */
-  border: 1px solid #e2e8f0;     /* 薄い境界線 */
-  border-radius: 12px;           /* 角丸 */
+  gap: 16px; /* アイコンとメッセージ本文の間の隙間 */
+  background-color: #ffffff; /* メッセージを白いカード型にする */
+  border: 1px solid #e2e8f0; /* 薄い境界線 */
+  border-radius: 12px; /* 角丸 */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02); /* 影 */
-  align-items: flex-start;       /* アイコンと1行目の高さを揃える */
+  align-items: flex-start; /* アイコンと1行目の高さを揃える */
 }
 
 /* メインコンテンツ内のログボックスヘッダーのスタイリング */
@@ -293,6 +293,12 @@
   display: none;
 }
 
+/* edit-form-message */
+.edit-form-message {
+  display: inline-block;
+  width: 900px;
+}
+
 .edit-button {
   display: none;
 }
@@ -342,58 +348,75 @@
   font-weight: bold;
 }
 
-.btn-center{
+.btn-center {
   text-align: center;
   padding-bottom: 10px;
 }
 .btn-yellow {
-  margin-top : 10px;
+  margin-top: 10px;
   text-align: center;
   color: #000000;
   background-color: #ebe700;
 }
 
 .btn-yellow:hover {
-  margin-top : 10px;
+  margin-top: 10px;
   text-align: center;
   color: #000000;
   background-color: #e0dc00;
 }
-
 
 /* ボタンアニメーション*/
 .reaction-btn:active {
   transform: scale(0.92) !important;
   animation: rainbow 1s infinite alternate;
 }
-.reaction-btn:hover{
+.reaction-btn:hover {
   transform: scale(1.1);
   background-color: #abe1fa50;
 }
 
 /* 虹ボタン */
-.btn-rainbow{animation: rainbow 1s infinite alternate;}
+.btn-rainbow {
+  animation: rainbow 1s infinite alternate;
+}
 
 @keyframes rainbow {
-  0%   { background-color: #FF0000; } /* 赤 */
-  14%  { background-color: #FF7F00; } /* 橙 */
-  28%  { background-color: #FFFF00; } /* 黄 */
-  42%  { background-color: #00FF00; } /* 緑 */
-  56%  { background-color: #0000FF; } /* 青 */
-  70%  { background-color: #4B0082; } /* 藍 */
-  84%  { background-color: #9400D3; } /* 紫 */
-  100% { background-color: #FF0000; } /* 赤 */
+  0% {
+    background-color: #ff0000;
+  } /* 赤 */
+  14% {
+    background-color: #ff7f00;
+  } /* 橙 */
+  28% {
+    background-color: #ffff00;
+  } /* 黄 */
+  42% {
+    background-color: #00ff00;
+  } /* 緑 */
+  56% {
+    background-color: #0000ff;
+  } /* 青 */
+  70% {
+    background-color: #4b0082;
+  } /* 藍 */
+  84% {
+    background-color: #9400d3;
+  } /* 紫 */
+  100% {
+    background-color: #ff0000;
+  } /* 赤 */
 }
 
 .list-name.active {
-    background-color: #ffffffa9 ;
-    color: #5b73e6;
-    font-weight: bold;
-    border-radius: 4px;
-    display: inline-block;
-    width: 85%;
+  background-color: #ffffffa9;
+  color: #5b73e6;
+  font-weight: bold;
+  border-radius: 4px;
+  display: inline-block;
+  width: 85%;
 }
 
-.list-name{
-  margin-top: 5px ;
+.list-name {
+  margin-top: 5px;
 }

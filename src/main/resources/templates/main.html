@@ -112,7 +112,6 @@
                 <div class="log-box">
                   <!-- スター機能 -->
                   <div class="log-box-star">
-                    <!-- 1. スター送信専用のフォーム（星ボタンとパラメータだけを囲む） -->
                     <form
                       class="star-form"
                       th:action="@{/main}"
@@ -154,8 +153,6 @@
                         </button>
                       </th:block>
                     </form>
-
-                    <!-- 2. ユーザー名や日時はフォームの外側に配置（横並びにするため、formに inline スタイルを当てています） -->
                     <span th:text="${chatLog.userName}">#userName</span>
                     <span class="log-time"
                       >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
@@ -167,7 +164,6 @@
                     <div class="message-button">
                       <!-- メッセージテキスト -->
                       <span class="message-text" th:text="${chatLog.message}">#message</span>
-
                       <!-- 編集用フォーム（インラインで切り替え） -->
                       <div class="edit-form" style="display: none">
                         <form class="edit-main-form" th:action="@{/main}" method="post">
@@ -190,7 +186,7 @@
                           </button>
                         </form>
                       </div>
-                      <!-- ボタンエリア（ユーザー一致時のみJSで表示制御。隠しデータは判定用） -->
+                      <!-- ボタンエリア（ユーザー一致時のみJSで表示、管理者はすべて表示）-->
                       <div class="action-buttons-wrap">
                         <p
                           type="hidden"
@@ -208,7 +204,7 @@
                           編集
                         </button>
 
-                        <!-- 削除用フォーム（編集とは独立させる） -->
+                        <!-- 削除用フォーム -->
                         <form class="delete-form d-inline" th:action="@{/main}" method="post">
                           <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                           <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
@@ -227,6 +223,7 @@
                   </div>
                 </div>
               </div>
+              <!-- リアクション機能 -->
               <form
                 class="reaction-buttonList"
                 th:action="@{/main(action='react')}"

@@ -28,15 +28,6 @@ public class RoomService {
   @Autowired
   private UserService userService;
 
-  /**
-   * 指定されたルームIDに基づいたルーム情報取得.
-   *
-   * @param roomId ルームID
-   * @return 取得したルームの情報
-   */
-  public Room getRoom(String roomId) {
-    return roomRepository.getRoom(roomId);
-  }
 
   /**
    * ルーム名が既に登録済みかどうかを確認する.

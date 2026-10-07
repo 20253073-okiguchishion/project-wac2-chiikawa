@@ -29,8 +29,9 @@ private RoomService roomService;
 
   /**
    * ダイレクトメッセージ参加画面表示.
-   * @param model
-   * @return
+   *
+   * @param model モデル
+   * @return ダイレクトメッセージ参加画面
    */
   @GetMapping("/joindirect")
   public String get(Model model) {
@@ -42,9 +43,10 @@ private RoomService roomService;
 
   /**
    * ダイレクトメッセージ参加処理.
-   * @param targetUserId
-   * @param model
-   * @return
+   *
+   * @param targetUserId 招待するユーザーのID（複数ある場合はカンマ区切り）
+   * @param model        モデル
+   * @return 参加処理後のメイン画面
    */
   @PostMapping("/joindirect")
   public String post(@RequestParam("targetUserId") String targetUserId, Model model) {

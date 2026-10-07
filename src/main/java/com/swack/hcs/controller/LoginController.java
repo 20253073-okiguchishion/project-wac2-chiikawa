@@ -86,7 +86,7 @@ public class LoginController implements Loggable {
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
         return "login";
       } else {
-        // ロックされたアカウントでログインしようとしていないか検証
+        // ロックされた、または無効なアカウントでログインしようとしていないか検証
         boolean disabled = userService.isLocked(mailAddress);
         if (disabled) {
           model.addAttribute("errorMsg", "disabled");
@@ -110,7 +110,7 @@ public class LoginController implements Loggable {
       }
 
     } else {
-      // メールアドレスもパスワードも一致した場合でも、ロックされたアカウントでログインしようとしていないか検証
+      // メールアドレスもパスワードも一致した場合でも、ロックされた、または無効なアカウントでログインしようとしていないか検証
       boolean disabled = userService.isLocked(mailAddress);
       if (disabled) {
         model.addAttribute("errorMsg", "disabled");

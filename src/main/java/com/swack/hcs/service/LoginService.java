@@ -110,7 +110,6 @@ public class LoginService {
   /**
    * 指定されたユーザーが有効な状態であるか検証する.
    *
-   * @param userId
    * @return 有効な状態であればtrue、無効な状態であればfalse
    */
   public boolean isUserEnabled() {

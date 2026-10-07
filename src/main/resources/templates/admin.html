@@ -35,119 +35,116 @@
       <div class="card">
         <h2 id="pageTitle" class="fw-bold">管理者画面</h2>
         <p>管理者機能を使用して、システムの設定やユーザー管理を行うことができます。</p>
-
         <form method="post" th:action="@{/admin}">
           <!-- ユーザー強制退会 -->
-          <div class="form-group">
-            <h4>ユーザー強制退会</h4>
-            <label class="fw-bolder">強制退会するユーザー</label>
-            <br />
-            <select id="list" name="userIds" multiple="multiple">
-              <option
-                th:each="user : ${users}"
-                th:text="${user.userName}"
-                th:value="${user.userId}"
+            <div class="form-group">
+              <h4>ユーザー強制退会</h4>
+              <label class="fw-bolder">強制退会するユーザー</label>
+              <br />
+              <select id="list" name="userIds" multiple="multiple">
+                <option
+                  th:each="user : ${users}"
+                  th:text="${user.userName}"
+                  th:value="${user.userId}"
+                >
+                  #username
+                </option>
+              </select>
+              <span class="text-secondary ms-2">強制退会するユーザーを選択してください。</span>
+            </div>
+            <div class="float-end mt-3">
+              <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
+                <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
+              </a>
+              <!-- モーダルウィンドウ -->
+              <div
+                class="modal fade"
+                id="Modal"
+                tabindex="-1"
+                role="dialog"
+                aria-labelledby="ModalLabel"
+                aria-hidden="true"
               >
-                #username
-              </option>
-            </select>
-            <span class="text-secondary ms-2">強制退会するユーザーを選択してください。</span>
-          </div>
-
-          <div class="float-end mt-3">
-            <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
-              <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
-            </a>
-            <!-- モーダルウィンドウ -->
-            <div
-              class="modal fade"
-              id="Modal"
-              tabindex="-1"
-              role="dialog"
-              aria-labelledby="ModalLabel"
-              aria-hidden="true"
-            >
-              <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
-                  </div>
-                  <div class="modal-body">
-                    <p>入力した内容は保存されません</p>
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
-                      いいえ
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-danger btn-pop"
-                      onclick="location.href = '/'"
-                    >
-                      はい
-                    </button>
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
+                    </div>
+                    <div class="modal-body">
+                      <p>入力した内容は保存されません</p>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
+                        いいえ
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-pop"
+                        onclick="location.href = '/'"
+                      >
+                        はい
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
+              <button id="send" class="btn btn-secondary" name="action" value="delete">ユーザーを強制退会する</button>
             </div>
-            <button id="send" class="btn btn-secondary" name="action" value="delete">ユーザーを強制退会する</button>
-          </div>
-        </form>
-        <form>
-          <h4>ユーザーロック解除</h4>
-            <label class="fw-bolder">ユーザーロックを解除するユーザー</label>
-            <br />
-            <select id="list" name="unlockUserIds" multiple="multiple">
-              <option
-                th:each="lockedUser : ${nowLockedUsers}"
-                th:text="${lockedUser.userName}"
-                th:value="${lockedUser.userId}"
+          </form>
+          <form>
+            <h4>ユーザーロック解除</h4>
+              <label class="fw-bolder">ユーザーロックを解除するユーザー</label>
+              <br />
+              <select id="list" name="unlockUserIds" multiple="multiple">
+                <option
+                  th:each="lockedUser : ${nowLockedUsers}"
+                  th:text="${lockedUser.userName}"
+                  th:value="${lockedUser.userId}"
+                >
+                  #username
+                </option>
+              </select>
+              <span class="text-secondary ms-2">ユーザーロックを解除するユーザーを選択してください。</span>
+            <div class="float-end mt-3">
+              <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
+                <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
+              </a>
+              <!-- モーダルウィンドウ -->
+              <div
+                class="modal fade"
+                id="Modal"
+                tabindex="-1"
+                role="dialog"
+                aria-labelledby="ModalLabel"
+                aria-hidden="true"
               >
-                #username
-              </option>
-            </select>
-            <span class="text-secondary ms-2">ユーザーロックを解除するユーザーを選択してください。</span>
-          </div>
-
-          <div class="float-end mt-3">
-            <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
-              <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
-            </a>
-            <!-- モーダルウィンドウ -->
-            <div
-              class="modal fade"
-              id="Modal"
-              tabindex="-1"
-              role="dialog"
-              aria-labelledby="ModalLabel"
-              aria-hidden="true"
-            >
-              <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
-                  </div>
-                  <div class="modal-body">
-                    <p>入力した内容は保存されません</p>
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
-                      いいえ
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-danger btn-pop"
-                      onclick="location.href = '/'"
-                    >
-                      はい
-                    </button>
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
+                    </div>
+                    <div class="modal-body">
+                      <p>入力した内容は保存されません</p>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
+                        いいえ
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-pop"
+                        onclick="location.href = '/'"
+                      >
+                        はい
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
+              <button id="send" class="btn btn-secondary" name="action" value="unlock">ユーザーのロックを解除する</button>
             </div>
-            <button id="send" class="btn btn-secondary" name="action" value="unlock">ユーザーのロックを解除する</button>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
     <!-- container -->

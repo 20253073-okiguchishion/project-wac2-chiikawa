@@ -42,9 +42,7 @@
           <button type="submit" class="btn btn-primary btn-sm btn-pop">パスワード変更</button>
         </form>
         <form action="logout" id="logoutForm" method="get">
-          <button type="button" class="btn btn-sm btn-pop" onclick="logout()">
-            ログアウト
-          </button>
+          <button type="button" class="btn btn-sm btn-pop" onclick="logout()">ログアウト</button>
         </form>
       </header>
       <section class="main">
@@ -58,7 +56,11 @@
               <a href="joinroom"><button class="btn btn-sm btn-pop">参加</button></a>
             </summary>
             <div th:each="room : ${roomList}">
-              <a class="list-name" th:href="@{/(roomId=${room.roomId})}" th:classappend="${room.roomId == #strings.toString(param.roomId)} ? 'active' : ''">
+              <a
+                class="list-name"
+                th:href="@{/(roomId=${room.roomId})}"
+                th:classappend="${room.roomId == #strings.toString(param.roomId)} ? 'active' : ''"
+              >
                 <span th:if="${room.privated}">🔒</span>
                 <span th:if="${!room.privated}">🌐</span>
                 <span th:text="${room.roomName}">#roomName</span>
@@ -71,7 +73,10 @@
               <a href="joindirect"><button class="btn btn-sm btn-pop">追加</button></a>
             </summary>
             <div th:each="direct : ${directList}">
-              <a class="list-name" th:href="@{/(roomId=${direct.roomId})}" th:classappend="${direct.roomId == #strings.toString(param.roomId)} ? 'active' : ''"
+              <a
+                class="list-name"
+                th:href="@{/(roomId=${direct.roomId})}"
+                th:classappend="${direct.roomId == #strings.toString(param.roomId)} ? 'active' : ''"
                 >🙂 <span th:text="${direct.roomName}">#roomName</span></a
               >
               <br />
@@ -170,7 +175,7 @@
                         <form class="edit-main-form" th:action="@{/main}" method="post">
                           <input
                             type="text"
-                            class="form-control d-inline-block w-auto"
+                            class="edit-form-message"
                             name="message"
                             th:value="${chatLog.message}"
                             th:placeholder="${chatLog.message}"

@@ -22,8 +22,6 @@ import com.swack.hcs.service.RoomService;
 import com.swack.hcs.util.AppConstants;
 // import com.swack.hcs.service.ChatServiceDummy;
 import com.swack.hcs.util.Loggable;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 /**
  * メインコントローラ.
@@ -256,21 +254,57 @@ public class MainController implements Loggable {
   }
 
   /**
-   * 指定されたメッセージの「見れよ」フラグをON (lookme を true に変更)
+   * 指定されたメッセージの「見れよ」フラグをON
    * このとき、同一ルーム内で「見れよ」したユーザー以外のすべてのメンバーにメッセージの確認義務が発生します。
    *
-   * @param roomId 部屋ID
+   * @param roomId 部屋ID（メイン画面へのアクセス用）
    * @param chatLogId チャットログID
    *
    * @return 「見れよ」フラグがONになった後のメイン画面
    */
   @PostMapping("/lookmeFlgOn")
-  public String lookmeFlgOn(@RequestParam(name = "chatLogId") int chatLogId, @RequestParam (name = "roomId") String roomId) {
+  public String lookmeFlgOn(@RequestParam(name = "chatLogId") int chatLogId,
+      @RequestParam(name = "roomId") String roomId) {
 
     chatService.lookmeFlgOn(chatLogId); // 「見れよ」をマーク
     chatService.unLookedInsert(chatLogId, roomId, loginService.getLoginedUserId()); // 「見たよ」をマークしていないユーザー一覧をDBに格納
 
     return "redirect:/?roomId=" + roomId;
   }
+
+  /**
+   * 「見たよ」をマーク
+   *
+   * @param chatLogId チャットID
+   * @param roomId 部屋ID（メイン画面へのアクセス用）
+   *
+   * @return 「見たよ」をマークした後のメイン画面
+   */
+  @PostMapping("/lookedAndDelete")
+  public String lookedAndDelete(@RequestParam(name = "chatLogId") int chatLogId,
+      @RequestParam(name = "roomId") String roomId) {
+
+    chatService.lookedAndDelete(chatLogId, loginService.getLoginedUserId());
+
+    return "redirect:/?roomId=" + roomId;
+  }
+
+  /**
+   * 指定されたメッセージの「見れよ」フラグをOFF
+   * このとき、自動的にフラグがOFFにされたメッセージに対する、他ユーザーの確認義務もなくなります。
+   *
+   * @param roomId    部屋ID（メイン画面へのアクセス用）
+   * @param chatLogId チャットログID
+   *
+   * @return 「見れよ」フラグがOFFになった後のメイン画面
+   */
+  @PostMapping("/lookmeFlgOff")
+  public String lookmeFlgOff(@RequestParam (name = "roomId") String roomId, @RequestParam (name = "chatLogId") int chatLogId) {
+
+    chatService.lookmeFlgOff(chatLogId);
+
+    return "redirect:/?roomId=" + roomId;
+  }
+
 
 }

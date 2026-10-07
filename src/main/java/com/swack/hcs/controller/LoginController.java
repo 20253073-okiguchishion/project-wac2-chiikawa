@@ -1,6 +1,7 @@
 package com.swack.hcs.controller;
 
 import com.swack.hcs.repository.ChatRepository;
+import com.swack.hcs.repository.UserRepository;
 import com.swack.hcs.service.LoginService;
 import com.swack.hcs.service.UserService;
 import com.swack.hcs.util.AppConstants;
@@ -19,8 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class LoginController implements Loggable {
 
-  /** ログイン試行回数 */
-  private static int loginCount = 0;
+  private final UserRepository userRepository;
 
   private final ChatRepository chatRepository;
 
@@ -30,8 +30,9 @@ public class LoginController implements Loggable {
   @Autowired
   private LoginService loginService;
 
-  LoginController(ChatRepository chatRepository) {
+  LoginController(ChatRepository chatRepository, UserRepository userRepository) {
     this.chatRepository = chatRepository;
+    this.userRepository = userRepository;
   }
 
   /**
@@ -40,7 +41,9 @@ public class LoginController implements Loggable {
    * @return 前回ログインしたユーザーの、ログイン状態保持になっていればチャット画面、されていなければログイン画面
    */
   @GetMapping("/login")
-  public String get(@RequestParam(name = "passwordchanged", required = false, defaultValue = "false") boolean passwordChanged, Model model) {
+  public String get(
+      @RequestParam(name = "passwordchanged", required = false, defaultValue = "false") boolean passwordChanged,
+      Model model) {
     if (loginService.isLogin() && userService.loginStore(loginService.getLoginedUserId())) {
       return "redirect:/?roomId=R0000";
     }
@@ -52,20 +55,19 @@ public class LoginController implements Loggable {
     return "login";
   }
 
-
   /**
    * ログイン.
    *
-   * @param mailAddress   メールアドレス
-   * @param password      パスワード
+   * @param mailAddress  メールアドレス
+   * @param password     パスワード
    * @param isLoginStore 「ログイン状態保持」のチェックが入っていた場合はloginStore、そうでなければnull
-   * @param model         モデル
+   * @param model        モデル
    * @return チャット画面
    */
   @PostMapping("/login")
   public String login(@RequestParam(name = "mailAddress") String mailAddress,
       @RequestParam(name = "password") String password,
-      @RequestParam (name = "isLoginStore", required = false) String isLoginStore, Model model) {
+      @RequestParam(name = "isLoginStore", required = false) String isLoginStore, Model model) {
     log().info("[login:post]mailAddress:" + mailAddress);
 
     // ログイン処理
@@ -73,16 +75,42 @@ public class LoginController implements Loggable {
     if (!result) {
       // ログイン失敗時に、試行回数がカウントアップ
       // カウントが５に到達（＝連続５回失敗）したらアカウントをロック
-      loginCount++;
-      if (loginCount >= 5) {
-        userService.accountLock(mailAddress);
-        model.addAttribute("errorMsg", "locked");
-      } else {
+      // まず、入力されたメールアドレスを基に、DBから当該ユーザーのログイン試行回数を取り出す
+      int loginCount = userService.loginTrySelect(mailAddress);
+
+      // 管理者はロックの対象外なので、管理者であるかをチェック
+      boolean adminCheck = userService.isAdminOnLogin(mailAddress);
+
+      // DBとメールアドレスが一致するものがなく、１行も出なかった場合、または管理者である場合
+      if (loginCount == 99 || adminCheck == true) {
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+        return "login";
+      } else {
+        // ロックされた、または無効なアカウントでログインしようとしていないか検証
+        boolean disabled = userService.isLocked(mailAddress);
+        if (disabled) {
+          model.addAttribute("errorMsg", "disabled");
+          return "login";
+        }
+
+        // 試行回数がカウントアップ
+        loginCount++;
+
+        if (loginCount >= 5) {
+          userService.accountLock(mailAddress);
+          model.addAttribute("errorMsg", "locked");
+        } else {
+          model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+        }
+
+        // 当該ユーザーの試行回数を保存
+        userService.loginTryUpdate(loginCount, mailAddress);
+        return "login";
+
       }
-      return "login";
+
     } else {
-      // ロックされたアカウントでログインしようとしていないか検証
+      // メールアドレスもパスワードも一致した場合でも、ロックされた、または無効なアカウントでログインしようとしていないか検証
       boolean disabled = userService.isLocked(mailAddress);
       if (disabled) {
         model.addAttribute("errorMsg", "disabled");
@@ -106,6 +134,9 @@ public class LoginController implements Loggable {
       return "login";
     }
 
+    // ログイン試行回数をリセット
+    userService.loginTryReset(mailAddress);
+
     // 「ログイン状態保持」のチェックが入っているか？
     if (isLoginStore != null) {
       userService.loginStore(loginService.getLoginedUserId());
@@ -127,7 +158,6 @@ public class LoginController implements Loggable {
 
     // ログインユーザ情報を破棄
     loginService.logout();
-    loginCount = 0;
 
     return "redirect:/login";
   }

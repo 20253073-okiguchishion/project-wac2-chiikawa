@@ -229,7 +229,7 @@ public class ChatService {
   }
 
   /**
-   * メッセージの「見れよ」フラグをON (lookme を true に変更)
+   * メッセージの「見れよ」フラグをON
    *
    * @param chatLogId チャットログID
    *
@@ -260,6 +260,45 @@ public class ChatService {
     int rows = chatRepository.unLookedInsert(chatLogId, roomId, userId);
 
     if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * 「見たよ」をマークしていないユーザー一覧から、マークしたユーザーIDを削除
+   *
+   * @param chatLogId チャットID
+   * @param userId    ユーザーID
+   *
+   * @return 処理の結果
+   */
+  public boolean lookedAndDelete(int chatLogId, String userId) {
+    int rows = chatRepository.lookedAndDelete(chatLogId, userId);
+
+    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * メッセージの「見れよ」フラグをOFF
+   * このとき、自動的にフラグがOFFにされたメッセージに対する、他ユーザーの確認義務もなくなります。
+   *
+   * @param chatLogId チャットログID
+   *
+   * @return 処理の結果
+   */
+  public boolean lookmeFlgOff(int chatLogId) {
+    int rows1 = chatRepository.lookmeFlgOff(chatLogId);
+    int rows2 = chatRepository.flgOffAndDelete(chatLogId);
+
+    if (rows1 == AppConstants.EXPECTED_UPDATE_COUNT && rows2 == AppConstants.EXPECTED_UPDATE_COUNT) {
       return true;
     } else {
       return false;

@@ -3,6 +3,8 @@ package com.swack.hcs.service;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.UserData;
 import com.swack.hcs.repository.RoomRepository;
+import com.swack.hcs.util.AppConstants;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -202,5 +204,17 @@ public class RoomService {
     boolean result = roomRepository.isAllRoomsUnJoined(userId);
 
     return result;
+  }
+
+  /**
+   * 指定されたユーザーが参加しているルームから退会した場合、ルームから削除する.
+   * @param userId ユーザーID
+   * @return 成功可否
+   */
+  public boolean deleteJoinRoom(List<String> userIds) {
+    for (String userId : userIds) {
+      roomRepository.deleteJoinRoom(userId);
+    }
+    return true;
   }
 }

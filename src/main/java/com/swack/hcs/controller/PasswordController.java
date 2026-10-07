@@ -14,6 +14,9 @@ import com.swack.hcs.util.Loggable;
 
 import jakarta.servlet.http.HttpSession;
 
+/**
+ * パスワード変更コントローラ.
+ */
 @Controller
 public class PasswordController implements Loggable {
 
@@ -25,11 +28,27 @@ public class PasswordController implements Loggable {
     this.loginService = loginService;
   }
 
+  /**
+   * パスワード変更画面表示
+   *
+   * @return パスワード変更画面
+   */
   @GetMapping("/changepassword")
   public String get() {
     return "changepassword";
   }
 
+  /**
+   * パスワード変更
+   *
+   * @param currentPassword 現在のパスワード
+   * @param newPassword     新しいパスワード
+   * @param confirmPassword 確認用パスワード
+   * @param session セッション
+   * @param model モデル
+   *
+   * @return 変更に成功した場合はログイン画面、それ以外はパスワード変更画面
+   */
   @PostMapping("/changepassword")
   public String post(
       @RequestParam(name = "currentpassword") String currentPassword,

@@ -96,7 +96,7 @@ public class UserRepository {
   /**
    * ユーザーの登録
    *
-   * @param userId ユーザーID
+   * @param userId      ユーザーID
    * @param userName    氏名
    * @param mailAddress メールアドレス
    * @param password    パスワード
@@ -137,6 +137,101 @@ public class UserRepository {
     int updateRow = jdbc.update(SQL_INSERT_ONE, params);
 
     return updateRow;
+  }
+
+  /**
+   * ログイン試行回数を取得
+   *
+   * @param mailAddress ログイン時入力されたメールアドレス
+   *
+   * @return ログイン試行回数（メールアドレスが一致するものがなく、１行も出なかった場合の戻り値は９９）
+   */
+  public int loginTrySelect(String mailAddress) {
+    final String SQL = "SELECT trycount FROM logintry WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    // メールアドレスが一致するものがなく、１行も出なかった場合
+    if (resultList.size() == 0) {
+      return 99;
+    }
+
+    int tryCount = 0;
+    for (Map<String, Object> map : resultList) {
+      tryCount = Integer.parseInt(String.valueOf(map.get("trycount")));
+    }
+
+    return tryCount;
+  }
+
+  /**
+   * ログイン試行回数を更新
+   *
+   * @param tryCount    試行回数
+   * @param mailAddress ログイン時入力されたメールアドレス
+   *
+   * @return 更新された行数
+   */
+  public int loginTryUpdate(int tryCount, String mailAddress) {
+    final String SQL = "UPDATE logintry SET trycount = :tryCount WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("tryCount", tryCount);
+    params.put("mailAddress", mailAddress);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
+
+  /**
+   * ログイン試行回数をリセット
+   *
+   * @param mailAddress ログイン時入力されたメールアドレス
+   *
+   * @return 更新された行数
+   */
+  public int loginTryReset(String mailAddress) {
+    final String SQL = "UPDATE logintry SET trycount = 0 WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    int updateRow = jdbc.update(SQL, params);
+
+    return updateRow;
+  }
+
+  /**
+   * （ログインするときだけに使用）
+   * 管理者であるかチェック
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 管理者ならADMIN、そうでなければUSER、DBとメールアドレスが一致するものがなく、１行も出なかった場合はUNKNOWN
+   */
+  public String isAdminOnLogin(String mailAddress) {
+    final String SQL = "SELECT role FROM logintry WHERE mailaddress = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    // DBとメールアドレスが一致するものがなく、１行も出なかった場合
+    if (resultList.size() == 0) {
+      return "UNKNOWN";
+    }
+
+    String role = "";
+    for (Map<String, Object> map : resultList) {
+      role = (String) map.get("role");
+    }
+
+    return role;
   }
 
   /**
@@ -418,6 +513,7 @@ public class UserRepository {
 
   /**
    * 指定されたユーザーIDに基づいたユーザーのパスワードハッシュを取得する.
+   *
    * @param userId
    * @return ユーザーのパスワードハッシュ
    */

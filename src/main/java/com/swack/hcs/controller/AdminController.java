@@ -103,8 +103,8 @@ public class AdminController {
    * @return 管理者用画面
    */
   @PostMapping(value = "/admin", params = "action=delete")
-  public String admin_user_delete(@RequestParam(name = "userIds") String userIds, Model model) {
-    boolean result = userService.admin_user_delete(userIds);
+  public String admin_user_delete(@RequestParam(name = "userIds") List<String> userIds, Model model) {
+    boolean result = userService.adminUserDelete(userIds);
 
     if (!result) {
       model.addAttribute("errorMsg", "delete failed");

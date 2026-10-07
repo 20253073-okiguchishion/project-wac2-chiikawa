@@ -186,7 +186,7 @@
                           </button>
                         </form>
                       </div>
-                      <!-- ボタンエリア（ユーザー一致時のみJSで表示-->
+                      <!-- ボタンエリア（ユーザー一致時のみJSで表示、管理者はすべて表示）-->
                       <div class="action-buttons-wrap">
                         <p
                           type="hidden"
@@ -223,6 +223,7 @@
                   </div>
                 </div>
               </div>
+              <!-- リアクション機能 -->
               <form
                 class="reaction-buttonList"
                 th:action="@{/main(action='react')}"

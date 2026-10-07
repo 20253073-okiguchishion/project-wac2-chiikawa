@@ -41,18 +41,24 @@ public class UserService {
 
   /**
    * ユーザーの新規登録
+   * このとき、ログイン試行回数を保持するDBにも行を追加します。
    *
-   * @param userName 氏名
+   * @param userName    氏名
    * @param mailAddress メールアドレス
-   * @param password パスワード
+   * @param password    パスワード
    *
    * @return 登録に成功した場合はtrue、失敗した場合はfalse
    */
   public boolean insert(String userName, String mailAddress, String password) {
     String userId = createUserId();
-    int updateRow = userRepository.save(userId, userName, mailAddress, password);
+    int updateRow1 = userRepository.save(userId, userName, mailAddress, password); // ユーザーテーブルに追加
+    int updateRow2 = loginTrySave(userId, mailAddress); // ログイン試行回数を保持するテーブルに追加
 
-    if (updateRow != AppConstants.EXPECTED_UPDATE_COUNT) {
+    if (updateRow1 != AppConstants.EXPECTED_UPDATE_COUNT) {
+      return false;
+    }
+
+    if (updateRow2 != AppConstants.EXPECTED_UPDATE_COUNT) {
       return false;
     }
 
@@ -62,16 +68,81 @@ public class UserService {
   /**
    * （ログイン試行回数カウント用）
    * ユーザー新規登録時、ログイン試行回数を保持するDBにも行を追加します。
+   * （ログインに連続５回失敗した場合は、当該ユーザーに対しアカウントロックがかかるよう、このDBで制御します。）
    *
    * @param userId      ユーザーID
    * @param mailAddress メールアドレス
    *
    * @return 処理の結果
    */
-  public boolean loginTrySave(String userId, String mailAddress) {
+  public int loginTrySave(String userId, String mailAddress) {
     int rows = userRepository.loginTrySave(userId, mailAddress);
 
-    if (rows == AppConstants.EXPECTED_UPDATE_COUNT) {
+    return rows;
+  }
+
+  /**
+   * ログイン試行回数を取得
+   *
+   * @param mailAddress ログイン時入力されたメールアドレス
+   *
+   * @return ログイン試行回数（メールアドレスが一致するものがなく、１行も出なかった場合の戻り値は９９）
+   */
+  public int loginTrySelect(String mailAddress) {
+    int tryCount = userRepository.loginTrySelect(mailAddress);
+
+    return tryCount;
+  }
+
+  /**
+   * ログイン試行回数を更新
+   *
+   * @param tryCount    試行回数
+   * @param mailAddress ログイン時入力されたメールアドレス
+   *
+   * @return 処理の結果
+   */
+  public boolean loginTryUpdate(int tryCount, String mailAddress) {
+    int rows = userRepository.loginTryUpdate(tryCount, mailAddress);
+
+    if (rows == 1) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * ログイン試行回数をリセット
+   *
+   * @param mailAddress ログイン時入力されたメールアドレス
+   *
+   * @return 処理の結果
+   */
+  public boolean loginTryReset(String mailAddress) {
+    int rows = userRepository.loginTryReset(mailAddress);
+
+    if (rows == 1) {
+      return true;
+    } else {
+      return false;
+    }
+
+  }
+
+  /**
+   * （ログインするときだけに使用）
+   * 管理者であるかチェック
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 管理者ならtrue、それ以外はfalse
+   */
+  public boolean isAdminOnLogin(String mailAddress) {
+    String role = userRepository.isAdminOnLogin(mailAddress);
+
+    if (role.equals("ADMIN")) {
       return true;
     } else {
       return false;
@@ -138,6 +209,7 @@ public class UserService {
 
   /**
    * 指定されたユーザーIDに基づいたユーザー名取得.
+   *
    * @param userId
    * @return ユーザー名
    */
@@ -202,7 +274,7 @@ public class UserService {
 
   /**
    * ロックされたアカウントでログインしようとしていないか検証
-   * ユーザーIDとパスワードでユーザーデータは取得できたものの、有効性が N ＝無効になっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
+   * 有効性が N ＝無効になっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
    *
    * @param mailAddress メールアドレス
    *
@@ -249,12 +321,9 @@ public class UserService {
    *
    * @return 成功可否
    */
-  public boolean admin_user_delete(String userIds) {
-    String[] ids = userIds.split(",");
-
-    // 複数ある可能性もあるので、拡張for文で処理
-    for (String id : ids) {
-      int rows = userRepository.admin_user_delete(id);
+  public boolean adminUserDelete(List<String> userIds) {
+    for (String userId : userIds) {
+      int rows = userRepository.adminUserDelete(userId);
 
       if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
         return false;
@@ -299,6 +368,7 @@ public class UserService {
 
   /**
    * パスワードの妥当性を検証する.
+   *
    * @param userId
    * @param currentPassword
    * @param newPassword

@@ -1,5 +1,6 @@
 package com.swack.hcs.controller;
 
+import com.swack.hcs.service.RoomService;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,7 @@ import com.swack.hcs.service.UserService;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
  * 管理者用コントローラ
@@ -22,11 +24,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class AdminController {
 
+  private final RoomService roomService;
+
   @Autowired
   private LoginService loginService;
 
   @Autowired
   private UserService userService;
+
+  AdminController(RoomService roomService) {
+    this.roomService = roomService;
+  }
 
   /**
    * 管理者用画面表示
@@ -69,7 +77,7 @@ public class AdminController {
       model.addAttribute("nowLockedUsers", nowLockedUsers);
     }
 
-    return "admin";
+    return "redirect:/admin";
   }
 
   // /**
@@ -97,22 +105,33 @@ public class AdminController {
   /**
    * 指定したユーザーを強制退会
    *
-   * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
-   * @param model   モデル
+   * @param userIds            ユーザーＩＤのリスト
+   * @param redirectAttributes リダイレクト属性
    *
-   * @return 管理者用画面
+   * @return 管理者画面へリダイレクト
    */
   @PostMapping(value = "/admin", params = "action=delete")
-  public String admin_user_delete(@RequestParam(name = "userIds") String userIds, Model model) {
-    boolean result = userService.admin_user_delete(userIds);
-
-    if (!result) {
-      model.addAttribute("errorMsg", "ユーザーを強制退会できませんでした。");
-    } else {
-      model.addAttribute("message", "正常に削除されました。");
+  public String adminUserDelete(@RequestParam(name = "userIds", required = false) List<String> userIds,
+      RedirectAttributes redirectAttributes) {
+    UserData userData = loginService.getLoginedUserInfo();
+    if (userData == null || !userData.isAdmin()) {
+      return "redirect:/?roomId=R0000";
+    }
+    if (userIds == null || userIds.isEmpty()) {
+      redirectAttributes.addFlashAttribute("errorMsg", "ユーザーが選択されていません。");
+      return "redirect:/admin";
     }
 
-    return "admin";
+    boolean result = userService.adminUserDelete(userIds);
+
+    if (!result) {
+      redirectAttributes.addFlashAttribute("errorMsg", "退会処理に失敗しました。");
+    } else {
+      roomService.deleteJoinRoom(userIds);
+      redirectAttributes.addFlashAttribute("message", "退会処理が完了しました。");
+    }
+
+    return "redirect:/admin";
   }
 
   // /**
@@ -153,7 +172,7 @@ public class AdminController {
       model.addAttribute("message", "正常にロックが解除されました。");
     }
 
-    return "admin";
+    return "redirect:/admin";
   }
 
   /**

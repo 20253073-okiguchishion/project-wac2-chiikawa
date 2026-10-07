@@ -283,4 +283,19 @@ public class RoomRepository {
     // どこにも入っていない
     return true;
   }
+
+  /**
+   * 指定されたユーザーの参加ルーム情報を削除する(主に退会したユーザー).
+   *
+   * @param userId ユーザーID
+   * @return 削除された行数
+   */
+  public int deleteJoinRoom(String userId) {
+    final String SQL = "DELETE FROM joinroom WHERE userid = :userId";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+
+    return jdbc.update(SQL, params);
+  }
 }

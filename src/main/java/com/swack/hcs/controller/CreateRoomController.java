@@ -71,7 +71,7 @@ public class CreateRoomController implements Loggable {
       // 非公開ルームは管理者のみ作成可能
       model.addAttribute("errorMessage", AppConstants.MSG_ERR_ROOM_PRIVATED_ONLY_ADMIN);
       setCreateRoomModel(model);
-      return "createroom";
+      return "redirect:/?roomId=R0000";
     }
     if (roomService.isRoomNameExists(roomName)) {
       // ルーム名が既に存在する場合、エラーメッセージを設定して部屋作成画面に戻る

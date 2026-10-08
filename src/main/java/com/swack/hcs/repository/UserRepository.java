@@ -38,7 +38,7 @@ public class UserRepository {
    */
   public UserData login(String mailAddress, String password) {
     /** SQL ログインチェック */
-    final String SQL_LOGIN = "SELECT PASSWORD FROM USERS WHERE MAILADDRESS = :mailAddress AND ENABLED = 'Y'";
+    final String SQL_LOGIN = "SELECT PASSWORD FROM USERS WHERE MAILADDRESS = :mailAddress AND ENABLED = 'Y' AND LOCKED = 'N'";
 
     // パラメータを格納するためのマップを作成
     Map<String, Object> params = new HashMap<>();
@@ -388,22 +388,22 @@ public class UserRepository {
    *
    * @param mailAddress メールアドレス
    *
-   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   * @return 入力されたメールアドレスの行の、LOCKED = 'Y' ならtrue、そうでなければfalse
    */
   public boolean isLocked(String mailAddress) {
-    final String SQL = "SELECT enabled FROM users WHERE mailaddress = :mailAddress";
+    final String SQL = "SELECT LOCKED FROM users WHERE mailaddress = :mailAddress";
 
     Map<String, Object> params = new HashMap<>();
     params.put("mailAddress", mailAddress);
 
     List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
 
-    String enabled = "";
+    String locked = "";
     for (Map<String, Object> map : resultList) {
-      enabled = (String) map.get("enabled");
+      locked = (String) map.get("LOCKED");
     }
 
-    if (enabled.equals("N")) {
+    if (locked.equals("Y")) {
       return true;
     } else {
       return false;

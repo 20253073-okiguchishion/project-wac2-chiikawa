@@ -66,7 +66,7 @@ public class LoginService {
     if (!result) {
       int loginCount = userService.loginTrySelect(mailAddress);
       boolean adminCheck = userService.isAdminOnLogin(mailAddress);
-      if (loginCount == 99 || adminCheck) {
+      if (loginCount == AppConstants.LOGIN_TRY_NOT_FOUND || adminCheck) {
         return "MISMATCH";
       } else {
         boolean isLocked = userService.isLocked(mailAddress);
@@ -76,13 +76,13 @@ public class LoginService {
 
         loginCount++;
 
-        if (loginCount >= 5) {
+        if (loginCount >= AppConstants.MAX_LOGIN_ATTEMPTS) {
           userService.accountLock(mailAddress);
         }
 
         userService.loginTryUpdate(loginCount, mailAddress);
 
-        if (loginCount >= 5) {
+        if (loginCount >= AppConstants.MAX_LOGIN_ATTEMPTS) {
           return "LOCKED";
         } else {
           return "MISMATCH";

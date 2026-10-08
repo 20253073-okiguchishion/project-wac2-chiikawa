@@ -2,6 +2,7 @@ package com.swack.hcs.repository;
 
 import com.swack.hcs.bean.AdminUserData;
 import com.swack.hcs.bean.UserData;
+import com.swack.hcs.util.AppConstants;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -147,25 +148,24 @@ public class UserRepository {
    * @return ログイン試行回数（メールアドレスが一致するものがなく、１行も出なかった場合の戻り値は９９）
    */
   public int loginTrySelect(String mailAddress) {
-    final String SQL = "SELECT trycount FROM logintry WHERE mailaddress = :mailAddress";
+  final String SQL = "SELECT trycount FROM logintry WHERE mailaddress = :mailAddress";
 
-    Map<String, Object> params = new HashMap<>();
-    params.put("mailAddress", mailAddress);
+  Map<String, Object> params = new HashMap<>();
+  params.put("mailAddress", mailAddress);
 
-    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+  List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
 
-    // メールアドレスが一致するものがなく、１行も出なかった場合
-    if (resultList.size() == 0) {
-      return 99;
-    }
-
-    int tryCount = 0;
-    for (Map<String, Object> map : resultList) {
-      tryCount = Integer.parseInt(String.valueOf(map.get("trycount")));
-    }
-
-    return tryCount;
+  if (resultList.isEmpty()) {
+    return AppConstants.LOGIN_TRY_NOT_FOUND;
   }
+
+  int tryCount = 0;
+  for (Map<String, Object> map : resultList) {
+    tryCount = Integer.parseInt(String.valueOf(map.get("trycount")));
+  }
+
+  return tryCount;
+}
 
   /**
    * ログイン試行回数を更新
@@ -361,7 +361,7 @@ public class UserRepository {
    *
    * @return 検証結果
    */
-  public boolean loginWeekCheck(String mailAddress) {
+  public boolean isLoginWeekCheck(String mailAddress) {
     // 本日の日付から最終ログイン日の差を求める
     final String SQL = "SELECT CURRENT_DATE - logined_at AS weeks FROM users WHERE mailaddress = :mailAddress";
 

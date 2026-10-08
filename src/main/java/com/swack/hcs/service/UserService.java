@@ -268,7 +268,7 @@ public class UserService {
    * @return 検証結果
    */
   public boolean isLoginWeekCheck(String mailAddress) {
-    boolean result = userRepository.loginWeekCheck(mailAddress);
+    boolean result = userRepository.isLoginWeekCheck(mailAddress);
 
     return result;
   }

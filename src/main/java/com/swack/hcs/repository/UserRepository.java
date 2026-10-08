@@ -388,22 +388,22 @@ public class UserRepository {
    *
    * @param mailAddress メールアドレス
    *
-   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   * @return 入力されたメールアドレスの行がロックされているならtrue、そうでなければfalse
    */
   public boolean isLocked(String mailAddress) {
-    final String SQL = "SELECT enabled FROM users WHERE mailaddress = :mailAddress";
+    final String SQL = "SELECT LOCKED FROM users WHERE mailaddress = :mailAddress";
 
     Map<String, Object> params = new HashMap<>();
     params.put("mailAddress", mailAddress);
 
     List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
 
-    String enabled = "";
+    String locked = "";
     for (Map<String, Object> map : resultList) {
-      enabled = (String) map.get("enabled");
+      locked = (String) map.get("locked");
     }
 
-    if (enabled.equals("N")) {
+    if (locked.equals("Y")) {
       return true;
     } else {
       return false;
@@ -418,7 +418,7 @@ public class UserRepository {
    *
    * @return 更新された行数
    */
-  public int logined_at_update(String userId) {
+  public int loginedAtUpdate(String userId) {
     final String SQL = "UPDATE users SET logined_at = CURRENT_DATE WHERE userid = :userId";
 
     Map<String, Object> params = new HashMap<>();
@@ -471,18 +471,18 @@ public class UserRepository {
   }
 
   /**
-   * （管理者専用）現在アカウントロックがかかっている（enabled＝ N ）ユーザーを取得
+   * （管理者専用）現在アカウントロックがかかっている（locked = 'Y'）ユーザーを取得
    *
-   * @return enabled = N のユーザー一覧（リスト形式）
+   * @return locked = 'Y' のユーザー一覧（リスト形式）
    */
   public List<AdminUserData> getNowLockedUsers() {
-    final String SQL = "SELECT userid, username FROM users WHERE enabled = 'N'";
+    final String SQL = "SELECT userid, username FROM users WHERE locked = 'Y' AND role <> 'ADMIN'";
 
     List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
 
     List<AdminUserData> nowLockedUsers = new ArrayList<>();
     for (Map<String, Object> map : resultList) {
-      String userId = (String) map.get("userId");
+      String userId = (String) map.get("userid");
       String userName = (String) map.get("username");
 
       AdminUserData adminUserData = new AdminUserData(userId, userName);
@@ -494,14 +494,14 @@ public class UserRepository {
 
   /**
    * （管理者専用）アカウントロック解除
-   * users テーブルの指定されたユーザーIDの行のenabled 列を Y にします。
+   * users テーブルの指定されたユーザーIDの行のlocked 列を 'N' にします。
    *
    * @param userId ユーザーID
    *
    * @return 更新された行数
    */
   public int accountUnlock(String userId) {
-    final String SQL = "UPDATE users SET enabled = 'Y' WHERE userid = :userId";
+    final String SQL = "UPDATE users SET locked = 'N' WHERE userid = :userId";
 
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);

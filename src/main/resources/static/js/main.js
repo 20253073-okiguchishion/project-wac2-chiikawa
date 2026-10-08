@@ -20,8 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.ctrlKey && e.key === "Enter" && e.target.value) {
         elMessageForm.submit();
         e.preventDefault();
-      } else if (e.key === "Enter") {
-        e.preventDefault(); // Enter単体での誤送信を防ぐ
       }
     });
 

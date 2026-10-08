@@ -35,6 +35,9 @@ private RoomService roomService;
    */
   @GetMapping("/joindirect")
   public String get(Model model) {
+    if (!loginService.isLogin()) {
+      return "redirect:/login";
+    }
     String userId = loginService.getLoginedUserId();
     List<UserData> directUser = roomService.getDirectUsers(userId);
     model.addAttribute("directUser", directUser);
@@ -50,6 +53,9 @@ private RoomService roomService;
    */
   @PostMapping("/joindirect")
   public String post(@RequestParam("targetUserId") String targetUserId, Model model) {
+    if (!loginService.isLogin()) {
+      return "redirect:/login";
+    }
     String userId = loginService.getLoginedUserId();
     Room room = roomService.createDirectRoom(userId, targetUserId);
     return "redirect:/?roomId=" + room.roomId();

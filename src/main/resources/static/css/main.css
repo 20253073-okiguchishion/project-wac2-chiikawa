@@ -202,6 +202,9 @@
 
 .action-buttons-wrap {
   flex-shrink: 0;
+  position: absolute;
+  top: 7px;
+  right: 10px;
 }
 
 /* ボタンデザイン */
@@ -278,6 +281,53 @@
   transform: translateY(-1px);
 }
 
+.delete-button {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 6px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 0 #c92a2a, 0 8px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.1s ease;
+  position: relative;
+  top: 0;
+}
+
+.delete-button:hover {
+  background: #ff5252;
+}
+
+.delete-button:active {
+  top: 4px;
+  box-shadow: 0 2px 0 #c92a2a, 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+.edit-button {
+  background: #52ff8f;
+  color: white;
+  border: none;
+  padding: 6px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 0 #3fc36d, 0 8px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.1s ease;
+  position: relative;
+  top: 0;
+}
+
+.edit-button:hover {
+  background: #00ff59;
+}
+
+.edit-button:active {
+  top: 4px;
+  box-shadow: 0 2px 0 #3fc36d, 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
 /* ローディング画面のスタイル */
 .hidden {
   display: none;
@@ -332,6 +382,7 @@
 .edit-form-message {
   display: inline-block;
   width: 900px;
+  height: auto;
 }
 
 .edit-button {
@@ -552,4 +603,10 @@
 .list-name {
   margin-top: 5px;
   margin-bottom: 5px;
+}
+
+.message-text {
+  padding-top: 5px;
+  word-break: break-all;
+  max-width: 92%;
 }

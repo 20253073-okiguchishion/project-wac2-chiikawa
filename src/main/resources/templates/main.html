@@ -191,9 +191,9 @@
                           <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                           <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                           <input type="hidden" name="action" value="edit" />
-                          <button class="btn btn-outline-primary btn-sm" type="submit">更新</button>
+                          <button class="btn btn-primary btn-sm" type="submit">更新</button>
                           <button
-                            class="cancel-button btn btn-outline-secondary btn-sm"
+                            class="cancel-button btn btn-secondary btn-sm"
                             type="button"
                           >
                             キャンセル
@@ -211,11 +211,11 @@
 
                         <button
                           th:unless="${chatLog.deleted}"
-                          class="edit-button btn btn-outline-success btn-sm"
+                          class="edit-button"
                           type="button"
                           style="display: none"
                         >
-                          編集
+                          <img th:src="@{/images/hennsuu.png}" alt="送信" style="width: 25px; height: auto" />
                         </button>
 
                         <!-- 削除用フォーム -->
@@ -225,11 +225,11 @@
                           <input type="hidden" name="action" value="delete" />
                           <button
                             th:unless="${chatLog.deleted}"
-                            class="delete-button btn btn-outline-danger btn-sm"
+                            class="delete-button"
                             type="button"
                             style="display: none"
                           >
-                            削除
+                            <img th:src="@{/images/gomi.png}" alt="送信" style="width: 25px; height: auto" />
                           </button>
                         </form>
                       </div>

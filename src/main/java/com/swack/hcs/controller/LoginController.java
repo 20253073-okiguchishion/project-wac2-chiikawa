@@ -20,20 +20,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class LoginController implements Loggable {
 
-  private final UserRepository userRepository;
-
-  private final ChatRepository chatRepository;
-
   @Autowired
   private UserService userService;
 
   @Autowired
   private LoginService loginService;
-
-  LoginController(ChatRepository chatRepository, UserRepository userRepository) {
-    this.chatRepository = chatRepository;
-    this.userRepository = userRepository;
-  }
 
   /**
    * ログイン画面表示.

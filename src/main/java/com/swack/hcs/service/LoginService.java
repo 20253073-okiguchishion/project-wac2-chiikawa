@@ -97,13 +97,14 @@ public class LoginService {
     if (isLoginWeek) {
       return "LOCKED";
     }
-    if (!(userService.loginedAtUpdate(this.getLoginedUserId()))) {
+    String loginedUserId = this.getLoginedUserId();
+    if (!(userService.loginedAtUpdate(loginedUserId))) {
       return "DBERROR";
     }
     userService.isLoginTryReset(mailAddress);
 
     if (isLoginStore != null) {
-      userService.loginStore(this.getLoginedUserId());
+      userService.loginStore(loginedUserId);
     }
     return "SUCCESS";
   }
@@ -128,7 +129,7 @@ public class LoginService {
       return "Unknown User(セッション格納無し)";
     }
 
-    return userData.userId();
+    return userData== null ? null : userData.userId();
   }
 
   /**

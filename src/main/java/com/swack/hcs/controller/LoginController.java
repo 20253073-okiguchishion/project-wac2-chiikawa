@@ -70,7 +70,7 @@ public class LoginController implements Loggable {
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
         return "login";
       case "LOCKED":
-        model.addAttribute("errorMsg", "locked:" + mailAddress);
+        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_ACCOUNT_LOCKED);
         return "login";
       case "DBERROR":
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_DB_PROCESS);

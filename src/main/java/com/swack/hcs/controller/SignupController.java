@@ -69,7 +69,7 @@ public class SignupController implements Loggable {
     // 登録処理
     boolean result = userService.insert(name, mailAddress, password);
     if (!result) {
-      model.addAttribute("errorMsg", "登録できませんでした。再度登録し直してください。");
+      model.addAttribute("errorMsg", AppConstants.MSG_ERR_USERS_REGISTER_FAILED);
       return "signup";
     } else {
       //

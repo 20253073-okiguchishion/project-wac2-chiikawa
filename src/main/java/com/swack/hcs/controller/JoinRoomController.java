@@ -33,6 +33,9 @@ public class JoinRoomController implements Loggable {
    */
   @GetMapping("/joinroom")
   public String get(Model model) {
+    if (!loginService.isLogin()) {
+      return "redirect:/login";
+    }
     String userId = loginService.getLoginedUserId();
     List<Room> publicRooms = roomService.getPublicRooms(userId);
     model.addAttribute("publicRooms", publicRooms);
@@ -49,15 +52,22 @@ public class JoinRoomController implements Loggable {
    */
   @PostMapping("/joinroom")
   public String post(@RequestParam(name = "roomId", required = false) List<String> roomIds, Model model) {
-    if (roomIds == null || roomIds.isEmpty()) {
-      model.addAttribute("errorMsg", "参加するルームが選択されていません。");
-      List<Room> publicRooms = roomService.getPublicRooms(loginService.getLoginedUserId());
-      model.addAttribute("publicRooms", publicRooms);
-      return "joinroom";
+    if (!loginService.isLogin()) {
+      return "redirect:/login";
     }
     String userId = loginService.getLoginedUserId();
+    if (roomIds == null || roomIds.isEmpty()) {
+      model.addAttribute("errorMsg", "参加するルームが選択されていません。");
+      model.addAttribute("publicRooms", roomService.getPublicRooms(userId));
+      return "joinroom";
+    }
     for (String roomId : roomIds) {
-      roomService.joinPublicRoom(roomId, userId);
+      boolean joined = roomService.joinPublicRoom(roomId, userId);
+      if (!joined) {
+        model.addAttribute("errorMsg", "参加できないルームが含まれていました。");
+        model.addAttribute("publicRooms", roomService.getPublicRooms(userId));
+        return "joinroom";
+      }
     }
     return "redirect:/?roomId=" + roomIds.get(0);
   }

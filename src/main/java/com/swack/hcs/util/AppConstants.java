@@ -37,7 +37,8 @@ public class AppConstants {
   public static final String MSG_ERR_USERS_ISREGISTERED = "このユーザは登録済みです。入力項目を確認し、登録し直してください。";
   public static final String MSG_ERR_USERS_PARAM_MISTAKE = "ユーザ情報に誤りがあります。入力項目を確認し、再度登録してください。";
   public static final String MSG_INFO_USERS_ENTRY_SUCCESS = "ワークスペースに参加しました。ログインしてください。";
-  public static final String MSG_ERR_USERS_REGISTER_FAILED = "登録できませんでした。再度登録し直してください。"; // ← 追加
+  public static final String MSG_ERR_USERS_REGISTER_FAILED = "登録できませんでした。再度登録し直してください。";
+  public static final String MSG_ERR_LOGIN_ACCOUNT_LOCKED = "アカウントがロックされています。管理者に問い合わせてください。";
 
   /** ルーム作成 */
   public static final String MSG_ERR_ROOM_PRIVATED_ONLY_ADMIN = "非公開ルームは管理者のみ作成可能です。";

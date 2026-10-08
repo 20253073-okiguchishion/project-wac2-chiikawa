@@ -28,7 +28,8 @@ public class AppConstants {
   public static final String MSG_ERR_LOGIN_PARAM_MISTAKE = "メールアドレス、またはパスワードに誤りがあります。入力項目を確認し、再度ログインしてください。";
   public static final String MSG_INFO_BIGIN = "ワークスペースに参加済みの方はログインしてください。初めての方はワークスペースに参加してください。";
   public static final int MAX_LOGIN_ATTEMPTS = 5; // ロックする試行回数
-  public static final int LOGIN_TRY_NOT_FOUND = -1; // logintryに行が無い場合の番兵値（99は避ける：実際の回数と紛れないものを選ぶ）
+  public static final int LOGIN_TRY_NOT_FOUND = -1;
+  public static final int PASSWORD_MIN_LENGTH = 8; 
 
   /** ルーム管理 */
   public static final String MSG_ERR_ROOM_ISREGISTERED = "このルーム名は登録済みです。入力項目を確認し、登録し直してください。";

@@ -134,7 +134,7 @@ public class RoomRepository {
    * 指定されたルーム名に基づいたルームIDを取得する.
    *
    * @param roomName ルーム名
-   * @return ルームID
+   * @return ルームID（該当するルームが存在しない場合はnull）
    */
   public String getRoomIdByName(String roomName) {
     final String sql = "SELECT ROOMID FROM ROOMS WHERE ROOMNAME = :roomName";
@@ -142,7 +142,13 @@ public class RoomRepository {
     Map<String, Object> params = new HashMap<>();
     params.put("roomName", roomName);
 
-    return jdbc.queryForObject(sql, params, String.class);
+    List<Map<String, Object>> resultList = jdbc.queryForList(sql, params);
+
+    if (resultList.isEmpty()) {
+      return null;
+    }
+
+    return (String) resultList.get(0).get("ROOMID");
   }
 
   /**

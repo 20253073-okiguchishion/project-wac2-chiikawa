@@ -1,5 +1,6 @@
 package com.swack.hcs.service;
 
+import com.swack.hcs.controller.AdminController;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -7,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.swack.hcs.bean.UserData;
 import com.swack.hcs.repository.UserRepository;
+import com.swack.hcs.util.AppConstants;
 
 /**
  * ログイン管理の業務ロジッククラス.
@@ -18,6 +20,8 @@ import com.swack.hcs.repository.UserRepository;
 @Service
 public class LoginService {
 
+  private final AdminController adminController;
+
   /** セッションに格納するユーザーデータのキー */
   private final String SESSION_USER_DATA_KEY = "userData";
 
@@ -27,6 +31,13 @@ public class LoginService {
 
   @Autowired
   private UserRepository userRepository;
+
+  @Autowired
+  private UserService userService;
+
+  LoginService(AdminController adminController) {
+    this.adminController = adminController;
+  }
 
   /**
    * ログイン処理.
@@ -47,6 +58,61 @@ public class LoginService {
     setLoginedUserInfo(userData);
 
     return true;
+  }
+
+  /**
+   * ログイン試行処理.
+   *
+   * @param mailAddress メールアドレス
+   * @param password    パスワード
+   * @param isLoginStore 「ログイン状態保持」のチェックが入っていた場合はloginStore、そうでなければnull
+   * @return ログイン結果のステータスを表す文字列
+   */
+  public String attemptLogin(String mailAddress, String password, String isLoginStore) {
+    boolean result = login(mailAddress, password);
+    if (!result) {
+      int loginCount = userService.loginTrySelect(mailAddress);
+      boolean adminCheck = userService.isAdminOnLogin(mailAddress);
+      if (loginCount == 99 || adminCheck) {
+        return "MISMATCH";
+      } else {
+        boolean isLocked = userService.isLocked(mailAddress);
+        if (isLocked) {
+          return "LOCKED";
+        }
+
+        loginCount++;
+
+        if (loginCount >= 5) {
+          userService.accountLock(mailAddress);
+        }
+
+        userService.loginTryUpdate(loginCount, mailAddress);
+
+        if (loginCount >= 5) {
+          return "LOCKED";
+        } else {
+          return "MISMATCH";
+        }
+      }
+    }
+    boolean isPasswordCorrectLocked = userService.isLocked(mailAddress);
+    if (isPasswordCorrectLocked) {
+      return "LOCKED";
+    }
+    boolean isLoginWeek = userService.isLoginWeekCheck(mailAddress);
+    if (isLoginWeek) {
+      return "LOCKED";
+    }
+    if (!(userService.loginedAtUpdate(this.getLoginedUserId()))) {
+      return "DBERROR";
+    }
+    userService.isLoginTryReset(mailAddress);
+
+    if (isLoginStore != null) {
+      userService.loginStore(this.getLoginedUserId());
+    }
+    return "SUCCESS";
   }
 
   /**

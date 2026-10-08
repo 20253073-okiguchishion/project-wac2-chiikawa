@@ -58,11 +58,11 @@ public class LoginController implements Loggable {
   /**
    * ログイン.
    *
-   * @param mailAddress  メールアドレス
-   * @param password     パスワード
+   * @param mailAddress メールアドレス
+   * @param password    パスワード
    * @param isLoginStore 「ログイン状態保持」のチェックが入っていた場合はloginStore、そうでなければnull
-   * @param model        モデル
-   * @return チャット画面
+   * @param model       モデル
+   * @return ログイン成功時はチャット画面、失敗時はログイン画面
    */
   @PostMapping("/login")
   public String login(@RequestParam(name = "mailAddress") String mailAddress,
@@ -70,79 +70,24 @@ public class LoginController implements Loggable {
       @RequestParam(name = "isLoginStore", required = false) String isLoginStore, Model model) {
     log().info("[login:post]mailAddress:" + mailAddress);
 
-    // ログイン処理
-    boolean result = loginService.login(mailAddress, password);
-    if (!result) {
-      // ログイン失敗時に、試行回数がカウントアップ
-      // カウントが５に到達（＝連続５回失敗）したらアカウントをロック
-      // まず、入力されたメールアドレスを基に、DBから当該ユーザーのログイン試行回数を取り出す
-      int loginCount = userService.loginTrySelect(mailAddress);
+    String status = loginService.attemptLogin(mailAddress, password, isLoginStore);
 
-      // 管理者はロックの対象外なので、管理者であるかをチェック
-      boolean adminCheck = userService.isAdminOnLogin(mailAddress);
-
-      // DBとメールアドレスが一致するものがなく、１行も出なかった場合、または管理者である場合
-      if (loginCount == 99 || adminCheck == true) {
+    switch (status) {
+      case "SUCCESS":
+        return "redirect:/?roomId=R0000";
+      case "MISMATCH":
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
         return "login";
-      } else {
-        // ロックされた、または無効なアカウントでログインしようとしていないか検証
-        boolean disabled = userService.isLocked(mailAddress);
-        if (disabled) {
-          model.addAttribute("errorMsg", "disabled:" + mailAddress);
-          return "login";
-        }
-
-        // 試行回数がカウントアップ
-        loginCount++;
-
-        if (loginCount >= 5) {
-          userService.accountLock(mailAddress);
-          model.addAttribute("errorMsg", "locked:" + mailAddress);
-        } else {
-          model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
-        }
-
-        // 当該ユーザーの試行回数を保存
-        userService.loginTryUpdate(loginCount, mailAddress);
+      case "LOCKED":
+        model.addAttribute("errorMsg", "locked:" + mailAddress);
         return "login";
-
-      }
-
-    } else {
-      // メールアドレスもパスワードも一致した場合でも、ロックされた、または無効なアカウントでログインしようとしていないか検証
-      boolean disabled = userService.isLocked(mailAddress);
-      if (disabled) {
-        model.addAttribute("errorMsg", "disabled:" + mailAddress);
+      case "DBERROR":
+        model.addAttribute("errorMsg", AppConstants.MSG_ERR_DB_PROCESS);
         return "login";
-      }
+      default:
+        model.addAttribute("errorMsg", AppConstants.MSG_ERR_SYSTEM);
+        return "login";
     }
-
-    // 最終ログインから３週間経過しているか？
-    boolean weeksCheck = userService.loginWeekCheck(mailAddress);
-
-    if (weeksCheck) {
-      // ３週間経過していた場合はアカウントをロック
-      userService.accountLock(mailAddress);
-      model.addAttribute("errorMsg", "locked:" + mailAddress);
-      return "login";
-    }
-
-    // ここまで来たら、最終ログイン日を更新
-    if (!(userService.logined_at_update(loginService.getLoginedUserId()))) {
-      model.addAttribute("errorMsg", AppConstants.MSG_ERR_DB_PROCESS);
-      return "login";
-    }
-
-    // ログイン試行回数をリセット
-    userService.loginTryReset(mailAddress);
-
-    // 「ログイン状態保持」のチェックが入っているか？
-    if (isLoginStore != null) {
-      userService.loginStore(loginService.getLoginedUserId());
-    }
-
-    return "redirect:/?roomId=R0000";
   }
 
   /**

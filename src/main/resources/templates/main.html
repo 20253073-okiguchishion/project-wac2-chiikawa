@@ -86,16 +86,12 @@
               <br />
             </div>
           </details>
-            <div class="btn-center">
-              <button type="button" class="btn-star" onclick="location.href='staredShow'">
-                スターメッセージ一覧
-              </button>
-            </div>
-            <div class="btn-center" th:if="${user.role == 'ADMIN'}">
-              <button type="button" class="btn-star" onclick="location.href='admin'">
-                管理者画面
-              </button>
-            </div>
+          <div class="btn-center">
+            <a href="staredShow" class="btn-pop">☆スターメッセージ一覧</a>
+          </div>
+          <div class="btn-center">
+            <a href="admin" class="btn-pop" th:if="${user.role == 'ADMIN' }">管理者画面</a>
+          </div>
         </div>
         <!--left -->
         <div class="contents">
@@ -126,51 +122,53 @@
                 <div class="log-box">
                   <!-- スター機能 -->
                   <div class="log-box-star">
-                    <form
-                      class="star-form"
-                      th:action="@{/main}"
-                      method="post"
-                      style="display: inline"
-                    >
-                      <input
-                        type="hidden"
-                        class="star-roomId"
-                        name="roomId"
-                        th:value="${chatLog.roomId}"
-                      />
-                      <input
-                        type="hidden"
-                        class="star-chatLogId"
-                        name="chatLogId"
-                        th:value="${chatLog.chatLogId}"
-                      />
-
-                      <!-- スターの変化 -->
-                      <th:block th:if="${isStaredList[status.index].isStared}">
-                        <input type="hidden" class="star-action" name="action" value="starDelete" />
-                        <button
-                          type="submit"
-                          class="star-button"
-                          style="color: gold; background: none; border: none; cursor: pointer"
-                        >
-                          ★
-                        </button>
-                      </th:block>
-                      <th:block th:unless="${isStaredList[status.index].isStared}">
-                        <input type="hidden" class="star-action" name="action" value="star" />
-                        <button
-                          type="submit"
-                          class="star-button"
-                          style="color: black; background: none; border: none; cursor: pointer"
-                        >
-                          ☆
-                        </button>
-                      </th:block>
-                    </form>
                     <span th:text="${chatLog.userName}">#userName</span>
                     <span class="log-time"
                       >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
                     >
+                    <span th:if="${chatLog.deleted == false}">
+                      <form
+                        class="star-form"
+                        th:action="@{/main}"
+                        method="post"
+                        style="display: inline"
+                      >
+                        <input
+                          type="hidden"
+                          class="star-roomId"
+                          name="roomId"
+                          th:value="${chatLog.roomId}"
+                        />
+                        <input
+                          type="hidden"
+                          class="star-chatLogId"
+                          name="chatLogId"
+                          th:value="${chatLog.chatLogId}"
+                        />
+
+                        <!-- スターの変化 -->
+                        <th:block th:if="${isStaredList[status.index].isStared}">
+                          <input type="hidden" class="star-action" name="action" value="starDelete" />
+                          <button
+                            type="submit"
+                            class="star-button"
+                            style="color: gold; background: none; border: none; cursor: pointer"
+                          >
+                            ★
+                          </button>
+                        </th:block>
+                        <th:block th:unless="${isStaredList[status.index].isStared}">
+                          <input type="hidden" class="star-action" name="action" value="star" />
+                          <button
+                            type="submit"
+                            class="star-button"
+                            style="color: black; background: none; border: none; cursor: pointer"
+                          >
+                            ☆
+                          </button>
+                        </th:block>
+                      </form>
+                    </span>
                   </div>
 
                   <!-- メッセージ-->
@@ -191,9 +189,9 @@
                           <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                           <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                           <input type="hidden" name="action" value="edit" />
-                          <button class="btn btn-primary btn-sm" type="submit">更新</button>
+                          <button class="btn btn-outline-primary btn-sm" type="submit">更新</button>
                           <button
-                            class="cancel-button btn btn-secondary btn-sm"
+                            class="cancel-button btn btn-outline-secondary btn-sm"
                             type="button"
                           >
                             キャンセル
@@ -211,11 +209,11 @@
 
                         <button
                           th:unless="${chatLog.deleted}"
-                          class="edit-button"
+                          class="edit-button btn btn-outline-success btn-sm"
                           type="button"
                           style="display: none"
                         >
-                          <img th:src="@{/images/hennsuu.png}" alt="送信" style="width: 25px; height: auto" />
+                          編集
                         </button>
 
                         <!-- 削除用フォーム -->
@@ -225,11 +223,11 @@
                           <input type="hidden" name="action" value="delete" />
                           <button
                             th:unless="${chatLog.deleted}"
-                            class="delete-button"
+                            class="delete-button btn btn-outline-danger btn-sm"
                             type="button"
                             style="display: none"
                           >
-                            <img th:src="@{/images/gomi.png}" alt="送信" style="width: 25px; height: auto" />
+                            削除
                           </button>
                         </form>
                       </div>

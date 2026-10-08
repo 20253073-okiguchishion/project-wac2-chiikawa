@@ -58,10 +58,10 @@ public class LoginController implements Loggable {
   /**
    * ログイン.
    *
-   * @param mailAddress メールアドレス
-   * @param password    パスワード
+   * @param mailAddress  メールアドレス
+   * @param password     パスワード
    * @param isLoginStore 「ログイン状態保持」のチェックが入っていた場合はloginStore、そうでなければnull
-   * @param model       モデル
+   * @param model        モデル
    * @return ログイン成功時はチャット画面、失敗時はログイン画面
    */
   @PostMapping("/login")

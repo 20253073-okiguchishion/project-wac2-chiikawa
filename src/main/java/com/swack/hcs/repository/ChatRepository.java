@@ -411,7 +411,7 @@ public class ChatRepository {
    * @return 部屋ID一覧
    */
   public String getAllRoomIds() {
-    final String SQL = "SELECT DISTINCT roomid FROM chatlog";
+    final String SQL = "SELECT DISTINCT roomid FROM chatlog ORDER BY roomid";
 
     List<Map<String, Object>> resultList = jdbc_without_params.queryForList(SQL);
     StringBuilder rooms = new StringBuilder();

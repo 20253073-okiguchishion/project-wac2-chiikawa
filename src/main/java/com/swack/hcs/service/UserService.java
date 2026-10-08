@@ -120,7 +120,7 @@ public class UserService {
    *
    * @return 処理の結果
    */
-  public boolean loginTryReset(String mailAddress) {
+  public boolean isLoginTryReset(String mailAddress) {
     int rows = userRepository.loginTryReset(mailAddress);
 
     if (rows == 1) {
@@ -267,7 +267,7 @@ public class UserService {
    *
    * @return 検証結果
    */
-  public boolean loginWeekCheck(String mailAddress) {
+  public boolean isLoginWeekCheck(String mailAddress) {
     boolean result = userRepository.loginWeekCheck(mailAddress);
 
     return result;
@@ -275,11 +275,11 @@ public class UserService {
 
   /**
    * ロックされたアカウントでログインしようとしていないか検証
-   * 有効性が N ＝無効になっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
+   * LOCKEDになっている、つまり当アカウントがロックされていた場合に、表示するメッセージを制御します。
    *
    * @param mailAddress メールアドレス
    *
-   * @return 入力されたメールアドレスの行の、有効性（enabled）が N ならtrue、そうでなければfalse
+   * @return 入力されたメールアドレスの行の、LOCKEDが Y ならtrue、そうでなければfalse
    */
   public boolean isLocked(String mailAddress) {
     boolean result = userRepository.isLocked(mailAddress);
@@ -294,7 +294,7 @@ public class UserService {
    *
    * @return 成功可否
    */
-  public boolean logined_at_update(String userId) {
+  public boolean loginedAtUpdate(String userId) {
     int rows = userRepository.logined_at_update(userId);
 
     if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
@@ -370,9 +370,9 @@ public class UserService {
   /**
    * パスワードの妥当性を検証する.
    *
-   * @param userId ユーザーＩＤ
+   * @param userId          ユーザーＩＤ
    * @param currentPassword 現在のパスワード
-   * @param newPassword 新しいパスワード
+   * @param newPassword     新しいパスワード
    * @return パスワード変更が成功した場合はtrue、失敗した場合はfalse
    */
   public boolean changePassword(String userId, String currentPassword, String newPassword) {

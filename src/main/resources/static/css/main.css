@@ -107,7 +107,7 @@
 /* メインコンテンツ内のログアイコン内のimg要素のスタイリング */
 .contents-main .log-icon img {
   width: 50px; /* 幅を50pxに設定 */
-  border-radius: 25px; /* 角を丸める（円形に） */
+  border-radius: 25px; /* 角丸 */
 }
 
 .contents-main .log-box {
@@ -383,6 +383,7 @@
   display: inline-block;
   width: 900px;
   height: auto;
+  word-break: break-all;
 }
 
 .edit-button {
@@ -420,7 +421,7 @@
 .reaction-btn {
   margin-bottom: 10px; /* 下側のマージンを5pxに設定 */
   position: relative;
-  border-radius: 100px; /*角の丸み*/
+  border-radius: 100px; /*角丸*/
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -608,5 +609,26 @@
 .message-text {
   padding-top: 5px;
   word-break: break-all;
-  max-width: 92%;
+  max-width: 1110px;
+  padding: 3px 8px;
+}
+
+.edit-form-message {
+  display: inline-block;
+  width: 1110px;
+  height: 34px;
+  min-height: 34px;
+  overflow-y: hidden;
+  word-break: break-all;
+  vertical-align: middle;
+  resize: none;
+  padding: 4px 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.btn-update {
+  margin-top: 10px;
+  margin-bottom: 5px;
 }

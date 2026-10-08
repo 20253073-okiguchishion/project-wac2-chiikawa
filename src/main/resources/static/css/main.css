@@ -629,6 +629,8 @@
 }
 
 .btn-update {
+  float: right;
   margin-top: 10px;
   margin-bottom: 5px;
+  margin-left: 12px;
 }

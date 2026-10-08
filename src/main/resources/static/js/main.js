@@ -145,12 +145,28 @@ window.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-document.querySelectorAll(".reaction-btn").forEach((button) => {
-  button.addEventListener("click", function (e) {
-    e.preventDefault();
-    const form = this.closest("form");
-    const formData = new FormData(form);
-    formData.append("reactionType", this.value);
-    fetch(form.action, { method: "POST", body: formData }).then(() => location.reload());
+//編集
+const resizeTextarea = (textarea) => {
+  textarea.style.height = 'auto';
+  textarea.style.height = textarea.scrollHeight + 'px';
+};
+document.addEventListener('click', (event) => {
+  const isEditButton = event.target.closest('button') || event.target.closest('a');
+  if (isEditButton) {
+    setTimeout(() => {
+      document.querySelectorAll('.edit-form-message').forEach(textarea => {
+        resizeTextarea(textarea);
+      });
+    }, 10);
+  }
+});
+const formObserver = new MutationObserver(() => {
+  document.querySelectorAll('.edit-form-message').forEach(textarea => {
+    if (textarea.dataset.listenerAdded === "true") return;
+
+    textarea.addEventListener('input', () => resizeTextarea(textarea));
+    textarea.dataset.listenerAdded = "true";
   });
 });
+
+formObserver.observe(document.body, { childList: true, subtree: true });

@@ -181,23 +181,28 @@
                       <!-- 編集用フォーム（インラインで切り替え） -->
                       <div class="edit-form" style="display: none">
                         <form class="edit-main-form" th:action="@{/main}" method="post">
-                          <input
-                            type="text"
+                          <textarea
                             class="edit-form-message"
                             name="message"
-                            th:value="${chatLog.message}"
+                            th:text="${chatLog.message}"
                             th:placeholder="${chatLog.message}"
-                          />
+                            rows="1"
+                            style="height: auto;"
+                            oninput="autoResize(this)"
+                            onfocus="autoResize(this)"
+                          ></textarea>
                           <input type="hidden" name="chatLogId" th:value="${chatLog.chatLogId}" />
                           <input type="hidden" name="roomId" th:value="${chatLog.roomId}" />
                           <input type="hidden" name="action" value="edit" />
-                          <button class="btn btn-primary btn-sm" type="submit">更新</button>
-                          <button
-                            class="cancel-button btn btn-secondary btn-sm"
-                            type="button"
-                          >
-                            キャンセル
-                          </button>
+                          <div>
+                            <button class="btn btn-primary btn-sm btn-update" type="submit">更新</button>
+                            <button
+                              class="cancel-button btn btn-secondary btn-sm btn-update"
+                              type="button"
+                            >
+                              キャンセル
+                            </button>
+                          </div>
                         </form>
                       </div>
                       <!-- ボタンエリア（ユーザー一致時のみJSで表示、管理者はすべて表示）-->

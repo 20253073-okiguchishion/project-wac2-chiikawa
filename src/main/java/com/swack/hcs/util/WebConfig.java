@@ -40,7 +40,8 @@ public class WebConfig implements WebMvcConfigurer {
             "/signup", // 新規登録処理
             "/css/**", // CSSファイル
             "/js/**", // JavaScriptファイル
-            "/images/**" // 画像ファイル
+            "/images/**", // 画像ファイル
+            "/credit" // クレジット表記ページ
         );
   }
 

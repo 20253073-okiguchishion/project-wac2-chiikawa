@@ -122,51 +122,53 @@
                 <div class="log-box">
                   <!-- スター機能 -->
                   <div class="log-box-star">
-                    <form
-                      class="star-form"
-                      th:action="@{/main}"
-                      method="post"
-                      style="display: inline"
-                    >
-                      <input
-                        type="hidden"
-                        class="star-roomId"
-                        name="roomId"
-                        th:value="${chatLog.roomId}"
-                      />
-                      <input
-                        type="hidden"
-                        class="star-chatLogId"
-                        name="chatLogId"
-                        th:value="${chatLog.chatLogId}"
-                      />
-
-                      <!-- スターの変化 -->
-                      <th:block th:if="${isStaredList[status.index].isStared}">
-                        <input type="hidden" class="star-action" name="action" value="starDelete" />
-                        <button
-                          type="submit"
-                          class="star-button"
-                          style="color: gold; background: none; border: none; cursor: pointer"
-                        >
-                          ★
-                        </button>
-                      </th:block>
-                      <th:block th:unless="${isStaredList[status.index].isStared}">
-                        <input type="hidden" class="star-action" name="action" value="star" />
-                        <button
-                          type="submit"
-                          class="star-button"
-                          style="color: black; background: none; border: none; cursor: pointer"
-                        >
-                          ☆
-                        </button>
-                      </th:block>
-                    </form>
                     <span th:text="${chatLog.userName}">#userName</span>
                     <span class="log-time"
                       >[<span th:text="${chatLog.createdAt}">#createdAt</span>]</span
                     >
+                    <span th:if="${chatLog.deleted == false}">
+                      <form
+                        class="star-form"
+                        th:action="@{/main}"
+                        method="post"
+                        style="display: inline"
+                      >
+                        <input
+                          type="hidden"
+                          class="star-roomId"
+                          name="roomId"
+                          th:value="${chatLog.roomId}"
+                        />
+                        <input
+                          type="hidden"
+                          class="star-chatLogId"
+                          name="chatLogId"
+                          th:value="${chatLog.chatLogId}"
+                        />
+
+                        <!-- スターの変化 -->
+                        <th:block th:if="${isStaredList[status.index].isStared}">
+                          <input type="hidden" class="star-action" name="action" value="starDelete" />
+                          <button
+                            type="submit"
+                            class="star-button"
+                            style="color: gold; background: none; border: none; cursor: pointer"
+                          >
+                            ★
+                          </button>
+                        </th:block>
+                        <th:block th:unless="${isStaredList[status.index].isStared}">
+                          <input type="hidden" class="star-action" name="action" value="star" />
+                          <button
+                            type="submit"
+                            class="star-button"
+                            style="color: black; background: none; border: none; cursor: pointer"
+                          >
+                            ☆
+                          </button>
+                        </th:block>
+                      </form>
+                    </span>
                   </div>
 
                   <!-- メッセージ-->

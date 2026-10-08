@@ -295,7 +295,7 @@ public class UserService {
    * @return 成功可否
    */
   public boolean loginedAtUpdate(String userId) {
-    int rows = userRepository.logined_at_update(userId);
+    int rows = userRepository.loginedAtUpdate(userId);
 
     if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
       return false;

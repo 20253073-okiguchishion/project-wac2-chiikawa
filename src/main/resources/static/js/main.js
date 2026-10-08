@@ -145,6 +145,16 @@ window.addEventListener("DOMContentLoaded", function () {
   }
 });
 
+document.querySelectorAll(".reaction-btn").forEach((button) => {
+  button.addEventListener("click", function (e) {
+    e.preventDefault();
+    const form = this.closest("form");
+    const formData = new FormData(form);
+    formData.append("reactionType", this.value);
+    fetch(form.action, { method: "POST", body: formData }).then(() => location.reload());
+  });
+});
+
 //編集
 const resizeTextarea = (textarea) => {
   textarea.style.height = 'auto';

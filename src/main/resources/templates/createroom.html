@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
@@ -9,7 +9,10 @@
     <script src="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.js"></script>
 
     <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.css">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/multiple-select@1.5.2/dist/multiple-select.min.css"
+    />
 
     <title>Swack - ルーム作成画面</title>
 
@@ -30,56 +33,69 @@
   <body>
     <div class="container w-100 h-100" style="max-width: 700px">
       <div class="card">
-      <h2 id="pageTitle" class="fw-bold mt-4">ルームを作成する</h2>
-      <p>
-        ルームとはメンバーがコミュニケーションを取る場所です。特定のトピックに基づいてルームを作ると良いでしょう
-        (例: #営業)。
-      </p>
+        <h2 id="pageTitle" class="fw-bold mt-4">ルームを作成する</h2>
+        <p>
+          ルームとはメンバーがコミュニケーションを取る場所です。特定のトピックに基づいてルームを作ると良いでしょう
+          (例: #営業)。
+        </p>
 
-      <form method="post" th:action="@{/createroom}">
-        <div class="form-check form-switch mt-4" th:if="${isAdmin}">
-          <input type="checkbox" id="chk" name="privated" class="form-check-input"/>
-          <label class="fw-bolder fs-5 lh-1 d-block"
-            ><span id="check_label">パブリック</span></label
-          >
-          <br>
-          <p id="check_text" class="mt-2">
-            このルームは、ワークスペースのメンバーであれば誰でも閲覧・参加することができます。
-          </p>
-        </div>
-
-        <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
-
-        <div class="form-group">
-          <label class="form-label">名前</label>
-          <input
-            type="text"
-            id="name"
-            name="roomName"
-            class="form-control"
-            placeholder="# 例:営業"
-            autofocus
-          />
-          <span class="text-secondary ms-2">ルームの名前を入力してください。</span>
-        </div>
-
-        <!-- ユーザー招待 -->
-          <div class="form-group mt-5">
-              <label class="fw-bolder">メンバーを招待する</label>
-              <br>
-              <select id="list" name="inviteUserIds" multiple="multiple">
-                <option th:each="user : ${users}" th:text="${user.userName}" th:value="${user.userId}">#username</option>
-              </select>
-              <br>
-              <span class="text-secondary ms-2">ルームに招待したいメンバーを選んでください。</span>
+        <form method="post" th:action="@{/createroom}">
+          <div class="form-check form-switch mt-4" th:if="${isAdmin}">
+            <input type="checkbox" id="chk" name="privated" class="form-check-input" />
+            <label class="fw-bolder fs-5 lh-1 d-block"
+              ><span id="check_label">パブリック</span></label
+            >
+            <br />
+            <p id="check_text" class="mt-2">
+              このルームは、ワークスペースのメンバーであれば誰でも閲覧・参加することができます。
+            </p>
           </div>
 
-        <div class="float-end mt-3">
-          <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
-            <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
-          </a>
+          <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
+
+          <div class="form-group">
+            <label class="form-label">名前</label>
+            <input
+              type="text"
+              id="name"
+              name="roomName"
+              class="form-control"
+              placeholder="# 例:営業"
+              autofocus
+            />
+            <span class="text-secondary ms-2">ルームの名前を入力してください。</span>
+          </div>
+
+          <!-- ユーザー招待 -->
+          <div class="form-group mt-5">
+            <label class="fw-bolder">メンバーを招待する</label>
+            <br />
+            <select id="list" name="inviteUserIds" multiple="multiple">
+              <option
+                th:each="user : ${users}"
+                th:text="${user.userName}"
+                th:value="${user.userId}"
+              >
+                #username
+              </option>
+            </select>
+            <br />
+            <span class="text-secondary ms-2">ルームに招待したいメンバーを選んでください。</span>
+          </div>
+
+          <div class="float-end mt-3">
+            <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
+              <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
+            </a>
             <!-- モーダルウィンドウ -->
-            <div class="modal fade" id="Modal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
+            <div
+              class="modal fade"
+              id="Modal"
+              tabindex="-1"
+              role="dialog"
+              aria-labelledby="ModalLabel"
+              aria-hidden="true"
+            >
               <div class="modal-dialog" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -89,17 +105,25 @@
                     <p>入力した内容は保存されません</p>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal" >いいえ</button>
-                    <button type="button" class="btn btn-danger btn-pop" onclick="location.href='/'">はい</button>
+                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
+                      いいえ
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-pop"
+                      onclick="location.href = '/'"
+                    >
+                      はい
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
-          <button id="send" class="btn btn-secondary" disabled>ルームを作成する</button>
-        </div>
-      </form>
+            <button id="send" class="btn btn-secondary" disabled>ルームを作成する</button>
+          </div>
+        </form>
+      </div>
     </div>
-  </div>
     <!-- container -->
 
     <!-- CDN : Bootstrap Bundle with Popper -->

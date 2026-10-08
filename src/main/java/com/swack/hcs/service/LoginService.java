@@ -68,26 +68,32 @@ public class LoginService {
       boolean adminCheck = userService.isAdminOnLogin(mailAddress);
       if (loginCount == AppConstants.LOGIN_TRY_NOT_FOUND || adminCheck) {
         return "MISMATCH";
-      } else {
-        boolean isLocked = userService.isLocked(mailAddress);
-        if (isLocked) {
-          return "LOCKED";
-        }
-
-        loginCount++;
-
-        if (loginCount >= AppConstants.MAX_LOGIN_ATTEMPTS) {
-          userService.accountLock(mailAddress);
-        }
-
-        userService.loginTryUpdate(loginCount, mailAddress);
-
-        if (loginCount >= AppConstants.MAX_LOGIN_ATTEMPTS) {
-          return "LOCKED";
-        } else {
-          return "MISMATCH";
-        }
       }
+
+      boolean isEnabled = userService.isEnabledByMailAddress(mailAddress);
+      if (!isEnabled) {
+        return "WITHDRAWN";
+      }
+
+      boolean isLocked = userService.isLocked(mailAddress);
+      if (isLocked) {
+        return "LOCKED";
+      }
+
+      loginCount++;
+
+      if (loginCount >= AppConstants.MAX_LOGIN_ATTEMPTS) {
+        userService.accountLock(mailAddress);
+      }
+
+      userService.loginTryUpdate(loginCount, mailAddress);
+
+      if (loginCount >= AppConstants.MAX_LOGIN_ATTEMPTS) {
+        return "LOCKED";
+      } else {
+        return "MISMATCH";
+      }
+
     }
     boolean isPasswordCorrectLocked = userService.isLocked(mailAddress);
     if (isPasswordCorrectLocked) {

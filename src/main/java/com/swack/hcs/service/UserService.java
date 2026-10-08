@@ -393,4 +393,15 @@ public class UserService {
       return true;
     }
   }
+
+  /**
+   * 指定されたメールアドレスに基づいて、ユーザーが有効な状態であるか検証する.
+   *
+   * @param mailAddress メールアドレス
+   *
+   * @return 有効な状態であればtrue、無効な状態であればfalse
+   */
+  public boolean isEnabledByMailAddress(String mailAddress) {
+    return userRepository.isEnabledByMailAddress(mailAddress);
+  }
 }

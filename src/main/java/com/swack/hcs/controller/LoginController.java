@@ -75,6 +75,9 @@ public class LoginController implements Loggable {
       case "DBERROR":
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_DB_PROCESS);
         return "login";
+      case "WITHDRAWN":
+        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_ACCOUNT_WITHDRAWN);
+        return "login";
       default:
         model.addAttribute("errorMsg", AppConstants.MSG_ERR_SYSTEM);
         return "login";

@@ -2,7 +2,6 @@
 
 /* login.jspのスタイリング */
 
-
 /* バナーのスタイル設定 */
 .login_banner {
   background-color: #efefef; /* 背景色を薄灰色に設定 */
@@ -10,7 +9,7 @@
   border-bottom: 1px solid #ccc; /* 下部に1pxの白色の境界線を設定 */
   color: black; /* テキストの色を白に設定 */
   text-align: center; /* テキストを中央揃えに設定 */
-  padding: 12px ; /* 上下の内側の余白を10pxに設定 */
+  padding: 12px; /* 上下の内側の余白を10pxに設定 */
   font-size: 20px; /* フォントサイズを20pxに設定 */
   font-weight: bold; /* フォントの太さを太字に設定 */
 }
@@ -18,10 +17,10 @@
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(#2f62ef96, #d406ae40);/*背景色*/
+  background: linear-gradient(#2f62ef96, #d406ae40); /*背景色*/
   min-height: 100vh;
-  background-attachment: fixed;/*背景を固定*/
-  overflow: hidden;/*スクロールできないように設定*/
+  background-attachment: fixed; /*背景を固定*/
+  overflow: hidden; /*スクロールできないように設定*/
 }
 /* コンテナのスタイル設定 */
 .container {
@@ -29,7 +28,7 @@ body {
   max-width: 500px; /* 最大幅を500pxに制限 */
   height: 100%; /* 高さを親要素と同じに設定 */
   margin: auto; /* 上下左右のマージンを自動で均等に設定（中央寄せ） */
-  background-color: transparent;/*背景透明*/
+  background-color: transparent; /*背景透明*/
 }
 
 /* コンテナ内のh1およびh2要素のスタイル */
@@ -77,7 +76,6 @@ h2 {
   margin-top: 20px; /* 上部のマージンを20pxに設定 */
   background-color: #ffffff; /* 背景色を白色に設定 */
   color: rgba(44, 45, 48, 0.75); /* テキストの色を灰色に設定 */
-
 }
 
 .card input[type="checkbox"] {
@@ -85,36 +83,35 @@ h2 {
   margin-left: 0 !important; /* 上下左右のマージンを0pxに設定 */
   margin-right: 5px !important; /* 上下左右のマージンを5pxに設定 */
   margin-bottom: 15px !important; /* 上下左右のマージンを15pxに設定 */
- /* 上下左右のマージンを10pxに設定 */
-  appearance: none;           /*Bootstrap消去 */
+  /* 上下左右のマージンを10pxに設定 */
+  appearance: none; /*Bootstrap消去 */
   float: left;
   margin: 0;
-  width: 15px !important;/*幅と高さを正方形*/
-  height: 15px !important;/*幅と高さを正方形*/
+  width: 15px !important; /*幅と高さを正方形*/
+  height: 15px !important; /*幅と高さを正方形*/
   background-color: #ffffff !important;
-  border: solid 1px #9AA0A5 !important;/* 枠線 */
+  border: solid 1px #9aa0a5 !important; /* 枠線 */
   position: relative; /*位置指定*/
   cursor: pointer; /*カーソルポインター*/
-
 }
 
 .card input[type="checkbox"]:checked {
   background-color: #00a2ff !important; /*水色*/
-  border: none !important;/*枠線削除 */
+  border: none !important; /*枠線削除 */
   display: flex !important;
-  align-items: center;/* 中央揃え */
-  justify-content: center;/* 中央揃え */
+  align-items: center; /* 中央揃え */
+  justify-content: center; /* 中央揃え */
 }
 
 .card span {
   float: left; /* 左寄せに設定 */
-  margin-top: 2px ; /* 上部のマージンを2pxに設定 */
+  margin-top: 2px; /* 上部のマージンを2pxに設定 */
   margin-left: 0; /* 左部のマージンを0pxに設定 */
   font-size: 0.9em; /* フォントサイズを0.9emに設定 */
 }
 
-.card input{
-  border-radius: 4px;/*角の丸み*/
+.card input {
+  border-radius: 4px; /*角の丸み*/
 }
 
 /* サインアップ*/
@@ -142,8 +139,10 @@ h2 {
   display: inline-block;
   padding: 0.25em 0.5em;
   text-decoration: none;
-  border-radius: 4px;/*角の丸み*/
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 4px; /*角の丸み*/
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.05);
 }
 
 #buttonEye {
@@ -155,4 +154,17 @@ h2 {
   height: 16px;
   cursor: pointer;
   z-index: 10;
+}
+
+/* credit */
+.credit a[type="credit_link"] {
+  text-align: center !important; /* 中央寄せ */
+  display: block; /* ブロック要素として表示 */
+  margin-top: 10px; /* 上部のマージンを10pxに設定 */
+  color: #1264a3; /* テキストの色を青に設定 */
+  text-decoration: none; /* 下線を削除 */
+}
+
+.credit a[type="credit_link"]:hover {
+  text-decoration: underline; /* ホバー時に下線を表示 */
 }

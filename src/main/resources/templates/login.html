@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
@@ -12,7 +12,7 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
-    <link href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" rel="stylesheet">
+    <link href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" rel="stylesheet" />
     <link rel="icon" href="../static/images/favicon.ico" th:href="@{/images/favicon.ico}" />
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}" />
     <link rel="stylesheet" href="../static/css/login.css" th:href="@{/css/login.css}" />
@@ -28,21 +28,53 @@
         <form id="loginForm" th:action="login" method="post">
           <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" />
           <div class="position-relative mb-3">
-            <input type="password" id="password" name="password" placeholder="パスワード" style="padding-right: 2.5rem;" />
-            <span id="buttonEye" class="fa fa-eye position-absolute top-50 translate-middle-y end-0 me-3" onclick="pushHideButton()" style="cursor: pointer; z-index: 10;"></span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="パスワード"
+              style="padding-right: 2.5rem"
+            />
+            <span
+              id="buttonEye"
+              class="fa fa-eye position-absolute top-50 translate-middle-y end-0 me-3"
+              onclick="pushHideButton()"
+              style="cursor: pointer; z-index: 10"
+            ></span>
           </div>
-          <input type="checkbox" id="chk" name="isLoginStore" value="isLoginStore" class="form-check-input" />
+          <input
+            type="checkbox"
+            id="chk"
+            name="isLoginStore"
+            value="isLoginStore"
+            class="form-check-input"
+          />
           <label class="lh-1 d-block">
             <span id="check_label">ログイン状態を保持する</span>
           </label>
-          <button type="submit" id="send" class="btn btn-secondary btn-pop" onclick="checkKeepLogin()" disabled >ログイン</button>
+          <button
+            type="submit"
+            id="send"
+            class="btn btn-secondary btn-pop"
+            onclick="checkKeepLogin()"
+            disabled
+          >
+            ログイン
+          </button>
         </form>
       </div>
 
-      <div >
-        <p class="signup">アカウントを持っていない方は<a type="signup_link" href="signup"> 新規登録画面へ</a></p>
+      <div>
+        <p class="signup">
+          アカウントを持っていない方は<a type="signup_link" href="signup"> 新規登録画面へ</a>
+        </p>
       </div>
-
+      <!-- credit -->
+      <div>
+        <p class="credit">
+          <a type="credit_link" href="credit">credit</a>
+        </p>
+      </div>
     </div>
     <!-- CDN : Bootstrap Bundle with Popper -->
     <script

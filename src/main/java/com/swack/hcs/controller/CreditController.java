@@ -16,4 +16,14 @@ public class CreditController {
     return "credit";
   }
 
+  /**
+   * クレジット表記ページからログイン画面に戻る
+   *
+   * @return ログイン画面
+   */
+  @GetMapping("/backToLogin")
+  public String backToLogin() {
+    return "login";
+  }
+
 }

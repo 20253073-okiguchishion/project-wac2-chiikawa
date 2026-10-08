@@ -13,6 +13,8 @@ import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.MustLook;
+import com.swack.hcs.bean.MustLookCount;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
 import com.swack.hcs.bean.UserData;
@@ -75,6 +77,8 @@ public class MainController implements Loggable {
     List<ChatUnReaded> chatUnReadedList = chatService.unReadedCount(user.userId());
     List<IsStared> isStaredList = chatService.staredCheck(roomId, user.userId());
     List<LookOrReadedButton> lookOrReadedButtonList = chatService.isMyChat(roomId, user.userId());
+    List<MustLook> mustLookList = chatService.mustLookCheck(roomId, user.userId());
+    List<MustLookCount> mustLookCountList = chatService.unLookedCount(user.userId());
 
     model.addAttribute("user", user);
     model.addAttribute("room", room);
@@ -85,6 +89,8 @@ public class MainController implements Loggable {
     model.addAttribute("chatUnReadedList", chatUnReadedList);
     model.addAttribute("isStaredList", isStaredList);
     model.addAttribute("lookOrReadedButtonList", lookOrReadedButtonList);
+    model.addAttribute("mustLookList", mustLookList);
+    model.addAttribute("mustLookCountList", mustLookCountList);
     return "main";
   }
 
@@ -170,9 +176,9 @@ public class MainController implements Loggable {
   /**
    * メッセージ編集
    *
-   * @param chatLogId チャットID
-   * @param message メッセージ
-   * @param roomId 部屋ID
+   * @param chatLogId          チャットID
+   * @param message            メッセージ
+   * @param roomId             部屋ID
    * @param redirectAttributes
    * @return メッセージ編集後のメイン画面
    */
@@ -199,12 +205,12 @@ public class MainController implements Loggable {
   /**
    * メッセージ削除
    *
-   * @param chatLogId チャットID
-   * @param roomId 部屋ID
+   * @param chatLogId          チャットID
+   * @param roomId             部屋ID
    * @param redirectAttributes
-   * @param model モデル
-   * @param userId ユーザーID
-   * @param isAdmin 管理者かどうかのフラグ
+   * @param model              モデル
+   * @param userId             ユーザーID
+   * @param isAdmin            管理者かどうかのフラグ
    * @return メッセージ削除後のメイン画面
    */
   @PostMapping(value = "/main", params = "action=delete")
@@ -227,9 +233,9 @@ public class MainController implements Loggable {
   /**
    * リアクション更新
    *
-   * @param chatLogId チャットID
-   * @param roomId 部屋ID
-   * @param reactionType リアクションの種類
+   * @param chatLogId          チャットID
+   * @param roomId             部屋ID
+   * @param reactionType       リアクションの種類
    * @param redirectAttributes
    *
    * @return リアクション更新後のメイン画面
@@ -257,7 +263,7 @@ public class MainController implements Loggable {
    * 指定されたメッセージの「見れよ」フラグをON
    * このとき、同一ルーム内で「見れよ」したユーザー以外のすべてのメンバーにメッセージの確認義務が発生します。
    *
-   * @param roomId 部屋ID（メイン画面へのアクセス用）
+   * @param roomId    部屋ID（メイン画面へのアクセス用）
    * @param chatLogId チャットログID
    *
    * @return 「見れよ」フラグがONになった後のメイン画面
@@ -276,7 +282,7 @@ public class MainController implements Loggable {
    * 「見たよ」をマーク
    *
    * @param chatLogId チャットID
-   * @param roomId 部屋ID（メイン画面へのアクセス用）
+   * @param roomId    部屋ID（メイン画面へのアクセス用）
    *
    * @return 「見たよ」をマークした後のメイン画面
    */
@@ -299,12 +305,12 @@ public class MainController implements Loggable {
    * @return 「見れよ」フラグがOFFになった後のメイン画面
    */
   @PostMapping("/lookmeFlgOff")
-  public String lookmeFlgOff(@RequestParam (name = "roomId") String roomId, @RequestParam (name = "chatLogId") int chatLogId) {
+  public String lookmeFlgOff(@RequestParam(name = "roomId") String roomId,
+      @RequestParam(name = "chatLogId") int chatLogId) {
 
     chatService.lookmeFlgOff(chatLogId);
 
     return "redirect:/?roomId=" + roomId;
   }
-
 
 }

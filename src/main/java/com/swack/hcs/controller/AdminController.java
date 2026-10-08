@@ -37,41 +37,29 @@ public class AdminController {
   }
 
   /**
-   * 管理者用画面表示
-   *
-   * （強制退会用）登録されている管理者以外のユーザーを一覧表示
-   *
-   * @param model モデル
-   *
-   * @return 強制退会・ユーザー選択画面（管理者以外のユーザーがいない場合は管理者用画面）
-   *
-   *         （アカウントロック解除用）現在アカウントロックがかかっているユーザーを取得
+   * 管理者用画面表示.
+   * 強制退会用の対象ユーザー一覧と、アカウントロック解除用のロック中ユーザー一覧を併せて表示する.
    *
    * @param model モデル
-   *
-   * @return アカウントロック解除・ユーザー選択画面（ロック中のユーザーがいない場合は管理者用画面）
+   * @return 管理者用画面（管理者でない場合はトップ画面へリダイレクト）
    */
   @GetMapping("/admin")
   public String get(Model model) {
-    // 管理者ログインチェック
-    boolean check = isAdmin();
-    List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
-    List<AdminUserData> users = userService.getNotAdminUsers();
-
     // 管理者ではない場合はアクセス拒否
-    if (!(check)) {
+    if (!isAdmin()) {
       return "redirect:/?roomId=R0000";
     }
 
-    // 管理者以外のユーザーがいない場合
-    if (users.size() == 0) {
+    List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
+    List<AdminUserData> users = userService.getNotAdminUsers();
+
+    if (users.isEmpty()) {
       model.addAttribute("noAdminUsersMsg", "管理者でないユーザーが存在しません。");
     } else {
       model.addAttribute("users", users);
     }
 
-    // アカウントロック解除
-    if (nowLockedUsers.size() == 0) {
+    if (nowLockedUsers.isEmpty()) {
       model.addAttribute("noLockedUsersMsg", "ロック中のユーザーが存在しません。");
     } else {
       model.addAttribute("nowLockedUsers", nowLockedUsers);
@@ -79,28 +67,6 @@ public class AdminController {
 
     return "admin";
   }
-
-  // /**
-  // * （強制退会用）登録されている管理者以外のユーザーを一覧表示
-  // *
-  // * @param model モデル
-  // *
-  // * @return 強制退会・ユーザー選択画面（管理者以外のユーザーがいない場合は管理者用画面）
-  // */
-  // @GetMapping("/admin_user_del")
-  // public String getNotAdminUsers(Model model) {
-  // List<AdminUserData> users = userService.getNotAdminUsers();
-
-  // // 管理者以外のユーザーがいない場合
-  // if (users.size() == 0) {
-  // model.addAttribute("noUsersMsg", "No users.");
-  // return "admin";
-  // } else {
-  // model.addAttribute("users", users);
-  // }
-
-  // return "userDel";
-  // }
 
   /**
    * 指定したユーザーを強制退会
@@ -134,42 +100,26 @@ public class AdminController {
     return "redirect:/admin";
   }
 
-  // /**
-  // * （アカウントロック解除用）現在アカウントロックがかかっているユーザーを取得
-  // *
-  // * @param model モデル
-  // *
-  // * @return アカウントロック解除・ユーザー選択画面（ロック中のユーザーがいない場合は管理者用画面）
-  // */
-  // @GetMapping("/admin_account_unlock")
-  // public String getNowLockedUsers(Model model) {
-  // List<AdminUserData> nowLockedUsers = userService.getNowLockedUsers();
-
-  // if (nowLockedUsers.size() == 0) {
-  // model.addAttribute("noUsersMsg", "No users");
-  // return "admin";
-  // } else {
-  // model.addAttribute("nowLockedUsers", nowLockedUsers);
-  // }
-
-  // return "accountUnlock";
-  // }
-
   /**
-   * アカウントロック解除
+   * アカウントロック解除.
    *
-   * @param userIds ユーザーＩＤ（複数ある場合はカンマ区切り）
-   * @param model   モデル
-   *
+   * @param userIds            ユーザーＩＤ（複数ある場合はカンマ区切り）
+   * @param redirectAttributes リダイレクト属性
+   * @return 管理者画面へリダイレクト（管理者でない場合はトップ画面へリダイレクト）
    */
   @PostMapping(value = "/admin", params = "action=unlock")
-  public String accountUnlock(@RequestParam(name = "unlockUserIds") String userIds, Model model) {
+  public String accountUnlock(@RequestParam(name = "unlockUserIds") String userIds,
+      RedirectAttributes redirectAttributes) {
+    if (!isAdmin()) {
+      return "redirect:/?roomId=R0000";
+    }
+
     boolean result = userService.accountUnlock(userIds);
 
     if (!result) {
-      model.addAttribute("errorMsg", "ユーザーのロックを解除できませんでした。");
+      redirectAttributes.addFlashAttribute("errorMsg", "ユーザーのロックを解除できませんでした。");
     } else {
-      model.addAttribute("message", "正常にロックが解除されました。");
+      redirectAttributes.addFlashAttribute("message", "正常にロックが解除されました。");
     }
 
     return "redirect:/admin";

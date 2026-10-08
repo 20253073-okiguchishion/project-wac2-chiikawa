@@ -70,6 +70,9 @@ public class MainController implements Loggable {
       roomService.joinPublicRoom(roomId, user.userId());
     }
 
+    // ルームにアクセスしたとき、アクセス先の各チャットに未読フラグがついていた場合、削除
+    chatService.deleteUnReaded(roomId, user.userId());
+
     Room room = chatService.getRoom(roomId, user.userId());
     List<Room> roomList = chatService.getRoomList(user.userId());
     List<Room> directList = chatService.getDirectList(user.userId());

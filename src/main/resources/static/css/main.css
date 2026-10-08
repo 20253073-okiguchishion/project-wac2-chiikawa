@@ -200,6 +200,7 @@
   width: 56px; /* 送信ボタンの幅を50pxに設定 */
 }
 
+/*編集ボタンの位置*/
 .action-buttons-wrap {
   flex-shrink: 0;
   position: absolute;
@@ -280,7 +281,7 @@
 .btn-star:active {
   transform: translateY(-1px);
 }
-
+/*削除ボタン*/
 .delete-button {
   background: #ff6b6b;
   color: white;
@@ -304,6 +305,7 @@
   top: 4px;
   box-shadow: 0 2px 0 #c92a2a, 0 4px 6px rgba(0, 0, 0, 0.2);
 }
+/*編集ボタン*/
 .edit-button {
   background: #52ff8f;
   color: white;
@@ -386,42 +388,26 @@
   word-break: break-all;
 }
 
-.edit-button {
-  display: none;
-}
-/*delete-button*/
-.delete-button {
-  display: none;
+/* パスワード変更フォームを右側に配置 */
+#changepasswordForm {
+  margin-left: auto;
+  margin-right: 5px;
 }
 
+/*リアクションボタンリスト*/
 .reaction-buttonList {
   display: flex;
   padding-left: 50px;
 }
 
-.reaction-button button {
-  border: none;
-  background: none;
+/*リアクションボタン非アクティブ時*/
+.reaction-btn {
   cursor: pointer;
   padding-left: 20px;
-}
-
-/* .true-star-submit {
-  font-size: 20px;
-  color: gold;
-  border: none;
-} */
-
-/* パスワード変更フォームを右側に配置 */
-#changepasswordForm {
-  margin-left: auto;
-  margin-right: 5px; /* ログアウトボタンとの間の隙間 */
-}
-
-.reaction-btn {
-  margin-bottom: 10px; /* 下側のマージンを5pxに設定 */
+  background: white;
+  margin-bottom: 10px;
   position: relative;
-  border-radius: 100px; /*角丸*/
+  border-radius: 100px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -435,23 +421,11 @@
   font-weight: bold;
 }
 
+/*ボタンを真ん中にする設定*/
 .btn-center {
   text-align: center;
   padding-bottom: 10px;
   padding-top: 10px;
-}
-.btn-yellow {
-  margin-top: 10px;
-  text-align: center;
-  color: #000000;
-  background-color: #ebe700;
-}
-
-.btn-yellow:hover {
-  margin-top: 10px;
-  text-align: center;
-  color: #000000;
-  background-color: #e0dc00;
 }
 
 /* ボタンアニメーション*/
@@ -591,7 +565,7 @@
   }
 }
 
-
+/*部屋リスト*/
 .list-name.active {
   background-color: #ffffffa9;
   color: #5b73e6;
@@ -605,14 +579,14 @@
   margin-top: 5px;
   margin-bottom: 5px;
 }
-
+/*テキストエリア*/
 .message-text {
   padding-top: 5px;
   word-break: break-all;
   max-width: 1110px;
   padding: 3px 8px;
 }
-
+/*編集エリア*/
 .edit-form-message {
   display: inline-block;
   width: 1110px;

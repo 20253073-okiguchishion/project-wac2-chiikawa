@@ -343,7 +343,7 @@ public class UserRepository {
    * @return 更新された行数
    */
   public int accountLock(String mailAddress) {
-    final String SQL = "UPDATE users SET enabled = 'N' WHERE mailaddress = :mailAddress";
+    final String SQL = "UPDATE users SET locked = 'Y' WHERE mailaddress = :mailAddress";
 
     Map<String, Object> params = new HashMap<>();
     params.put("mailAddress", mailAddress);

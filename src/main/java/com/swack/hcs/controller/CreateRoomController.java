@@ -62,7 +62,6 @@ public class CreateRoomController implements Loggable {
       return "redirect:/login";
     }
     if (roomName == null || roomName.trim().isEmpty() || roomName.length() > 50) {
-      // ルーム名が空または50文字を超える場合、エラーメッセージを設定して部屋作成画面に戻る
       model.addAttribute("errorMessage", AppConstants.MSG_ERR_USERS_PARAM_MISTAKE);
       setCreateRoomModel(model);
       return "createroom";
@@ -71,10 +70,9 @@ public class CreateRoomController implements Loggable {
       // 非公開ルームは管理者のみ作成可能
       model.addAttribute("errorMessage", AppConstants.MSG_ERR_ROOM_PRIVATED_ONLY_ADMIN);
       setCreateRoomModel(model);
-      return "redirect:/?roomId=R0000";
+      return "createroom";
     }
     if (roomService.isRoomNameExists(roomName)) {
-      // ルーム名が既に存在する場合、エラーメッセージを設定して部屋作成画面に戻る
       model.addAttribute("errorMessage", AppConstants.MSG_ERR_ROOM_ISREGISTERED);
       setCreateRoomModel(model);
       return "createroom";

@@ -37,6 +37,11 @@ public class JoinMemberController implements Loggable {
     if (!loginService.isLogin()) {
       return "redirect:/login";
     }
+    String userId = loginService.getLoginedUserId();
+    if (!roomService.isRoomJoined(roomId, userId)) {
+      // 自分が参加していないルームへのアクセスは拒否
+      return "redirect:/?roomId=R0000";
+    }
     model.addAttribute("roomId", roomId);
     List<UserData> joinableUsers = roomService.getJoinableUsers(roomId);
     model.addAttribute("joinableUsers", joinableUsers);
@@ -57,6 +62,10 @@ public class JoinMemberController implements Loggable {
       Model model) {
     if (!loginService.isLogin()) {
       return "redirect:/login";
+    }
+    String userId = loginService.getLoginedUserId();
+    if (!roomService.isRoomJoined(roomId, userId)) {
+      return "redirect:/?roomId=R0000";
     }
     if (userIds == null || userIds.isEmpty()) {
       model.addAttribute("errorMessage", "ユーザーが選択されていません。");

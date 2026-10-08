@@ -12,6 +12,8 @@ import com.swack.hcs.bean.ChatLog;
 import com.swack.hcs.bean.ChatUnReaded;
 import com.swack.hcs.bean.IsStared;
 import com.swack.hcs.bean.LookOrReadedButton;
+import com.swack.hcs.bean.MustLook;
+import com.swack.hcs.bean.MustLookCount;
 import com.swack.hcs.bean.ReactionSummary;
 import com.swack.hcs.bean.Room;
 import com.swack.hcs.bean.StaredChatLog;
@@ -265,6 +267,35 @@ public class ChatService {
       return false;
     }
 
+  }
+
+  /**
+   * 指定のユーザーが、アクセス中のルームの各メッセージに対して確認義務があるか確認
+   * 確認義務のあるメッセージには、投稿者によって「見れよ」がマークされています。
+   * （「見たよ」をマークすると義務が消えます。）
+   *
+   * @param roomId 部屋ID
+   * @param userId ユーザーID
+   *
+   * @return アクセス中のルームの各メッセージに対する確認義務（リスト形式）
+   */
+  public List<MustLook> mustLookCheck(String roomId, String userId) {
+    List<MustLook> mustLookList = chatRepository.mustLookCheck(roomId, userId);
+
+    return mustLookList;
+  }
+
+  /**
+   * ユーザーごと、ルームごとに、「見れよ」がマークされたメッセージに「見たよ」をマークしていない数をカウント
+   *
+   * @param userId ユーザーＩＤ
+   *
+   * @return ユーザーごと、ルームごとに、「見れよ」がマークされたメッセージに「見たよ」をマークしていない数（リスト形式）
+   */
+  public List<MustLookCount> unLookedCount(String userId) {
+    List<MustLookCount> mustLookCountList = chatRepository.unLookedCount(userId);
+
+    return mustLookCountList;
   }
 
   /**

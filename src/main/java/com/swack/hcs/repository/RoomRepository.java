@@ -71,19 +71,38 @@ public class RoomRepository {
   }
 
   /**
-   * ルーム作成時に、作成者を最初のメンバーとしてJOINROOMへ登録する.
+   * ルーム作成時・ダイレクトルーム作成時に、メンバーをJOINROOMへ無条件登録する.
+   * ルームの公開・非公開を問わず登録する（作成者・ダイレクト相手は常にメンバーになるため）.
    *
    * @param roomId 部屋ID
    * @param userId 参加するユーザID
    */
-  public void insertJoinRoom(String roomId, String userId) {
+  public void insertJoinRoomUnconditionally(String roomId, String userId) {
     final String sql = "INSERT INTO JOINROOM (ROOMID, USERID) VALUES (:roomId, :userId)";
-
     Map<String, Object> params = new HashMap<>();
     params.put("roomId", roomId);
     params.put("userId", userId);
-
     jdbc.update(sql, params);
+  }
+
+  /**
+   * 指定された公開ルームに参加する.
+   * 対象ルームが存在し、かつ公開ルーム（PRIVATED = FALSE）である場合のみ登録する.
+   * 非公開ルームや存在しないルームIDが指定された場合は何も登録されない.
+   *
+   * @param roomId 参加するルームID
+   * @param userId 参加するユーザID
+   * @return 参加できた場合はtrue、対象が公開ルームでない・存在しない場合はfalse
+   */
+  public boolean insertJoinRoomIfPublic(String roomId, String userId) {
+    final String sql = "INSERT INTO JOINROOM (ROOMID, USERID) "
+        + "SELECT :roomId, :userId "
+        + "WHERE EXISTS (SELECT 1 FROM ROOMS WHERE ROOMID = :roomId AND PRIVATED = FALSE)";
+    Map<String, Object> params = new HashMap<>();
+    params.put("roomId", roomId);
+    params.put("userId", userId);
+    int row = jdbc.update(sql, params);
+    return row > 0;
   }
 
   /**

@@ -53,9 +53,10 @@ public class RoomService {
     String roomId = generateRoomId();
     Room room = new Room(roomId, roomName, createdUserId, false, privated, 1);
     roomRepository.insertRoom(room);
-    roomRepository.insertJoinRoom(roomId, createdUserId);
+    roomRepository.insertJoinRoomUnconditionally(roomId, createdUserId);
     return room;
   }
+
 
   /**
    * 参加可能な公開ルーム一覧を取得する（自分が参加済みのものは除く）.
@@ -72,9 +73,10 @@ public class RoomService {
    *
    * @param roomId 参加するルームID
    * @param userId 参加するユーザID
+   * @return 参加できた場合はtrue、対象が公開ルームでない・存在しない場合はfalse
    */
-  public void joinPublicRoom(String roomId, String userId) {
-    roomRepository.insertJoinRoom(roomId, userId);
+  public boolean joinPublicRoom(String roomId, String userId) {
+    return roomRepository.insertJoinRoomIfPublic(roomId, userId);
   }
 
   /**
@@ -136,7 +138,7 @@ public class RoomService {
    */
   public void inviteUsers(String roomId, List<String> userIds) {
     for (String userId : userIds) {
-      roomRepository.insertJoinRoom(roomId, userId);
+      roomRepository.insertJoinRoomUnconditionally(roomId, userId);
     }
   }
 
@@ -168,8 +170,6 @@ public class RoomService {
   public Room createDirectRoom(String createdUserId, String targetUserId) {
     String roomId = generateRoomId();
 
-    // ルーム名を、「P(作成者のユーザーID),(招待するユーザーのID1),(招待するユーザーのID2)...」に設定
-    // 招待した分繰り返す
     String[] targets = targetUserId.split(",");
     StringBuilder names = new StringBuilder();
     names.append("P");
@@ -184,11 +184,19 @@ public class RoomService {
     String roomName = names.toString();
     Room room = new Room(roomId, roomName, createdUserId, true, true, memberCount);
     roomRepository.insertRoom(room);
-    roomRepository.insertJoinRoom(roomId, createdUserId);
-    roomRepository.insertJoinRoom(roomId, targetUserId);
+    roomRepository.insertJoinRoomUnconditionally(roomId, createdUserId); // 変更
+    for (String target : targets) {
+      roomRepository.insertJoinRoomUnconditionally(roomId, target); // 変更：ループで全員登録（既出バグも同時修正）
+    }
     return room;
   }
 
+  /**
+   * 指定されたルームIDに基づいたダイレクトルーム情報を取得する.
+   *
+   * @param userId ユーザーId
+   * @return ルーム情報
+   */
   public List<UserData> getDirectUsers(String userId) {
     return roomRepository.getDirectUsers(userId);
   }

@@ -49,7 +49,7 @@
       </header>
       <section class="main">
         <div class="left">
-          <h2>Swack</h2>
+          <h2><strong>Swack</strong></h2>
           <hr />
           <details open>
             <summary>
@@ -72,9 +72,14 @@
               <a href="joindirect"><button class="btn btn-primary btn-sm btn-pop">追加</button></a>
             </summary>
             <div th:each="direct : ${directList}">
-              <a class="list-name" th:href="@{/(roomId=${direct.roomId})}"
-                >🙂 <span th:text="${direct.roomName}">#roomName</span></a
+              <a
+                class="list-name"
+                th:href="@{/(roomId=${direct.roomId})}"
+                th:classappend="${direct.roomId == #strings.toString(param.roomId)} ? 'active' : ''"
               >
+                <span th:unless="${direct.roomId==''}">🙂</span>
+                <span th:text="${direct.roomName}">#roomName</span>
+              </a>
               <br />
             </div>
           </details>

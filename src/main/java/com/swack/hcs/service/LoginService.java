@@ -1,6 +1,5 @@
 package com.swack.hcs.service;
 
-import com.swack.hcs.controller.AdminController;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,8 +19,6 @@ import com.swack.hcs.util.AppConstants;
 @Service
 public class LoginService {
 
-  private final AdminController adminController;
-
   /** セッションに格納するユーザーデータのキー */
   private final String SESSION_USER_DATA_KEY = "userData";
 
@@ -34,10 +31,6 @@ public class LoginService {
 
   @Autowired
   private UserService userService;
-
-  LoginService(AdminController adminController) {
-    this.adminController = adminController;
-  }
 
   /**
    * ログイン処理.

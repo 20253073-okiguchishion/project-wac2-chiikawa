@@ -343,7 +343,7 @@ public class UserRepository {
    * @return 更新された行数
    */
   public int accountLock(String mailAddress) {
-    final String SQL = "UPDATE users SET enabled = 'N' WHERE mailaddress = :mailAddress";
+    final String SQL = "UPDATE users SET locked = 'Y' WHERE mailaddress = :mailAddress";
 
     Map<String, Object> params = new HashMap<>();
     params.put("mailAddress", mailAddress);
@@ -475,7 +475,7 @@ public class UserRepository {
    * @return locked = 'Y' のユーザー一覧（リスト形式）
    */
   public List<AdminUserData> getNowLockedUsers() {
-    final String SQL = "SELECT userid, username FROM users WHERE locked = 'Y' AND role <> 'ADMIN'";
+    final String SQL = "SELECT userid, username FROM users WHERE locked = 'Y' AND role <> 'ADMIN' AND enabled = 'Y'";
 
     List<Map<String, Object>> resultList = unNamedJdbc.queryForList(SQL);
 
@@ -551,6 +551,27 @@ public class UserRepository {
     Map<String, Object> params = new HashMap<>();
     params.put("userId", userId);
     String enabled = jdbc.queryForObject(SQL, params, String.class);
+    return "Y".equals(enabled);
+  }
+
+  /**
+   * 指定されたメールアドレスが有効な状態であるか検証する.
+   * @param mailAddress
+   * @return 有効な状態であればtrue、無効な状態であればfalse
+   */
+  public boolean isEnabledByMailAddress(String mailAddress) {
+    final String SQL = "SELECT ENABLED FROM USERS WHERE MAILADDRESS = :mailAddress";
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("mailAddress", mailAddress);
+
+    List<Map<String, Object>> resultList = jdbc.queryForList(SQL, params);
+
+    String enabled = "";
+    for (Map<String, Object> map : resultList) {
+      enabled = (String) map.get("ENABLED");
+    }
+
     return "Y".equals(enabled);
   }
 }

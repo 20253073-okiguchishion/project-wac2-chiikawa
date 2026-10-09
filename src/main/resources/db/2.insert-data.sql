@@ -16,7 +16,8 @@ INSERT INTO USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, USERIMGPATH, ROLE, E
 ('U0003', '伊藤 裕太',   'yuta@swack.com',    '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
 ('U0004', '高橋 真由子', 'mayuko@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
 ('U0005', '田中 一郎',   'ichiro@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
-('U0006', '渡辺 美咲',   'misaki@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N');
+('U0006', '渡辺 美咲',   'misaki@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0007', '情報 花子',   'hanako@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N');
 
 -- ------------------------------------------------------------
 -- LOGINTRY（USERSと対になる行。新規登録時に loginTrySave() で作成される）
@@ -27,7 +28,8 @@ INSERT INTO LOGINTRY (USERID, MAILADDRESS, ROLE, TRYCOUNT) VALUES
 ('U0003', 'yuta@swack.com',    'USER',  0),
 ('U0004', 'mayuko@swack.com',  'USER',  0),
 ('U0005', 'ichiro@swack.com',  'USER',  0),
-('U0006', 'misaki@swack.com',  'USER',  0);
+('U0006', 'misaki@swack.com',  'USER',  0),
+('U0007', 'hanako@swack.com',  'USER',  0);
 
 -- ------------------------------------------------------------
 -- ROOMS（R0000 = everyone。ログイン後の遷移先 roomId=R0000 に対応）
@@ -49,7 +51,7 @@ INSERT INTO ROOMS (ROOMID, ROOMNAME, CREATEDUSERID, DIRECTED, PRIVATED) VALUES
 -- JOINROOM（everyone は全員参加。他は一部のメンバーのみ）
 -- ------------------------------------------------------------
 INSERT INTO JOINROOM (ROOMID, USERID) VALUES
-('R0000','U0001'),('R0000','U0002'),('R0000','U0003'),('R0000','U0004'),('R0000','U0005'),('R0000','U0006'),
+('R0000','U0001'),('R0000','U0002'),('R0000','U0003'),('R0000','U0004'),('R0000','U0005'),('R0000','U0006'),('R0000', 'U0007'),
 ('R0001','U0001'),('R0001','U0002'),('R0001','U0003'),('R0001','U0005'),
 ('R0002','U0001'),('R0002','U0002'),('R0002','U0004'),('R0002','U0006'),
 ('R0003','U0001'),('R0003','U0002'),('R0003','U0004'),('R0003','U0006'),
@@ -66,12 +68,14 @@ INSERT INTO JOINROOM (ROOMID, USERID) VALUES
 INSERT INTO ROOMS (ROOMID, ROOMNAME, CREATEDUSERID, DIRECTED, PRIVATED) VALUES
 ('R0010', '佐藤 明美', 'U0001', TRUE, TRUE),
 ('R0011', '伊藤 裕太', 'U0001', TRUE, TRUE),
-('R0012', '高橋 真由子', 'U0001', TRUE, TRUE);
+('R0012', '高橋 真由子', 'U0001', TRUE, TRUE),
+('R0013', '情報 花子', 'U0001', TRUE, TRUE);
 
 INSERT INTO JOINROOM (ROOMID, USERID) VALUES
 ('R0010','U0001'),('R0010','U0002'),
 ('R0011','U0001'),('R0011','U0003'),
-('R0012','U0001'),('R0012','U0004');
+('R0012','U0001'),('R0012','U0004'),
+('R0013','U0001'),('R0013','U0007');
 
 
 -- ------------------------------------------------------------

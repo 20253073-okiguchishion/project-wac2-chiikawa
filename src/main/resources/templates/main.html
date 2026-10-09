@@ -103,6 +103,7 @@
             <span th:text="${room.roomName}">#roomName</span>
             (<span th:text="${room.memberCount}">#memberCount</span>)
           </h2>
+          <p class="bg-danger text-light radius-box" th:if="${errorMessage}" th:text="${errorMessage}">#errorMessage</p>
           <div th:if="${!room.directed}">
             <div class="join-member-button">
               <a th:href="@{/joinmember(roomId=${room.roomId})}"
@@ -112,7 +113,6 @@
           </div>
           <hr />
           <div id="logArea" class="contents-main">
-            <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
             <div th:each="chatLog, status : ${chatLogList}">
               <div class="log-area">
                 <div class="log-icon">

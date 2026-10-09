@@ -311,6 +311,13 @@ public class UserRepository {
     return maxUserId;
   }
 
+  /**
+   * 最終ログイン日時を更新
+   *
+   * @param userId ユーザーID
+   *
+   * @return 更新された行数
+   */
   public int updateLoginedAt(String userId) {
     final String SQL = "UPDATE users SET logined_at = CURRENT_TIMESTAMP WHERE userid = :userId";
 

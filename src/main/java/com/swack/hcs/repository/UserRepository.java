@@ -520,7 +520,7 @@ public class UserRepository {
   /**
    * 指定されたユーザーIDに基づいたユーザーのパスワードハッシュを取得する.
    *
-   * @param userId
+   * @param userId ユーザーID
    * @return ユーザーのパスワードハッシュ
    */
   public String getUserPasswordHash(String userId) {
@@ -550,7 +550,7 @@ public class UserRepository {
   /**
    * 指定されたユーザーが有効な状態であるか検証する.
    *
-   * @param userId
+   * @param userId ユーザーID
    * @return 有効な状態であればtrue、無効な状態であればfalse
    */
   public boolean isUserEnabled(String userId) {
@@ -563,7 +563,7 @@ public class UserRepository {
 
   /**
    * 指定されたメールアドレスが有効な状態であるか検証する.
-   * @param mailAddress
+   * @param mailAddress メールアドレス
    * @return 有効な状態であればtrue、無効な状態であればfalse
    */
   public boolean isEnabledByMailAddress(String mailAddress) {

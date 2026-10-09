@@ -84,14 +84,14 @@ public class AdminController {
       return "redirect:/?roomId=R0000";
     }
     if (userIds == null || userIds.isEmpty()) {
-      redirectAttributes.addFlashAttribute("errorMsg", "ユーザーが選択されていません。");
+      redirectAttributes.addFlashAttribute("errorMessage", "ユーザーが選択されていません。");
       return "redirect:/admin";
     }
 
     boolean result = userService.adminUserDelete(userIds);
 
     if (!result) {
-      redirectAttributes.addFlashAttribute("errorMsg", "退会処理に失敗しました。");
+      redirectAttributes.addFlashAttribute("errorMessage", "退会処理に失敗しました。");
     } else {
       roomService.deleteJoinRoom(userIds);
       redirectAttributes.addFlashAttribute("message", "退会処理が完了しました。");
@@ -117,7 +117,7 @@ public class AdminController {
     boolean result = userService.accountUnlock(userIds);
 
     if (!result) {
-      redirectAttributes.addFlashAttribute("errorMsg", "ユーザーのロックを解除できませんでした。");
+      redirectAttributes.addFlashAttribute("errorMessage", "ユーザーのロックを解除できませんでした。");
     } else {
       redirectAttributes.addFlashAttribute("message", "正常にロックが解除されました。");
     }

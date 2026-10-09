@@ -126,7 +126,7 @@ window.addEventListener("DOMContentLoaded", function () {
     const loadingTextElement = loadingElement.querySelector(".loadingtext");
     if (loadingTextElement) {
       const loadingMessages = [
-        "ようこそswackへ",
+        "ようこそSwackへ",
         "データを読み込んでいます...",
         "今日も素晴らしい一日を！",
         "ロード中..."

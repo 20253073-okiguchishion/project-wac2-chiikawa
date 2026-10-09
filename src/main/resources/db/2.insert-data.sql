@@ -11,23 +11,23 @@
 -- PASSWORD は BCrypt ハッシュ。元のパスワードは全員 Swack0001（ログイン時はこれを入力）
 -- ------------------------------------------------------------
 INSERT INTO USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, USERIMGPATH, ROLE, ENABLED, LOCKED) VALUES
-('U0001', '情報 太郎',   'taro.joho@swack.com',        '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'ADMIN', 'Y', 'N'),
-('U0002', '佐藤 明美',   'akemi.sato@swack.com',       '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
-('U0003', '伊藤 裕太',   'yuta.ito@swack.com',         '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
-('U0004', '高橋 真由子', 'mayuko.takahashi@swack.com', '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
-('U0005', '田中 一郎',   'ichiro.tanaka@swack.com',    '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
-('U0006', '渡辺 美咲',   'misaki.watanabe@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N');
+('U0001', '情報 太郎',   'taro@swack.com',    '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'ADMIN', 'Y', 'N'),
+('U0002', '佐藤 明美',   'akemi@swack.com',   '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0003', '伊藤 裕太',   'yuta@swack.com',    '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0004', '高橋 真由子', 'mayuko@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0005', '田中 一郎',   'ichiro@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0006', '渡辺 美咲',   'misaki@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N');
 
 -- ------------------------------------------------------------
 -- LOGINTRY（USERSと対になる行。新規登録時に loginTrySave() で作成される）
 -- ------------------------------------------------------------
 INSERT INTO LOGINTRY (USERID, MAILADDRESS, ROLE, TRYCOUNT) VALUES
-('U0001', 'taro.joho@swack.com',        'ADMIN', 0),
-('U0002', 'akemi.sato@swack.com',       'USER',  0),
-('U0003', 'yuta.ito@swack.com',         'USER',  0),
-('U0004', 'mayuko.takahashi@swack.com', 'USER',  0),
-('U0005', 'ichiro.tanaka@swack.com',    'USER',  0),
-('U0006', 'misaki.watanabe@swack.com',  'USER',  0);
+('U0001', 'taro@swack.com',    'ADMIN', 0),
+('U0002', 'akemi@swack.com',   'USER',  0),
+('U0003', 'yuta@swack.com',    'USER',  0),
+('U0004', 'mayuko@swack.com',  'USER',  0),
+('U0005', 'ichiro@swack.com',  'USER',  0),
+('U0006', 'misaki@swack.com',  'USER',  0);
 
 -- ------------------------------------------------------------
 -- ROOMS（R0000 = everyone。ログイン後の遷移先 roomId=R0000 に対応）

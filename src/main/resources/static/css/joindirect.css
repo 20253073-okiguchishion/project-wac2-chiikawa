@@ -1,10 +1,10 @@
 body {
   margin: 0; /* 上下の余白を0に設定 */
   padding: 0; /* 背景色を設定 */
-  background: linear-gradient(#2f62ef96, #d406ae40);/*背景色*/
+  background: linear-gradient(#2f62ef96, #d406ae40); /*背景色*/
   min-height: 100vh; /* ビューポートの高さを100%に設定 */
-  background-attachment: fixed;/*背景を固定*/
-  overflow: hidden;/*スクロールできないように設定*/
+  background-attachment: fixed; /*背景を固定*/
+  overflow: hidden; /*スクロールできないように設定*/
 }
 .card {
   margin: 0; /* 上のマージンを0に設定 */
@@ -39,25 +39,34 @@ input[type="radio"] {
   border-radius: 12px; /* 角を丸くする */
   cursor: pointer; /* カーソルをポインターに設定 */
   vertical-align: middle; /* 垂直方向の位置を中央に設定 */
-  box-shadow: white 0 1px 1px, inset gray 0 0 0 1px; /* ボックスの影を設定 */
+  box-shadow:
+    white 0 1px 1px,
+    inset gray 0 0 0 1px; /* ボックスの影を設定 */
   background-color: white; /* 背景色を設定 */
-  background-image: -webkit-radial-gradient( lightblue 0%, blue 15%, lightblue 28%, white 70% ); /* 背景画像を設定 */
+  background-image: -webkit-radial-gradient(
+    lightblue 0%,
+    blue 15%,
+    lightblue 28%,
+    white 70%
+  ); /* 背景画像を設定 */
   background-repeat: no-repeat; /* 背景画像の繰り返しを無効化 */
-  -webkit-transition: background-position .15s cubic-bezier(.8, 0, 1, 1), /* 背景位置の変化にアニメーションを設定 */
-    -webkit-transform .25s cubic-bezier(.8, 0, 1, 1); /* 変形の変化にアニメーションを設定 */
+  -webkit-transition:
+    background-position 0.15s cubic-bezier(0.8, 0, 1, 1),
+    /* 背景位置の変化にアニメーションを設定 */ -webkit-transform 0.25s cubic-bezier(0.8, 0, 1, 1); /* 変形の変化にアニメーションを設定 */
   outline: none; /* フォーカス時のアウトラインを無効化 */
 }
 
 /* チェックボックスのスタイルを調整 */
 input[type="radio"]:checked {
-  -webkit-transition: background-position .2s .15s cubic-bezier(0, 0, .2, 1), /* 背景位置の変化にアニメーションを設定 */
-    -webkit-transform .25s cubic-bezier(0, 0, .2, 1); /* 変形の変化にアニメーションを設定 */
+  -webkit-transition:
+    background-position 0.2s 0.15s cubic-bezier(0, 0, 0.2, 1),
+    /* 背景位置の変化にアニメーションを設定 */ -webkit-transform 0.25s cubic-bezier(0, 0, 0.2, 1); /* 変形の変化にアニメーションを設定 */
 }
 
 /* チェックボックスがアクティブなときのスタイルを調整 */
 input[type="radio"]:active {
   -webkit-transform: scale(1.5); /* 変形を1.5倍に拡大 */
-  -webkit-transition: -webkit-transform .1s cubic-bezier(0, 0, .2, 1); /* 変形の変化にアニメーションを設定 */
+  -webkit-transition: -webkit-transform 0.1s cubic-bezier(0, 0, 0.2, 1); /* 変形の変化にアニメーションを設定 */
 }
 
 /* チェックボックスがアクティブなときのスタイルを調整 */

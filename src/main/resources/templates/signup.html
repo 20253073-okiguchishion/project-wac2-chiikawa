@@ -23,7 +23,7 @@
     <div class="container">
       <h1><strong>Swack</strong></h1>
       <h2><strong>新規登録</strong></h2>
-      <p id="errorMsg" class="error" th:text="${errorMsg}">#errorMsg</p>
+      <p id="errorMessage" class="error" th:text="${errorMessage}">#errorMessage</p>
       <div class="card">
         <form id="signupForm" th:action="signup" method="post">
           <input type="name" id="name" name="name" placeholder="ユーザー名" />

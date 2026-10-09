@@ -55,21 +55,21 @@ public class SignupController implements Loggable {
     boolean validate = isValidate(name, mailAddress, password);
 
     if (!validate) {
-      model.addAttribute("errorMsg", AppConstants.MSG_ERR_USERS_PARAM_MISTAKE);
+      model.addAttribute("errorMessage", AppConstants.MSG_ERR_USERS_PARAM_MISTAKE);
       return "signup";
     }
 
     // 登録済チェック
     boolean register = isRegistered(mailAddress);
     if (register) {
-      model.addAttribute("errorMsg", AppConstants.MSG_ERR_USERS_ISREGISTERED);
+      model.addAttribute("errorMessage", AppConstants.MSG_ERR_USERS_ISREGISTERED);
       return "signup";
     }
 
     // 登録処理
     boolean result = userService.insert(name, mailAddress, password);
     if (!result) {
-      model.addAttribute("errorMsg", AppConstants.MSG_ERR_USERS_REGISTER_FAILED);
+      model.addAttribute("errorMessage", AppConstants.MSG_ERR_USERS_REGISTER_FAILED);
       return "signup";
     } else {
       //

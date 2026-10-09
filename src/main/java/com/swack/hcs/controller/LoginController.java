@@ -67,19 +67,19 @@ public class LoginController implements Loggable {
       case "SUCCESS":
         return "redirect:/?roomId=R0000";
       case "MISMATCH":
-        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
+        model.addAttribute("errorMessage", AppConstants.MSG_ERR_LOGIN_PARAM_MISTAKE);
         return "login";
       case "LOCKED":
-        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_ACCOUNT_LOCKED);
+        model.addAttribute("errorMessage", AppConstants.MSG_ERR_LOGIN_ACCOUNT_LOCKED);
         return "login";
       case "DBERROR":
-        model.addAttribute("errorMsg", AppConstants.MSG_ERR_DB_PROCESS);
+        model.addAttribute("errorMessage", AppConstants.MSG_ERR_DB_PROCESS);
         return "login";
       case "WITHDRAWN":
-        model.addAttribute("errorMsg", AppConstants.MSG_ERR_LOGIN_ACCOUNT_WITHDRAWN);
+        model.addAttribute("errorMessage", AppConstants.MSG_ERR_LOGIN_ACCOUNT_WITHDRAWN);
         return "login";
       default:
-        model.addAttribute("errorMsg", AppConstants.MSG_ERR_SYSTEM);
+        model.addAttribute("errorMessage", AppConstants.MSG_ERR_SYSTEM);
         return "login";
     }
   }

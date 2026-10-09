@@ -57,14 +57,14 @@ public class JoinRoomController implements Loggable {
     }
     String userId = loginService.getLoginedUserId();
     if (roomIds == null || roomIds.isEmpty()) {
-      model.addAttribute("errorMsg", "参加するルームが選択されていません。");
+      model.addAttribute("errorMessage", "参加するルームが選択されていません。");
       model.addAttribute("publicRooms", roomService.getPublicRooms(userId));
       return "joinroom";
     }
     for (String roomId : roomIds) {
       boolean joined = roomService.joinPublicRoom(roomId, userId);
       if (!joined) {
-        model.addAttribute("errorMsg", "参加できないルームが含まれていました。");
+        model.addAttribute("errorMessage", "参加できないルームが含まれていました。");
         model.addAttribute("publicRooms", roomService.getPublicRooms(userId));
         return "joinroom";
       }

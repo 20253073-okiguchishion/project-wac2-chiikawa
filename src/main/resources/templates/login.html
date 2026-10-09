@@ -23,7 +23,7 @@
     <div class="container">
       <h1><strong>Swack</strong></h1>
       <h2><strong>ログイン</strong></h2>
-      <p id="errorMsg" class="error" th:text="${errorMsg}">#errorMsg</p>
+      <p id="errorMessage" class="error" th:text="${errorMessage}">#errorMessage</p>
       <div class="card">
         <form id="loginForm" th:action="login" method="post">
           <input type="email" id="mailAddress" name="mailAddress" placeholder="メールアドレス" />

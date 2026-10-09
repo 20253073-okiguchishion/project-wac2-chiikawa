@@ -581,4 +581,17 @@ public class UserRepository {
 
     return "Y".equals(enabled);
   }
+
+  /**
+   * 指定されたユーザーIDに基づいたユーザーのメールアドレスを取得する.
+   *
+   * @param userId ユーザーID
+   * @return ユーザーのメールアドレス
+   */
+  public String selectMailAddress(String userId) {
+    final String SQL = "SELECT MAILADDRESS FROM USERS WHERE USERID = :userId";
+    Map<String, Object> params = new HashMap<>();
+    params.put("userId", userId);
+    return jdbc.queryForObject(SQL, params, String.class);
+  }
 }

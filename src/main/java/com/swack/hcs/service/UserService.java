@@ -362,6 +362,10 @@ public class UserService {
       if (!(rows == AppConstants.EXPECTED_UPDATE_COUNT)) {
         return false;
       }
+
+      String mailAddress = userRepository.selectMailAddress(id);
+      // ログイン試行回数をリセット
+      this.isLoginTryReset(mailAddress);
     }
 
     return true;

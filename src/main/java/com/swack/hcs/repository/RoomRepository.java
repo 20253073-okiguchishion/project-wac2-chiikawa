@@ -172,6 +172,10 @@ public class RoomRepository {
 
   /**
    * 指定されたルームIDに基づいたルーム名を取得する.
+   *
+   * @param roomId 部屋ID
+   *
+   * @return 指定されたルームIDに基づいたルーム名（リスト形式）
    */
   public List<Room> getUserRooms(String userId) {
     final String sql = "SELECT ROOMID, ROOMNAME FROM ROOMS WHERE ROOMID IN (SELECT ROOMID FROM JOINROOM WHERE USERID = :userId)";
@@ -192,9 +196,10 @@ public class RoomRepository {
   }
 
   /**
-   * 指定されたユーザーが参加している直接チャットルームの一覧を取得する.
-   * @param userId
-   * @return
+   * 指定されたユーザーが参加しているダイレクトチャットルームの一覧を取得する.
+   *
+   * @param userId ユーザーID
+   * @return 指定されたユーザーが参加しているダイレクトチャットルームの一覧（リスト形式）
    */
   public List<Room> getDirectRooms(String userId) {
     final String sql = "SELECT R.ROOMID, U.USERNAME AS ROOMNAME FROM JOINROOM R JOIN USERS U ON R.USERID = U.USERID WHERE R.USERID <> :userId1 AND ROOMID IN (SELECT R.ROOMID FROM JOINROOM J JOIN ROOMS R ON J.ROOMID = R.ROOMID WHERE J.USERID = :userId2 AND R.DIRECTED = TRUE) ORDER BY R.USERID";
@@ -216,9 +221,10 @@ public class RoomRepository {
   }
 
   /**
-   * 指定されたルームに参加可能なユーザーの一覧を取得する.
-   * @param roomId
-   * @return
+   * 指定されたユーザー以外のユーザー一覧を取得する.
+   *
+   * @param userId ユーザーID
+   * @return 指定されたユーザー以外のユーザー一覧（リスト形式）
    */
   public List<UserData> getUsers(String userId) {
     final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID <> :userId AND ENABLED = 'Y'";
@@ -240,8 +246,9 @@ public class RoomRepository {
 
   /**
    * 指定されたルームに参加可能なユーザーの一覧を取得する.
-   * @param roomId
-   * @return
+   *
+   * @param roomId 部屋ID
+   * @return 指定されたルームに参加可能なユーザーの一覧（リスト形式）
    */
   public List<UserData> getJoinableUsers(String roomId) {
     final String sql = "SELECT USERID, USERNAME FROM USERS WHERE USERID NOT IN (SELECT USERID FROM JOINROOM WHERE ROOMID = :roomId) AND ENABLED = 'Y'";
@@ -263,7 +270,7 @@ public class RoomRepository {
 
   /**
    * 指定されたダイレクトルームに参加可能なユーザーの一覧を取得する.
-   * @param userId
+   * @param userId ユーザーID
    * @return まだダイレクトルームに参加していないユーザーの一覧
    */
   public List<UserData> getDirectUsers(String userId) {

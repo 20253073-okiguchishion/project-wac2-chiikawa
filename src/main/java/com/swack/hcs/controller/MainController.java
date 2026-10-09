@@ -107,8 +107,13 @@ public class MainController implements Loggable {
   @PostMapping(value = "/main", params = "action=send")
   public String save(
       @RequestParam(name = "roomId") String roomId,
-      @RequestParam(name = "message") String message) {
+      @RequestParam(name = "message") String message, RedirectAttributes redirectAttributes) {
     log().info("[/:post]roomid:" + roomId + " message:" + message);
+
+    if (!chatService.isMessageValid(message)) {
+      redirectAttributes.addFlashAttribute("errorMessage", "メッセージは" + AppConstants.MAX_MESSAGE_LENGTH + "文字以内で入力してください。");
+      return "redirect:/?roomId=" + roomId;
+    }
 
     chatService.saveChatLog(roomId, loginService.getLoginedUserId(), message);
 
@@ -197,6 +202,10 @@ public class MainController implements Loggable {
     }
     String userId = user.userId();
     boolean isAdmin = user.isAdmin();
+    if (!chatService.isMessageValid(message)) {
+      redirectAttributes.addFlashAttribute("errorMessage", "メッセージは" + AppConstants.MAX_MESSAGE_LENGTH + "文字以内で入力してください。");
+      return "redirect:/?roomId=" + roomId;
+    }
     boolean updated = chatService.updateMessage(chatLogId, userId, message, isAdmin);
     if (!updated) {
       redirectAttributes.addFlashAttribute("errorMessage", "ルーム" + roomId + "のメッセージの更新に失敗しました。");

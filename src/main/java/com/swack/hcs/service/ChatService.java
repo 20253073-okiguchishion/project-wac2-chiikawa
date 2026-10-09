@@ -165,6 +165,21 @@ public class ChatService {
   }
 
   /**
+   * メッセージの妥当性チェック
+   *
+   * @param message メッセージ内容
+   *
+   * @return 妥当なメッセージであればtrue、そうでなければfalse
+   */
+  public boolean isMessageValid(String message) {
+    if (message == null || message.length() > AppConstants.MAX_MESSAGE_LENGTH) {
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
    * メッセージの削除
    *
    * @param chatLogId チャットログID

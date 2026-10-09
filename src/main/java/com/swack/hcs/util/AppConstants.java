@@ -46,4 +46,7 @@ public class AppConstants {
 
   /** リアクション */
   public static final List<String> REACTION_LIST = List.of("smile", "heart", "eyes", "check", "thumbsup", "pray");
+
+  /** メッセージ */
+  public static final int MAX_MESSAGE_LENGTH = 500;
 }

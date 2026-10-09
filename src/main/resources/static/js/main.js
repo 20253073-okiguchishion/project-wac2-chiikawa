@@ -152,7 +152,7 @@ document.querySelectorAll(".reaction-btn").forEach((button) => {
   });
 });
 
-//編集
+//編集ボックス大きさ
 const resizeTextarea = (textarea) => {
   textarea.style.height = 'auto';
   textarea.style.height = textarea.scrollHeight + 'px';

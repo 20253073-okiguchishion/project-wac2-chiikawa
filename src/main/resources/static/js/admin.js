@@ -43,3 +43,34 @@ $(function () {
     },
   });
 });
+
+$(document).ready(function () {
+  // 1. ユーザー強制退会の制御
+  const $deleteList = $("#deleteUserList");
+  const $deleteBtn = $("#deleteSend");
+  if ($deleteList.length && $deleteBtn.length) {
+    $deleteList.on("change", function () {
+      const selectedValues = $deleteList.multipleSelect("getSelects");
+      if (selectedValues.length > 0) {
+        $deleteBtn.prop("disabled", false);
+      } else {
+        $deleteBtn.prop("disabled", true);
+      }
+    });
+  }
+
+  // 2. ユーザーロック解除の制御
+  const $lockList = $("#lockUserList");
+  const $lockBtn = $("#unlockSend");
+  if ($lockList.length && $lockBtn.length) {
+    $lockList.on("change", function () {
+      const selectedValues = $lockList.multipleSelect("getSelects");
+
+      if (selectedValues.length > 0) {
+        $lockBtn.prop("disabled", false);
+      } else {
+        $lockBtn.prop("disabled", true);
+      }
+    });
+  }
+});

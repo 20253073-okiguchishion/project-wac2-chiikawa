@@ -57,7 +57,7 @@
               <span class="text-secondary ms-2">強制退会するユーザーを選択してください。</span>
             </div>
             <div class="float-end mt-3">
-              <button id="deleteSend" class="btn btn-primary btn-pop" name="action" value="delete" >ユーザーを強制退会する</button>
+              <button id="deleteSend" class="btn btn-primary btn-pop" name="action" value="delete" disabled>ユーザーを強制退会する</button>
             </div>
           </form>
           <form method="post" th:action="@{/admin}">
@@ -75,7 +75,7 @@
               </select>
               <span class="text-secondary ms-2">ユーザーロックを解除するユーザーを選択してください。</span>
             <div class="float-end mt-3">
-              <button id="unlockSend" class="btn btn-primary btn-pop" name="action" value="unlock" >ユーザーのロックを解除する</button>
+              <button id="unlockSend" class="btn btn-primary btn-pop" name="action" value="unlock" disabled>ユーザーのロックを解除する</button>
             </div>
           </form>
         </div>

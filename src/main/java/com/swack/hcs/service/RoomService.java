@@ -106,8 +106,9 @@ public class RoomService {
 
   /**
    * 指定されたルーム名が既に存在するか確認する.
-   * @param roomName
-   * @return
+   *
+   * @param roomName ルーム名
+   * @return 登録済みの場合はtrue、それ以外はfalse
    */
   public boolean isRoomNameExists(String roomName) {
     return roomRepository.existsByRoomName(roomName);
@@ -115,8 +116,9 @@ public class RoomService {
 
   /**
    * 指定されたユーザーが参加しているルームの一覧を取得する.
-   * @param userId
-   * @return
+   *
+   * @param userId ユーザーID
+   * @return 指定されたユーザーが参加しているルームの一覧
    */
   public List<Room> getUserRooms(String userId) {
     return roomRepository.getUserRooms(userId);
@@ -124,8 +126,9 @@ public class RoomService {
 
   /**
    * 指定されたユーザーが参加している直接チャットルームの一覧を取得する.
-   * @param userId
-   * @return
+   *
+   * @param userId ユーザーID
+   * @return 指定されたユーザーが参加している直接チャットルームの一覧
    */
   public List<Room> getDirectRooms(String userId) {
     return roomRepository.getDirectRooms(userId);
@@ -133,8 +136,8 @@ public class RoomService {
 
   /**
    * 指定されたルームにユーザーを招待する.
-   * @param roomId
-   * @param userIds
+   * @param roomId 部屋ID
+   * @param userIds 招待したユーザー（複数あることも考慮し、リスト形式）
    */
   public void inviteUsers(String roomId, List<String> userIds) {
     for (String userId : userIds) {
@@ -143,9 +146,10 @@ public class RoomService {
   }
 
   /**
-   * 指定されたユーザーの一覧を取得する.
-   * @param userId
-   * @return
+   * 指定されたユーザー以外のユーザー一覧を取得する.
+   *
+   * @param userId ユーザーID
+   * @return 指定されたユーザー以外のユーザー一覧（リスト形式）
    */
   public List<UserData> getUsers(String userId) {
     return roomRepository.getUsers(userId);
@@ -153,8 +157,9 @@ public class RoomService {
 
   /**
    * 指定されたルームに参加可能なユーザーの一覧を取得する.
-   * @param roomId
-   * @return
+   *
+   * @param roomId 部屋ID
+   * @return 指定されたルームに参加可能なユーザーの一覧
    */
   public List<UserData> getJoinableUsers(String roomId) {
     return roomRepository.getJoinableUsers(roomId);

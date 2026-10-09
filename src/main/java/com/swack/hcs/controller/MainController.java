@@ -182,7 +182,7 @@ public class MainController implements Loggable {
    * @param chatLogId          チャットID
    * @param message            メッセージ
    * @param roomId             部屋ID
-   * @param redirectAttributes
+   * @param redirectAttributes リダイレクト属性
    * @return メッセージ編集後のメイン画面
    */
   @PostMapping(value = "/main", params = "action=edit")
@@ -210,7 +210,7 @@ public class MainController implements Loggable {
    *
    * @param chatLogId          チャットID
    * @param roomId             部屋ID
-   * @param redirectAttributes
+   * @param redirectAttributes リダイレクト属性
    * @param model              モデル
    * @param userId             ユーザーID
    * @param isAdmin            管理者かどうかのフラグ
@@ -239,7 +239,7 @@ public class MainController implements Loggable {
    * @param chatLogId          チャットID
    * @param roomId             部屋ID
    * @param reactionType       リアクションの種類
-   * @param redirectAttributes
+   * @param redirectAttributes リダイレクト属性
    *
    * @return リアクション更新後のメイン画面
    */

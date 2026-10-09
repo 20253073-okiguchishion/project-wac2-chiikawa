@@ -614,3 +614,7 @@
   padding-left:10px;
   border-radius: 50px;
 }
+
+.log-box-float-button.is-deleted .message-text {
+  color: #a2a2a2 !important;
+}

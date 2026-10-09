@@ -76,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (deleteButton && deleteForm) {
         deleteButton.addEventListener("click", () => {
           if (confirm("このメッセージを削除しますか？")) {
+            elSendButton.classList.add("btn-primary");
             deleteForm.submit(); // 独立した削除フォームを安全に送信
           }
         });

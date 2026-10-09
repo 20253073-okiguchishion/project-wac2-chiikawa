@@ -176,7 +176,7 @@
                   </div>
 
                   <!-- メッセージ-->
-                  <div class="log-box-float-button">
+                  <div class="log-box-float-button" th:classappend="${chatLog.deleted} ? 'is-deleted' : ''">
                     <div class="message-button">
                       <!-- メッセージテキスト -->
                       <span class="message-text" th:text="${chatLog.message}">#message</span>

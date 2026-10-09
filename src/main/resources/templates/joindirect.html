@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
@@ -24,21 +24,36 @@
     <div class="container w-90 h-100" style="max-width: 700px">
       <div class="card">
         <h2 class="fw-bold mt-4">まだ追加していないユーザー</h2>
+        <p class="bg-danger text-light" th:text="${errorMessage}">#errorMessage</p>
 
-        <form method="post" th:action="@{/joindirect}" >
+        <form method="post" th:action="@{/joindirect}">
           <span class="text-secondary ms-2">追加するユーザーを選んでください。</span>
-            <br>
-              <div class="bg-white border rounded" style="max-height: 200px; overflow-y: auto;">
-                <div class="form-group mt-4 mb-4" th:each="directUserList : ${directUser}">
-                  <input class="radio-userList" type="radio" id="radio" name="targetUserId" th:value="${directUserList.userId}" th:text="${directUserList.userName}" />
-                </div>
-              </div>
+          <br />
+          <div class="bg-white border rounded" style="max-height: 200px; overflow-y: auto">
+            <div class="form-group mt-4 mb-4" th:each="directUserList : ${directUser}">
+              <input
+                class="radio-userList"
+                type="radio"
+                id="radio"
+                name="targetUserId"
+                th:value="${directUserList.userId}"
+                th:text="${directUserList.userName}"
+              />
+            </div>
+          </div>
           <div class="float-end mt-3">
-          <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
-            <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
-          </a>
+            <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
+              <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
+            </a>
             <!-- モーダルウィンドウ -->
-            <div class="modal fade" id="Modal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
+            <div
+              class="modal fade"
+              id="Modal"
+              tabindex="-1"
+              role="dialog"
+              aria-labelledby="ModalLabel"
+              aria-hidden="true"
+            >
               <div class="modal-dialog" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -48,13 +63,23 @@
                     <p>入力した内容は保存されません</p>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal" >キャンセルしない</button>
-                    <button type="button" class="btn btn-danger btn-pop" onclick="location.href='/'">キャンセルする</button>
+                    <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
+                      キャンセルしない
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-pop"
+                      onclick="location.href = '/'"
+                    >
+                      キャンセルする
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
-            <button id="send" class="btn btn-secondary btn-pop" value="join" disabled>追加する</button>
+            <button id="send" class="btn btn-secondary btn-pop" value="join" disabled>
+              追加する
+            </button>
           </div>
         </form>
       </div>

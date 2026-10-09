@@ -101,7 +101,7 @@
           </h2>
           <hr />
           <div id="logArea" class="contents-main">
-            <p class="bg-danger text-light errormessage" th:text="${errorMessage}">#errorMessage</p>
+            <p class="bg-danger text-light errormessage" th:if="${errorMessage}" th:text="${errorMessage}">#errorMessage</p>
             <div th:each="staredChatLog, status : ${staredChatLogList}">
               <div class="log-area">
                 <div class="log-icon">

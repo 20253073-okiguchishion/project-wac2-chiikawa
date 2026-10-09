@@ -129,8 +129,7 @@ window.addEventListener("DOMContentLoaded", function () {
         "ようこそswackへ",
         "データを読み込んでいます...",
         "今日も素晴らしい一日を！",
-        "👦ままー😭ブレインロットやりたい‼️",
-        "🫲😁🫱シックス⁉️セブ〜ン✨",
+        "ロード中..."
       ];
       const randomMessage = Math.floor(Math.random() * loadingMessages.length);
       loadingTextElement.textContent = loadingMessages[randomMessage];
@@ -153,7 +152,7 @@ document.querySelectorAll(".reaction-btn").forEach((button) => {
   });
 });
 
-//編集
+//編集ボックス大きさ
 const resizeTextarea = (textarea) => {
   textarea.style.height = 'auto';
   textarea.style.height = textarea.scrollHeight + 'px';

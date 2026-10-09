@@ -1,272 +1,157 @@
--- delete
-DELETE FROM LOGINTRY;
+-- ============================================================
+-- テストデータ（ユーザー6人 / チャンネル10個 / 丁寧語の発言）
+-- 1.create-tables.sql の実際のスキーマに合わせて作成
+-- 既存の 2.insert-data.sql と差し替えて使用してください
+-- ============================================================
 
-DELETE FROM REACTION;
+-- ------------------------------------------------------------
+-- USERS
+-- 情報太郎（U0001）のみ ROLE='ADMIN'、他5人は ROLE='USER'（デフォルト）
+-- ENABLED / LOCKED は CHAR(1) で 'Y' / 'N'
+-- PASSWORD は BCrypt ハッシュ。元のパスワードは全員 Swack0001（ログイン時はこれを入力）
+-- ------------------------------------------------------------
+INSERT INTO USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, USERIMGPATH, ROLE, ENABLED, LOCKED) VALUES
+('U0001', '情報 太郎',   'taro@swack.com',    '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'ADMIN', 'Y', 'N'),
+('U0002', '佐藤 明美',   'akemi@swack.com',   '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0003', '伊藤 裕太',   'yuta@swack.com',    '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0004', '高橋 真由子', 'mayuko@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0005', '田中 一郎',   'ichiro@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N'),
+('U0006', '渡辺 美咲',   'misaki@swack.com',  '$2b$10$uNsCif8SykUqVfb7w98q7OcGs8SZWn7ccNV3oh11otJZmV6Mx2ZDq', '', 'USER',  'Y', 'N');
 
-DELETE FROM CHATLOG;
+-- ------------------------------------------------------------
+-- LOGINTRY（USERSと対になる行。新規登録時に loginTrySave() で作成される）
+-- ------------------------------------------------------------
+INSERT INTO LOGINTRY (USERID, MAILADDRESS, ROLE, TRYCOUNT) VALUES
+('U0001', 'taro@swack.com',    'ADMIN', 0),
+('U0002', 'akemi@swack.com',   'USER',  0),
+('U0003', 'yuta@swack.com',    'USER',  0),
+('U0004', 'mayuko@swack.com',  'USER',  0),
+('U0005', 'ichiro@swack.com',  'USER',  0),
+('U0006', 'misaki@swack.com',  'USER',  0);
 
-DELETE FROM JOINROOM;
+-- ------------------------------------------------------------
+-- ROOMS（R0000 = everyone。ログイン後の遷移先 roomId=R0000 に対応）
+-- art は非公開ルーム（PRIVATED=TRUE）。不要なら FALSE に変更
+-- ------------------------------------------------------------
+INSERT INTO ROOMS (ROOMID, ROOMNAME, CREATEDUSERID, DIRECTED, PRIVATED) VALUES
+('R0000', 'everyone',      'U0001', FALSE, FALSE),
+('R0001', 'techTalks',     'U0001', FALSE, FALSE),
+('R0002', 'coffeeBreak',   'U0001', FALSE, FALSE),
+('R0003', 'bookLovers',    'U0001', FALSE, FALSE),
+('R0004', 'fitnessFreaks', 'U0001', FALSE, FALSE),
+('R0005', 'gameZone',      'U0001', FALSE, FALSE),
+('R0006', 'travelBuddies', 'U0001', FALSE, FALSE),
+('R0007', 'foodiesCorner', 'U0001', FALSE, FALSE),
+('R0008', 'musicMixer',    'U0001', FALSE, FALSE),
+('R0009', 'art',           'U0001', FALSE, TRUE);
 
-DELETE FROM ROOMS;
+-- ------------------------------------------------------------
+-- JOINROOM（everyone は全員参加。他は一部のメンバーのみ）
+-- ------------------------------------------------------------
+INSERT INTO JOINROOM (ROOMID, USERID) VALUES
+('R0000','U0001'),('R0000','U0002'),('R0000','U0003'),('R0000','U0004'),('R0000','U0005'),('R0000','U0006'),
+('R0001','U0001'),('R0001','U0002'),('R0001','U0003'),('R0001','U0005'),
+('R0002','U0001'),('R0002','U0002'),('R0002','U0004'),('R0002','U0006'),
+('R0003','U0001'),('R0003','U0002'),('R0003','U0004'),('R0003','U0006'),
+('R0004','U0001'),('R0004','U0003'),('R0004','U0005'),('R0004','U0006'),
+('R0005','U0001'),('R0005','U0003'),('R0005','U0005'),('R0005','U0006'),
+('R0006','U0001'),('R0006','U0002'),('R0006','U0004'),('R0006','U0006'),
+('R0007','U0001'),('R0007','U0002'),('R0007','U0004'),('R0007','U0006'),
+('R0008','U0001'),('R0008','U0003'),('R0008','U0004'),('R0008','U0006'),
+('R0009','U0001'),('R0009','U0002'),('R0009','U0004');
 
-DELETE FROM USERS;
+-- -----------------------------------------------------------
+-- ダイレクトチャット用ルーム
+-- -------------------------------------------------------------
+INSERT INTO ROOMS (ROOMID, ROOMNAME, CREATEDUSERID, DIRECTED, PRIVATED) VALUES
+('R0010', '佐藤 明美', 'U0001', TRUE, TRUE),
+('R0011', '伊藤 裕太', 'U0001', TRUE, TRUE),
+('R0012', '高橋 真由子', 'U0001', TRUE, TRUE);
 
--- PASS:swack0001
-INSERT INTO
-  USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, ROLE, LOGINED_AT)
-VALUES
-  (
-    'U0001',
-    '情報太郎',
-    'taro@swack.com',
-    '$2a$10$upDb5x4NvBUgXjRLezpRpuJZKfrCiPufoPAHZjZzBRYE6QYZo3cwO',
-    'ADMIN',
-    CURRENT_DATE
-  );
+INSERT INTO JOINROOM (ROOMID, USERID) VALUES
+('R0010','U0001'),('R0010','U0002'),
+('R0011','U0001'),('R0011','U0003'),
+('R0012','U0001'),('R0012','U0004');
 
--- PASS:swack0002
-INSERT INTO
-  USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, ROLE, LOGINED_AT)
-VALUES
-  (
-    'U0002',
-    '情報花子',
-    'hanako@swack.com',
-    '$2a$10$TgNLilzu3F/npKlXpNFjuuWgfU2NzstMGhKItHgN6CT/y5Y2UXf..',
-    'USER',
-    CURRENT_DATE
-  );
 
--- PASS:swack0003
-INSERT INTO
-  USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, ROLE, LOGINED_AT)
-VALUES
-  (
-    'U0003',
-    '情報三郎',
-    'saburo@swack.com',
-    '$2a$10$1ncBUPjbXA1dPqKEJuZxyuUtE6udM6VkkdhhqGSbBHMmD2uUMN6Ve',
-    'USER',
-    CURRENT_DATE
-  );
+-- ------------------------------------------------------------
+-- CHATLOG
+-- CHATLOGID は 1〜40。CHATLOGID_SEQ は 1 から始まるため、下部で RESTART している
+-- DELETED はこのテーブルの列なので使用可（CHATLOGID=9 を削除済みにしている）
+-- ------------------------------------------------------------
+INSERT INTO CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT, DELETED) VALUES
+-- everyone
+(1,  'R0000','U0001','皆さん、こんにちは。everyoneチャンネルへようこそ。ここでは全体へのお知らせや連絡をお送りします。','2026-10-01 09:00:00',FALSE),
+(2,  'R0000','U0002','佐藤です。ご招待いただきありがとうございます。どうぞよろしくお願いします。','2026-10-01 09:03:00',FALSE),
+(3,  'R0000','U0003','伊藤です。皆さんとお話しできるのを楽しみにしています。','2026-10-01 09:05:00',FALSE),
+(4,  'R0000','U0004','高橋です。こちらこそ、よろしくお願いします。','2026-10-01 09:08:00',FALSE),
+(5,  'R0000','U0005','田中です。分からないことが多いので、色々と教えてもらえると助かります。','2026-10-01 09:12:00',FALSE),
+(6,  'R0000','U0006','渡辺です。至らない点もあるかと思いますが、よろしくお願いします。','2026-10-01 09:15:00',FALSE),
+(7,  'R0000','U0001','明日の10時から、全体ミーティングを予定しています。都合が悪い方は教えてください。','2026-10-01 17:30:00',FALSE),
+(8,  'R0000','U0006','了解しました。当日はよろしくお願いします。','2026-10-01 17:42:00',FALSE),
+(9,  'R0000','U0005','明日のミーティングは11時開始でしたか。','2026-10-01 17:50:00',TRUE),
+-- techTalks
+(10, 'R0001','U0003','最近、生成AIを使ったコード補完ツールを試しています。皆さんは使っていますか。','2026-10-02 10:00:00',FALSE),
+(11, 'R0001','U0005','私も使っています。定型的なコードを書く時間がかなり短縮できました。','2026-10-02 10:15:00',FALSE),
+(12, 'R0001','U0002','便利ですが、出力内容は必ず自分で確認するようにしています。機密情報を入力しない運用ルールも必要だと思います。','2026-10-02 10:31:00',FALSE),
+(13, 'R0001','U0001','ご指摘の通りです。社内のガイドライン案を共有しますので、意見をお願いします。','2026-10-02 10:40:00',FALSE),
+-- coffeeBreak
+(14, 'R0002','U0004','おはようございます。今朝は電車が遅れていて、少し疲れました。','2026-10-02 08:50:00',FALSE),
+(15, 'R0002','U0006','お疲れ様です。無理をしないでくださいね。','2026-10-02 08:55:00',FALSE),
+(16, 'R0002','U0002','駅前に新しいカフェができたそうです。今度一緒にいかがですか。','2026-10-02 12:10:00',FALSE),
+(17, 'R0002','U0006','ぜひ参加したいです。来週のお昼はいかがですか。','2026-10-02 12:20:00',FALSE),
+(18, 'R0002','U0004','私も行きたいです。日程が決まったら教えてください。','2026-10-02 12:30:00',FALSE),
+-- bookLovers
+(19, 'R0003','U0004','先月読んだ小説が大変面白かったので、紹介させてください。','2026-10-03 20:00:00',FALSE),
+(20, 'R0003','U0006','ぜひ聞きたいです。どのようなジャンルの作品ですか。','2026-10-03 20:10:00',FALSE),
+(21, 'R0003','U0004','ミステリーです。最後の展開に驚きました。','2026-10-03 20:15:00',FALSE),
+(22, 'R0003','U0002','私も読んでみたいです。今度貸してもらえますか。','2026-10-03 20:30:00',FALSE),
+-- fitnessFreaks
+(23, 'R0004','U0003','最近、朝のジョギングを始めました。週に3回、30分ほど走っています。','2026-10-03 07:30:00',FALSE),
+(24, 'R0004','U0005','素晴らしいですね。続けるコツがあればぜひ教えてください。','2026-10-03 07:45:00',FALSE),
+(25, 'R0004','U0006','私はストレッチを毎晩しています。肩こりがだいぶ楽になりました。','2026-10-03 21:00:00',FALSE),
+-- gameZone
+(26, 'R0005','U0006','新作のアクションゲームが発売されましたが、もうプレイした方はいますか。','2026-10-04 19:00:00',FALSE),
+(27, 'R0005','U0005','昨日から始めました。操作性が良く、とても遊びやすいです。','2026-10-04 19:20:00',FALSE),
+(28, 'R0005','U0003','週末に購入する予定です。序盤のコツがあれば教えてもらえますか。','2026-10-04 19:35:00',FALSE),
+-- travelBuddies
+(29, 'R0006','U0006','来月、京都へ旅行する予定です。おすすめのスポットがあれば教えてください。','2026-10-04 12:00:00',FALSE),
+(30, 'R0006','U0002','伏見稲荷大社は早朝に行くと人が少なく、ゆっくり見学できるのでおすすめです。','2026-10-04 12:20:00',FALSE),
+(31, 'R0006','U0004','嵐山の竹林も素敵です。午前中の訪問が良いと思います。','2026-10-04 12:30:00',FALSE),
+-- foodiesCorner
+(32, 'R0007','U0002','先日、自宅で初めてカレーをスパイスから作ってみました。香りが全く違いました。','2026-10-05 18:00:00',FALSE),
+(33, 'R0007','U0006','それは素敵ですね。使ったスパイスを教えてもらえますか。','2026-10-05 18:10:00',FALSE),
+(34, 'R0007','U0001','近くの商店街にある洋食店も大変おいしかったので、今度紹介します。','2026-10-05 18:25:00',FALSE),
+-- musicMixer
+(35, 'R0008','U0006','最近、ジャズのプレイリストを作りました。作業中に聴くと集中できます。','2026-10-05 21:00:00',FALSE),
+(36, 'R0008','U0003','良いですね。おすすめのアルバムがあれば教えてください。','2026-10-05 21:10:00',FALSE),
+(37, 'R0008','U0004','私はピアノトリオの演奏が好きです。後で曲名を送ります。','2026-10-05 21:20:00',FALSE),
+-- art（非公開）
+(38, 'R0009','U0002','今週末、美術館で開催されている展覧会に行ってきます。','2026-10-05 22:00:00',FALSE),
+(39, 'R0009','U0004','どのような展示ですか。ポスターのデザインが印象的だったので気になっています。','2026-10-05 22:10:00',FALSE),
+(40, 'R0009','U0001','デザインに関する議論も、ここで自由にしてもらえればと思います。','2026-10-05 22:20:00',FALSE);
 
--- PASS:swack0004
-INSERT INTO
-  USERS (USERID, USERNAME, MAILADDRESS, PASSWORD, ROLE, LOGINED_AT)
-VALUES
-  (
-    'U0004',
-    '情報四郎',
-    'shiro@swack.com',
-    '$2a$10$vI5OgbsL3e0f7qShxgbl2.c1pCrryKiNdnxKKo/r3zBz2FhUwc4ju',
-    'USER',
-    CURRENT_DATE
-  );
+-- ------------------------------------------------------------
+-- REACTION（REACTIONID を明示。各ルームの参加者のみが付与、(CHATLOGID,USERID,REACTIONTYPE) はUNIQUE）
+-- ------------------------------------------------------------
+INSERT INTO REACTION (REACTIONID, CHATLOGID, USERID, REACTIONTYPE, CREATED_AT) VALUES
+(1,  1,  'U0002','smile',   '2026-10-01 09:10:00'),
+(2,  1,  'U0003','smile',   '2026-10-01 09:11:00'),
+(3,  1,  'U0004','smile',   '2026-10-01 09:12:00'),
+(4,  7,  'U0005','thumbsup','2026-10-01 17:40:00'),
+(5,  7,  'U0006','thumbsup','2026-10-01 17:45:00'),
+(6,  13, 'U0002','thumbsup','2026-10-02 10:45:00'),
+(7,  13, 'U0003','thumbsup','2026-10-02 10:46:00'),
+(8,  13, 'U0005','thumbsup','2026-10-02 10:50:00'),
+(9,  23, 'U0006','thumbsup','2026-10-03 08:00:00'),
+(10, 30, 'U0004','heart',   '2026-10-04 12:25:00'),
+(11, 30, 'U0006','heart',   '2026-10-04 12:28:00'),
+(12, 30, 'U0001','thumbsup','2026-10-04 12:35:00'),
+(13, 34, 'U0002','heart',   '2026-10-05 18:30:00');
 
-INSERT INTO
-  ROOMS (
-    ROOMID,
-    ROOMNAME,
-    CREATEDUSERID,
-    DIRECTED,
-    PRIVATED
-  )
-VALUES
-  ('R0000', 'everyone', 'U0000', FALSE, FALSE);
-
-INSERT INTO
-  ROOMS (
-    ROOMID,
-    ROOMNAME,
-    CREATEDUSERID,
-    DIRECTED,
-    PRIVATED
-  )
-VALUES
-  ('R0001', 'random', 'U0000', FALSE, FALSE);
-
-INSERT INTO
-  ROOMS (
-    ROOMID,
-    ROOMNAME,
-    CREATEDUSERID,
-    DIRECTED,
-    PRIVATED
-  )
-VALUES
-  ('R0002', '連絡板', 'U0001', FALSE, TRUE);
-
-INSERT INTO
-  ROOMS (
-    ROOMID,
-    ROOMNAME,
-    CREATEDUSERID,
-    DIRECTED,
-    PRIVATED
-  )
-VALUES
-  ('R0003', 'PU0001,U0002', 'U0000', TRUE, TRUE);
-
-INSERT INTO
-  ROOMS (
-    ROOMID,
-    ROOMNAME,
-    CREATEDUSERID,
-    DIRECTED,
-    PRIVATED
-  )
-VALUES
-  ('R0004', 'PU0001,U0003', 'U0000', TRUE, TRUE);
-
-INSERT INTO
-  ROOMS (
-    ROOMID,
-    ROOMNAME,
-    CREATEDUSERID,
-    DIRECTED,
-    PRIVATED
-  )
-VALUES
-  ('R0005', 'PU0002,U0003', 'U0000', TRUE, TRUE);
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0000', 'U0001');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0000', 'U0002');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0000', 'U0003');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0000', 'U0004');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0001', 'U0001');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0001', 'U0002');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0002', 'U0001');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0003', 'U0001');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0003', 'U0002');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0004', 'U0001');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0004', 'U0003');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0005', 'U0002');
-
-INSERT INTO
-  JOINROOM (ROOMID, USERID)
-VALUES
-  ('R0005', 'U0003');
-
-INSERT INTO
-  CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT)
-VALUES
-  (
-    NEXTVAL('CHATLOGID_SEQ'),
-    'R0000',
-    'U0001',
-    'Swackへようこそ！',
-    CURRENT_TIMESTAMP
-  );
-
-INSERT INTO
-  CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT)
-VALUES
-  (
-    NEXTVAL('CHATLOGID_SEQ'),
-    'R0000',
-    'U0002',
-    'こんにちは。よろしくお願いします。',
-    CURRENT_TIMESTAMP
-  );
-
-INSERT INTO
-  CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT)
-VALUES
-  (
-    NEXTVAL('CHATLOGID_SEQ'),
-    'R0001',
-    'U0001',
-    '雑談をはじめましょう！',
-    CURRENT_TIMESTAMP
-  );
-
-INSERT INTO
-  CHATLOG (CHATLOGID, ROOMID, USERID, MESSAGE, CREATED_AT)
-VALUES
-  (
-    NEXTVAL('CHATLOGID_SEQ'),
-    'R0002',
-    'U0001',
-    '連絡用の部屋です。',
-    CURRENT_TIMESTAMP
-  );
-
-INSERT INTO
-  LOGINTRY
-VALUES
-  (
-    'U0001',
-    'taro@swack.com',
-    'ADMIN'
-  );
-
-INSERT INTO
-  LOGINTRY
-VALUES
-  (
-    'U0002',
-    'hanako@swack.com'
-  );
-
-INSERT INTO
-  LOGINTRY
-VALUES
-  (
-    'U0003',
-    'saburo@swack.com'
-  );
-
-INSERT INTO
-  LOGINTRY
-VALUES
-  (
-    'U0004',
-    'shiro@swack.com'
-  );
+-- ------------------------------------------------------------
+-- シーケンスを、投入したデータの最大IDより後ろに合わせる
+-- これを忘れると、画面からの新規投稿時にCHATLOGID/REACTIONIDが重複してエラーになる
+-- ------------------------------------------------------------
+ALTER SEQUENCE CHATLOGID_SEQ RESTART WITH 41;
+ALTER SEQUENCE REACTIONID_SEQ RESTART WITH 14;

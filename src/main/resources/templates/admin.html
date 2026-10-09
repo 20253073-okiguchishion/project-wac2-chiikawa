@@ -57,42 +57,7 @@
               <span class="text-secondary ms-2">強制退会するユーザーを選択してください。</span>
             </div>
             <div class="float-end mt-3">
-              <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
-                <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
-              </a>
-              <!-- モーダルウィンドウ -->
-              <div
-                class="modal fade"
-                id="Modal"
-                tabindex="-1"
-                role="dialog"
-                aria-labelledby="ModalLabel"
-                aria-hidden="true"
-              >
-                <div class="modal-dialog" role="document">
-                  <div class="modal-content">
-                    <div class="modal-header">
-                      <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
-                    </div>
-                    <div class="modal-body">
-                      <p>入力した内容は保存されません</p>
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
-                        いいえ
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-danger btn-pop"
-                        onclick="location.href = '/'"
-                      >
-                        はい
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <button id="deleteSend" class="btn btn-primary" name="action" value="delete" >ユーザーを強制退会する</button>
+              <button id="deleteSend" class="btn btn-primary btn-pop" name="action" value="delete" >ユーザーを強制退会する</button>
             </div>
           </form>
           <form method="post" th:action="@{/admin}">
@@ -110,44 +75,46 @@
               </select>
               <span class="text-secondary ms-2">ユーザーロックを解除するユーザーを選択してください。</span>
             <div class="float-end mt-3">
-              <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
-                <input type="button" class="btn btn-danger btn-pop" value="キャンセル" />
-              </a>
-              <!-- モーダルウィンドウ -->
-              <div
-                class="modal fade"
-                id="Modal"
-                tabindex="-1"
-                role="dialog"
-                aria-labelledby="ModalLabel"
-                aria-hidden="true"
-              >
-                <div class="modal-dialog" role="document">
-                  <div class="modal-content">
-                    <div class="modal-header">
-                      <h5 class="modal-title" id="ModalLabel">キャンセルしますか?</h5>
-                    </div>
-                    <div class="modal-body">
-                      <p>入力した内容は保存されません</p>
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
-                        いいえ
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-danger btn-pop"
-                        onclick="location.href = '/'"
-                      >
-                        はい
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <button id="unlockSend" class="btn btn-primary" name="action" value="unlock" >ユーザーのロックを解除する</button>
+              <button id="unlockSend" class="btn btn-primary btn-pop" name="action" value="unlock" >ユーザーのロックを解除する</button>
             </div>
           </form>
+        </div>
+        <div class="btn-center">
+          <a class="text-decoration-none" href="#" data-bs-toggle="modal" data-bs-target="#Modal">
+            <input type="button" class="btn btn-danger btn-pop" value="戻る" />
+          </a>
+        </div>
+        <!-- モーダルウィンドウ -->
+        <div
+          class="modal fade"
+          id="Modal"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="ModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">この画面を離れますか?</h5>
+              </div>
+              <div class="modal-body">
+                <p>入力した内容は保存されません</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-pop" data-bs-dismiss="modal">
+                  離れない
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-danger btn-pop"
+                  onclick="location.href = '/'"
+                >
+                  離れる
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

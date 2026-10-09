@@ -608,3 +608,9 @@
   margin-bottom: 5px;
   margin-left: 12px;
 }
+
+.errormessage {
+  padding: 5px;
+  padding-left:10px;
+  border-radius: 50px;
+}
